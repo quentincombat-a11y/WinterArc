@@ -554,12 +554,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 
 /* menu toujours visible : barre fixe en bas (latérale sur grand écran) */
 @supports (height:100dvh){html,body{height:100dvh}}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60}
-#scroller{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-.timer{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-.atsheet{bottom:calc(63px + env(safe-area-inset-bottom,0px));max-height:calc(64vh - 63px)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+#scroller{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.timer{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+.atsheet{bottom:calc(81px + env(safe-area-inset-bottom,0px));max-height:calc(64vh - 81px)}
 @media (min-width:900px){
-  nav.tabs{top:0;bottom:0;right:auto;width:104px}
+  nav.tabs{top:0;bottom:0;right:auto;width:104px;padding-bottom:0}
   #scroller{padding-bottom:0;padding-left:104px}
   .timer{bottom:max(18px,env(safe-area-inset-bottom,0px))}
   .atsheet{bottom:16px;max-height:none}
