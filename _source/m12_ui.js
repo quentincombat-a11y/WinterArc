@@ -177,7 +177,8 @@ function fbMineHTML(){
   const mine = Object.keys(state.myfoods || {}).map(id => "p:" + id).filter(r => !favRefs.includes(r)).map(r => ({ r, f: getFood(r) })).filter(x => x.f);
   const row = ({ r, f }, fav) => { const pg = f.portion ? f.portion.g : null, kc = f.v && f.v.kcal != null ? f.v.kcal : null, pr = f.v && f.v.prot != null ? f.v.prot : null;
     const per = pg ? `${esc(f.portion.lbl || pg + " " + f.unit)} : ${kc != null ? Math.round(kc * pg / 100) + " kcal" : "? kcal"} · ${pr != null ? fmt(pr * pg / 100, 1) + " g prot." : "? g prot."}` : `100 ${f.unit} : ${kc != null ? Math.round(kc) + " kcal" : "? kcal"} · ${pr != null ? fmt(pr, 1) + " g prot." : "? g prot."}`;
-    return `<button class="mfood" data-fbpick="${r}"><span class="mf-s">${fav ? "★" : "•"}</span><span class="mf-t"><b>${esc(f.n)}</b><span class="meta">${f.brand ? esc(f.brand) + " · " : ""}${per}</span></span><span class="chev">›</span></button>` };
+    return `<div class="mfood"><button class="mf-main" data-fbpick="${r}"><span class="mf-t"><b>${esc(f.n)}</b><span class="meta">${f.brand ? esc(f.brand) + " · " : ""}${per}</span></span></button>
+      <button class="ib mf-ed" data-favedit="${r}" aria-label="Modifier ${esc(f.n)}">✎</button><button class="ib star ${fav ? "on" : ""}" data-fbfav="${r}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}">${fav ? "★" : "☆"}</button></div>` };
   return `<button class="btn wide" data-fbnewfav="1">+ Ajouter un aliment préféré</button>
     <span class="meta">${meal.sample && meal.images ? "Ta whey, ton skyr, tes céréales… Prends en photo le tableau nutritionnel, l'IA remplit les valeurs, tu vérifies et tu enregistres. Ensuite, un toucher suffit pour l'ajouter à un repas." : "Ta whey, ton skyr, tes céréales… Recopie le tableau nutritionnel une seule fois (ou scanne le code-barres), puis un toucher suffit pour l'ajouter à un repas."}</span>
     ${favs.length ? `<span class="lbl">Favoris</span><div class="mfoods">${favs.map(x => row(x, true)).join("")}</div>` : `<p class="empty" style="margin:0">Pas encore d'aliment préféré. Tu peux aussi mettre une étoile ☆ sur n'importe quel aliment de la base.</p>`}
@@ -200,3 +201,12 @@ const _viewReglagesUI = viewReglages;
 viewReglages = function(){ const v = navPadGet();
   return `<section class="card"><h2>Affichage</h2><div class="field"><label for="navpad">Espace sous le menu du bas : <b id="navpadv">${v} px</b></label><input type="range" id="navpad" min="0" max="60" step="2" value="${v}"></div><span class="meta">Augmente si les boutons du menu sont trop près du bas de l'écran. Réglage propre à cet appareil.</span></section>` + _viewReglagesUI() };
 document.addEventListener("input", e => { if(e.target.id !== "navpad") return; try{ localStorage.setItem("wa_navpad", e.target.value) }catch(x){} navPadApply(); const l = document.getElementById("navpadv"); if(l) l.textContent = e.target.value + " px" });
+
+/* modifier un aliment de « Mes aliments » : tes produits directement, sinon une copie personnelle qui remplace le favori */
+document.addEventListener("click", e => { const t = e.target.closest("[data-favedit]"); if(!t) return; e.stopImmediatePropagation();
+  const ref = t.dataset.favedit, fav = (foodPrefs().fav || []).includes(ref);
+  if(ref.startsWith("p:") && state.myfoods[ref.slice(2)]) fb.create = Object.assign({}, clone(state.myfoods[ref.slice(2)]), { id: ref.slice(2), fav });
+  else { const f = getFood(ref); if(!f) return;
+    fb.create = { n: f.n, brand: f.brand || "", code: f.code || "", unit: f.unit === "ml" ? "ml" : "g", kind: "etiquette", v: Object.assign({}, f.v), portion: f.portion ? f.portion.g : null, fav, replaceFav: fav ? ref : null,
+      aiNote: "Copie personnelle de cet aliment : tes modifications remplaceront l'original dans tes favoris. La base d'origine ne change pas." } }
+  fb.open = true; fb.msg = ""; render(); setTimeout(() => { const el = document.querySelector(".fbcreate"); if(el) el.scrollIntoView({ block: "start", behavior: "smooth" }) }, 30) }, true);
