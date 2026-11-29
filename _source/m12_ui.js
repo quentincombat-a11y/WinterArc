@@ -56,6 +56,7 @@ function viewAccueil(){
   const nutri = `<section class="card hcard"><h2 class="ttl"><img class="ico" src="icons/i-flame.webp" alt="">Nutrition</h2>
     ${meterHTML("Calories", kcal, T.kcalMin, T.kcalMax, " kcal", { cap: T.kcalMax * 1.03, lowOk: .93 })}
     ${meterHTML("Protéines", prot, T.prot, T.prot, " g")}
+    ${macroMiniHTML(d)}
     <button class="btn wide" data-quickmeal="1">+ Ajouter un repas</button></section>`;
   // eau et pas
   const g = num(d.glasses) || 0, gt = glassTarget(k), steps = num(d.steps);
@@ -169,3 +170,33 @@ document.addEventListener("click", e => {
   if(t.dataset.notifgo){ e.stopImmediatePropagation(); state.notifOpen = false; state.tab = t.dataset.notifgo; render(); toTop(); return }
 }, true);
 document.addEventListener("keydown", e => { if(e.key === "Escape" && state.notifOpen){ state.notifOpen = false; render() } });
+
+/* ---- repas : onglet « Mes aliments » (favoris et produits enregistrés) ---- */
+function fbMineHTML(){
+  const P = foodPrefs(), favRefs = P.fav || [], favs = favRefs.map(r => ({ r, f: getFood(r) })).filter(x => x.f);
+  const mine = Object.keys(state.myfoods || {}).map(id => "p:" + id).filter(r => !favRefs.includes(r)).map(r => ({ r, f: getFood(r) })).filter(x => x.f);
+  const row = ({ r, f }, fav) => { const pg = f.portion ? f.portion.g : null, kc = f.v && f.v.kcal != null ? f.v.kcal : null, pr = f.v && f.v.prot != null ? f.v.prot : null;
+    const per = pg ? `${esc(f.portion.lbl || pg + " " + f.unit)} : ${kc != null ? Math.round(kc * pg / 100) + " kcal" : "? kcal"} · ${pr != null ? fmt(pr * pg / 100, 1) + " g prot." : "? g prot."}` : `100 ${f.unit} : ${kc != null ? Math.round(kc) + " kcal" : "? kcal"} · ${pr != null ? fmt(pr, 1) + " g prot." : "? g prot."}`;
+    return `<button class="mfood" data-fbpick="${r}"><span class="mf-s">${fav ? "★" : "•"}</span><span class="mf-t"><b>${esc(f.n)}</b><span class="meta">${f.brand ? esc(f.brand) + " · " : ""}${per}</span></span><span class="chev">›</span></button>` };
+  return `<button class="btn wide" data-fbnewfav="1">+ Ajouter un aliment préféré</button>
+    <span class="meta">${meal.sample && meal.images ? "Ta whey, ton skyr, tes céréales… Prends en photo le tableau nutritionnel, l'IA remplit les valeurs, tu vérifies et tu enregistres. Ensuite, un toucher suffit pour l'ajouter à un repas." : "Ta whey, ton skyr, tes céréales… Recopie le tableau nutritionnel une seule fois (ou scanne le code-barres), puis un toucher suffit pour l'ajouter à un repas."}</span>
+    ${favs.length ? `<span class="lbl">Favoris</span><div class="mfoods">${favs.map(x => row(x, true)).join("")}</div>` : `<p class="empty" style="margin:0">Pas encore d'aliment préféré. Tu peux aussi mettre une étoile ☆ sur n'importe quel aliment de la base.</p>`}
+    ${mine.length ? `<span class="lbl">Tes autres produits</span><div class="mfoods">${mine.map(x => row(x, false)).join("")}</div>` : ""}`;
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-fbnewfav]"); if(!t) return; e.stopImmediatePropagation(); fb.open = true; fb.create = { kind: "etiquette", unit: "g", n: "", code: "", fav: true }; fb.msg = ""; render(); setTimeout(() => { const el = document.querySelector(".fbcreate"); if(el) el.scrollIntoView({ block: "start", behavior: "smooth" }) }, 30) }, true);
+
+function macroMiniHTML(d){
+  const m = dayMacros(d), tg = macroTargets(); if(!m.meals) return "";
+  if(!m.cover) return `<span class="meta">Glucides et lipides : pas encore de repas avec ces valeurs aujourd'hui.</span>`;
+  const P = x => m.inc && m.inc[x] ? "+" : "";
+  return `<div class="mmini"><span><b>${m.gl ?? "–"}${P("gl")} g</b> glucides<i>~${tg.gl}</i></span><span><b>${m.li ?? "–"}${P("li")} g</b> lipides<i>min. ${tg.li}</i></span><span><b>${m.fi ?? "–"}${P("fi")} g</b> fibres<i>${tg.fi}</i></span></div>${m.cover < m.meals ? `<span class="meta">Sur ${m.cover} repas sur ${m.meals} (les autres n'ont pas ces valeurs).</span>` : ""}`;
+}
+
+/* ---- espace sous le menu du bas (réglable, mémorisé sur l'appareil) ---- */
+function navPadGet(){ try{ const v = parseInt(localStorage.getItem("wa_navpad"), 10); return isNaN(v) ? 28 : Math.max(0, Math.min(60, v)) }catch(e){ return 28 } }
+function navPadApply(){ document.documentElement.style.setProperty("--navpad", navPadGet() + "px") }
+navPadApply();
+const _viewReglagesUI = viewReglages;
+viewReglages = function(){ const v = navPadGet();
+  return `<section class="card"><h2>Affichage</h2><div class="field"><label for="navpad">Espace sous le menu du bas : <b id="navpadv">${v} px</b></label><input type="range" id="navpad" min="0" max="60" step="2" value="${v}"></div><span class="meta">Augmente si les boutons du menu sont trop près du bas de l'écran. Réglage propre à cet appareil.</span></section>` + _viewReglagesUI() };
+document.addEventListener("input", e => { if(e.target.id !== "navpad") return; try{ localStorage.setItem("wa_navpad", e.target.value) }catch(x){} navPadApply(); const l = document.getElementById("navpadv"); if(l) l.textContent = e.target.value + " px" });
