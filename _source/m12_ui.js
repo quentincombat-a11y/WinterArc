@@ -42,12 +42,7 @@ function waterCardHTML(k){
 /* ---- ACCUEIL : tableau de bord court ---- */
 function viewAccueil(){
   const k = state.sel, d = day(k), isToday = k === todayKey(), s = sess(k), pt = plannedType(k);
-  const miss = isToday ? missedSession() : null, alerts = isToday ? coachAlerts() : [];
-  // alerte prioritaire : une seule
-  let alert = "";
-  if(miss && PROGRAM[miss.type]) alert = `<section class="card alertcard"><b>Séance ${PROGRAM[miss.type].name} du ${fmtLong.format(parseKey(miss.k))} non faite</b><span class="meta">Pas de séance prévue aujourd'hui : rattrape-la plutôt que de la sauter.</span><button class="btn" data-catchup="${miss.type}">La faire aujourd'hui</button></section>`;
-  else if(alerts.length) alert = `<section class="card alertcard"><b>${esc(alerts[0].t)}</b><span class="meta">${esc(alerts[0].d)}</span><button class="linkbtn" data-goto="coach">${alerts.length > 1 ? "Voir les " + alerts.length + " alertes ›" : "Voir le détail ›"}</button></section>`;
-  // poids
+    // poids
   const lastKey = Object.keys(state.days).filter(x => x <= k && num(state.days[x].weight) != null).sort().pop();
   const cur = lastKey ? rollingAvg(lastKey) : null, span = START_WEIGHT - GOAL;
   const prog = cur != null && span ? Math.max(0, Math.min(100, (START_WEIGHT - cur) / span * 100)) : 0, left = cur != null ? Math.abs(cur - GOAL) : null;
@@ -76,7 +71,7 @@ function viewAccueil(){
     sessCard = `<section class="card hcard sesscard"><div class="hrow"><img class="sico" src="icons/s-${sessIco(np.type)}.webp" alt=""><div style="flex:1;min-width:0"><span class="lbl">${np.k === k ? "Séance prévue" : "Prochaine séance"}</span><div class="hmid">${esc(P.name)}</div><span class="meta">${esc(when)}${P.wod ? "" : " · " + P.ex.length + " exercices · ~" + (P.dur || 60) + " min"}</span></div></div>
       ${np.k === k ? `<button class="btn wide" data-startsess="1">${started ? "Reprendre la séance" : "Démarrer"}</button>` : `<button class="btn ghost wide" data-goto="seance">Voir l'entraînement</button>`}</section>`; }
   else sessCard = `<section class="card hcard sesscard"><span class="lbl">Séance</span><div class="hmid">Repos</div><button class="btn ghost wide" data-goto="seance">Faire une séance quand même</button></section>`;
-  return `${statusNotice()}${alert}${isToday ? goalCardHTML() : ""}${sessCard}${weightCard}${nutri}${tiles}`;
+  return `${statusNotice()}${goalUI.msg ? `<section class="card"><span class="notice">${esc(goalUI.msg)}</span></section>` : ""}${sessCard}${weightCard}${nutri}${tiles}${state.notifOpen ? notifPanelHTML() : ""}`;
 }
 
 /* ---- SUIVI : historique des journées ---- */
@@ -140,3 +135,37 @@ function viewSuiviDay(){
   return sum + viewJour() + waterCardHTML(k) + recCardHTML(k) + planningHTML(k);
 }
 document.addEventListener("click", e => { const t = e.target.closest("[data-focus]"); if(!t) return; const el = document.getElementById(t.dataset.focus); if(el){ el.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(() => el.focus(), 250) } });
+
+/* ---- notifications : cloche en haut à droite de l'Accueil ---- */
+function notifItems(){
+  const out = [], t = todayKey(), miss = missedSession();
+  if(miss && PROGRAM[miss.type]) out.push({ key: "miss" + miss.k, html: `<div class="nitem warn"><b>Séance ${esc(PROGRAM[miss.type].name)} du ${fmtLong.format(parseKey(miss.k))} non faite</b><span class="meta">Pas de séance prévue aujourd'hui : rattrape-la plutôt que de la sauter.</span><button class="btn" data-catchup="${miss.type}">La faire aujourd'hui</button></div>` });
+  if(goalState().reached) out.push({ key: "goal", html: `<div class="nitem good">${goalCardHTML()}</div>` });
+  coachAlerts().forEach(a => out.push({ key: a.t, html: `<div class="nitem ${a.cls || ""}"><b>${esc(a.t)}</b><span class="meta">${esc(a.d)}</span>${a.go ? `<button class="linkbtn" data-notifgo="${a.go}">Y aller ›</button>` : ""}</div>` }));
+  return out;
+}
+function notifSig(items){ return items.map(i => i.key).join("|") }
+function notifSeen(){ try{ return localStorage.getItem("wa_notif_seen") || "" }catch(e){ return "" } }
+function updateBell(){
+  const b = document.getElementById("bellbtn"); if(!b) return;
+  const show = state.tab === "accueil" && state.status === "ready" && !(typeof onbNeeded === "function" && onbNeeded());
+  b.hidden = !show; if(!show) return;
+  const items = notifItems(), unseen = items.length && notifSig(items) !== notifSeen();
+  b.classList.toggle("has", !!unseen);
+  const n = b.querySelector(".bcount"); if(n) n.textContent = items.length ? String(items.length) : "";
+  b.setAttribute("aria-label", items.length ? items.length + " notification" + (items.length > 1 ? "s" : "") + (unseen ? ", nouvelles" : "") : "Notifications : rien d'important");
+}
+function notifPanelHTML(){
+  const items = notifItems();
+  return `<div class="nback" data-notifclose="1"></div><div class="npanel" role="dialog" aria-label="Notifications">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Notifications</h2><button class="ib" data-notifclose="1" aria-label="Fermer les notifications">✕</button></div>
+    ${items.length ? items.map(i => i.html).join("") : `<p class="empty" style="margin:0">Rien d'important pour l'instant.</p>`}</div>`;
+}
+document.addEventListener("click", e => {
+  if(e.target.closest(".npanel [data-catchup]")) state.notifOpen = false;
+  const t = e.target.closest("#bellbtn,[data-notifclose],[data-notifgo]"); if(!t) return;
+  if(t.id === "bellbtn"){ state.notifOpen = !state.notifOpen; if(state.notifOpen){ try{ localStorage.setItem("wa_notif_seen", notifSig(notifItems())) }catch(x){} } render(); return }
+  if(t.dataset.notifclose){ state.notifOpen = false; render(); return }
+  if(t.dataset.notifgo){ e.stopImmediatePropagation(); state.notifOpen = false; state.tab = t.dataset.notifgo; render(); toTop(); return }
+}, true);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && state.notifOpen){ state.notifOpen = false; render() } });
