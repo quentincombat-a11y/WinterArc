@@ -42,11 +42,8 @@ shutil.copy(ROOT+"/data/ciqual-2025.json",OUT+"/data/"); shutil.copy(ROOT+"/lib/
 for f in ["lib/three-0.149.0.min.js","lib/meshopt_decoder-0.22.0.js","lib/meshopt_decoder_ref-0.22.0.js","data/atlas-muscles.json","data/atlas-muscles-LICENSE.txt"]: shutil.copy(ROOT+"/"+f,OUT+"/"+f)
 for f in glob.glob(ROOT+"/icons/*.webp"): shutil.copy(f,OUT+"/icons/")
 # icône d'appli
-src=Image.open(ROOT+"/icons/i-muscle.webp").convert("RGBA")
-for n in (180,192,512):
-    bg=Image.new("RGBA",(n,n),(31,95,122,255)); pad=int(n*0.16); ic=src.resize((n-2*pad,n-2*pad),Image.LANCZOS)
-    wht=Image.new("RGBA",ic.size,(255,255,255,255)); wht.putalpha(ic.split()[3]); bg.alpha_composite(wht,(pad,pad)); bg.convert("RGB").save(OUT+f"/icons/app-{n}.png")
-json.dump({"name":"Winter Arc","short_name":"Winter Arc","start_url":"./","scope":"./","display":"standalone","background_color":"#F4F7F8","theme_color":"#1F5F7A","lang":"fr",
+for n in (32,64,180,192,512): shutil.copy(ROOT+f"/icons/app-{n}.png",OUT+f"/icons/app-{n}.png")
+json.dump({"name":"Winter Arc","short_name":"Winter Arc","start_url":"./","scope":"./","display":"standalone","background_color":"#080D13","theme_color":"#080D13","lang":"fr",
   "icons":[{"src":"icons/app-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/app-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},open(OUT+"/manifest.webmanifest","w"),ensure_ascii=False)
 files=sorted(os.path.relpath(p,OUT) for p in glob.glob(OUT+"/**/*",recursive=True) if os.path.isfile(p))
 h=hashlib.sha1()

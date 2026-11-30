@@ -193,14 +193,14 @@ function macroMiniHTML(d){
   return `<div class="mmini"><span><b>${m.gl ?? "–"}${P("gl")} g</b> glucides<i>~${tg.gl}</i></span><span><b>${m.li ?? "–"}${P("li")} g</b> lipides<i>min. ${tg.li}</i></span><span><b>${m.fi ?? "–"}${P("fi")} g</b> fibres<i>${tg.fi}</i></span></div>${m.cover < m.meals ? `<span class="meta">Sur ${m.cover} repas sur ${m.meals} (les autres n'ont pas ces valeurs).</span>` : ""}`;
 }
 
-/* ---- espace sous le menu du bas (réglable, mémorisé sur l'appareil) ---- */
-function navPadGet(){ try{ const v = parseInt(localStorage.getItem("wa_navpad"), 10); return isNaN(v) ? 28 : Math.max(0, Math.min(60, v)) }catch(e){ return 28 } }
-function navPadApply(){ document.documentElement.style.setProperty("--navpad", navPadGet() + "px") }
+/* ---- hauteur du menu flottant (réglable, mémorisée sur l'appareil) ---- */
+function navPadGet(){ try{ const v = parseInt(localStorage.getItem("wa_navlift"), 10); return isNaN(v) ? 40 : Math.max(0, Math.min(140, v)) }catch(e){ return 40 } }
+function navPadApply(){ document.documentElement.style.setProperty("--navlift", navPadGet() + "px") }
 navPadApply();
 const _viewReglagesUI = viewReglages;
 viewReglages = function(){ const v = navPadGet();
-  return `<section class="card"><h2>Affichage</h2><div class="field"><label for="navpad">Espace sous le menu du bas : <b id="navpadv">${v} px</b></label><input type="range" id="navpad" min="0" max="60" step="2" value="${v}"></div><span class="meta">Augmente si les boutons du menu sont trop près du bas de l'écran. Réglage propre à cet appareil.</span></section>` + _viewReglagesUI() };
-document.addEventListener("input", e => { if(e.target.id !== "navpad") return; try{ localStorage.setItem("wa_navpad", e.target.value) }catch(x){} navPadApply(); const l = document.getElementById("navpadv"); if(l) l.textContent = e.target.value + " px" });
+  return `<section class="card"><h2>Affichage</h2><div class="field"><label for="navpad">Hauteur du menu flottant : <b id="navpadv">${v} px</b> au-dessus du bas</label><input type="range" id="navpad" min="0" max="140" step="2" value="${v}"></div><span class="meta">Monte le menu si ses boutons sont trop près du bas de l'écran. Réglage propre à cet appareil.</span></section>` + _viewReglagesUI() };
+document.addEventListener("input", e => { if(e.target.id !== "navpad") return; try{ localStorage.setItem("wa_navlift", e.target.value) }catch(x){} navPadApply(); const l = document.getElementById("navpadv"); if(l) l.textContent = e.target.value + " px" });
 
 /* modifier un aliment de « Mes aliments » : tes produits directement, sinon une copie personnelle qui remplace le favori */
 document.addEventListener("click", e => { const t = e.target.closest("[data-favedit]"); if(!t) return; e.stopImmediatePropagation();
