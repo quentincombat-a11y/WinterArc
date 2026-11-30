@@ -194,13 +194,13 @@ function macroMiniHTML(d){
 }
 
 /* ---- hauteur du menu flottant (réglable, mémorisée sur l'appareil) ---- */
-function navPadGet(){ try{ const v = parseInt(localStorage.getItem("wa_navlift"), 10); return isNaN(v) ? 40 : Math.max(0, Math.min(140, v)) }catch(e){ return 40 } }
+function navPadGet(){ try{ const v = parseInt(localStorage.getItem("wa_navlift2"), 10); return isNaN(v) ? 90 : Math.max(0, Math.min(200, v)) }catch(e){ return 90 } }
 function navPadApply(){ document.documentElement.style.setProperty("--navlift", navPadGet() + "px") }
 navPadApply();
 const _viewReglagesUI = viewReglages;
 viewReglages = function(){ const v = navPadGet();
-  return `<section class="card"><h2>Affichage</h2><div class="field"><label for="navpad">Hauteur du menu flottant : <b id="navpadv">${v} px</b> au-dessus du bas</label><input type="range" id="navpad" min="0" max="140" step="2" value="${v}"></div><span class="meta">Monte le menu si ses boutons sont trop près du bas de l'écran. Réglage propre à cet appareil.</span></section>` + _viewReglagesUI() };
-document.addEventListener("input", e => { if(e.target.id !== "navpad") return; try{ localStorage.setItem("wa_navlift", e.target.value) }catch(x){} navPadApply(); const l = document.getElementById("navpadv"); if(l) l.textContent = e.target.value + " px" });
+  return `<section class="card"><h2>Affichage</h2><div class="field"><label for="navpad">Hauteur du menu flottant : <b id="navpadv">${v} px</b> au-dessus du bas</label><input type="range" id="navpad" min="0" max="200" step="2" value="${v}"></div><span class="meta">Monte le menu si ses boutons sont trop près du bas de l'écran. Réglage propre à cet appareil.</span></section>` + _viewReglagesUI() };
+document.addEventListener("input", e => { if(e.target.id !== "navpad") return; try{ localStorage.setItem("wa_navlift2", e.target.value) }catch(x){} navPadApply(); const l = document.getElementById("navpadv"); if(l) l.textContent = e.target.value + " px" });
 
 /* modifier un aliment de « Mes aliments » : tes produits directement, sinon une copie personnelle qui remplace le favori */
 document.addEventListener("click", e => { const t = e.target.closest("[data-favedit]"); if(!t) return; e.stopImmediatePropagation();

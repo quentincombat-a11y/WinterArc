@@ -581,7 +581,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 @supports (height:100dvh){html,body{height:100dvh}}
 #scroller{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-:root{--navlift:40px}
+:root{--navlift:90px}
 nav.tabs{position:fixed;z-index:2147483000;left:50%;right:auto;top:auto;bottom:calc(var(--navlift) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100vw - 20px),460px);
   border:1px solid rgba(255,255,255,.09);border-radius:26px;background:rgba(13,21,30,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.3);padding:5px}
@@ -4391,13 +4391,13 @@ function macroMiniHTML(d){
 }
 
 /* ---- hauteur du menu flottant (réglable, mémorisée sur l'appareil) ---- */
-function navPadGet(){ try{ const v = parseInt(localStorage.getItem("wa_navlift"), 10); return isNaN(v) ? 40 : Math.max(0, Math.min(140, v)) }catch(e){ return 40 } }
+function navPadGet(){ try{ const v = parseInt(localStorage.getItem("wa_navlift2"), 10); return isNaN(v) ? 90 : Math.max(0, Math.min(200, v)) }catch(e){ return 90 } }
 function navPadApply(){ document.documentElement.style.setProperty("--navlift", navPadGet() + "px") }
 navPadApply();
 const _viewReglagesUI = viewReglages;
 viewReglages = function(){ const v = navPadGet();
-  return `<section class="card"><h2>Affichage</h2><div class="field"><label for="navpad">Hauteur du menu flottant : <b id="navpadv">${v} px</b> au-dessus du bas</label><input type="range" id="navpad" min="0" max="140" step="2" value="${v}"></div><span class="meta">Monte le menu si ses boutons sont trop près du bas de l'écran. Réglage propre à cet appareil.</span></section>` + _viewReglagesUI() };
-document.addEventListener("input", e => { if(e.target.id !== "navpad") return; try{ localStorage.setItem("wa_navlift", e.target.value) }catch(x){} navPadApply(); const l = document.getElementById("navpadv"); if(l) l.textContent = e.target.value + " px" });
+  return `<section class="card"><h2>Affichage</h2><div class="field"><label for="navpad">Hauteur du menu flottant : <b id="navpadv">${v} px</b> au-dessus du bas</label><input type="range" id="navpad" min="0" max="200" step="2" value="${v}"></div><span class="meta">Monte le menu si ses boutons sont trop près du bas de l'écran. Réglage propre à cet appareil.</span></section>` + _viewReglagesUI() };
+document.addEventListener("input", e => { if(e.target.id !== "navpad") return; try{ localStorage.setItem("wa_navlift2", e.target.value) }catch(x){} navPadApply(); const l = document.getElementById("navpadv"); if(l) l.textContent = e.target.value + " px" });
 
 /* modifier un aliment de « Mes aliments » : tes produits directement, sinon une copie personnelle qui remplace le favori */
 document.addEventListener("click", e => { const t = e.target.closest("[data-favedit]"); if(!t) return; e.stopImmediatePropagation();
