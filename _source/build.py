@@ -25,8 +25,8 @@ rep("</style>",""".obgrid{display:grid;gap:8px}.obgrid.two{grid-template-columns
 """+".coachrow,section:has(>.pmenu>.coachrow){display:none}\n</style>")
 head='''<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080D13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Winter Arc">
+<meta name="theme-color" content="#080D0B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="3D2Y">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/app-180.png"><link rel="icon" href="icons/app-192.png">
 <script src="config.js"></script><script src="vendor/supabase-2.118.0.js"></script><script src="kb.js"></script><script src="runtime.js"></script>
 </head><body>'''
@@ -44,14 +44,15 @@ for f in ["lib/three-0.149.0.min.js","lib/meshopt_decoder-0.22.0.js","lib/meshop
 for f in glob.glob(ROOT+"/icons/*.webp"): shutil.copy(f,OUT+"/icons/")
 # icône d'appli
 for n in (32,64,180,192,512): shutil.copy(ROOT+f"/icons/app-{n}.png",OUT+f"/icons/app-{n}.png")
-json.dump({"name":"Winter Arc","short_name":"Winter Arc","start_url":"./","scope":"./","display":"standalone","background_color":"#080D13","theme_color":"#080D13","lang":"fr",
-  "icons":[{"src":"icons/app-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/app-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},open(OUT+"/manifest.webmanifest","w"),ensure_ascii=False)
+shutil.copy(ROOT+"/brand/out/icons/icon-maskable-512.png",OUT+"/icons/app-maskable-512.png"); shutil.copytree(ROOT+"/fonts",OUT+"/fonts")
+json.dump({"name":"3D2Y","short_name":"3D2Y","start_url":"./","scope":"./","display":"standalone","background_color":"#080D0B","theme_color":"#080D0B","lang":"fr",
+  "icons":[{"src":"icons/app-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/app-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/app-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(OUT+"/manifest.webmanifest","w"),ensure_ascii=False)
 files=sorted(os.path.relpath(p,OUT) for p in glob.glob(OUT+"/**/*",recursive=True) if os.path.isfile(p) and not p.startswith(OUT+"/ex/"))
 h=hashlib.sha1()
 for f in files:
     if f.endswith((".html",".js",".json")): h.update(open(OUT+"/"+f,"rb").read())
 ver=h.hexdigest()[:10]
-pre=["./","index.html","runtime.js","config.js","kb.js","vendor/supabase-2.118.0.js","manifest.webmanifest","lib/zxing-0.21.3.min.js","data/ciqual-2025.json"]+[f for f in files if f.startswith("icons/")]
+pre=["./","index.html","runtime.js","config.js","kb.js","vendor/supabase-2.118.0.js","manifest.webmanifest","lib/zxing-0.21.3.min.js","data/ciqual-2025.json"]+[f for f in files if f.startswith(("icons/","fonts/"))]
 open(OUT+"/sw.js","w").write(f'''const V="wa-{ver}", PRE={json.dumps(pre)};
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});

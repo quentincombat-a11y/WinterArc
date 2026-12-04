@@ -1,0 +1,33 @@
+/* ===== 3D2Y — couche d'identité visuelle (couleurs, typographies, logo, lancement). Aucune règle fonctionnelle. ===== */
+@font-face{font-family:"Anton";src:url("fonts/Anton-Regular.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url("fonts/ZenKakuGothicNew-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url("fonts/ZenKakuGothicNew-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url("fonts/ZenKakuGothicNew-Bold.woff2") format("woff2");font-weight:600 900;font-display:swap}
+:root{
+  --bg:#080D0B; --surface:#0E1512; --sunk:#14201A; --line:#1F2E27;
+  --fg:#F1F4EF; --muted:#9BA69F; --accent:#35E58A; --accent-soft:#0B3A26; --on-accent:#06291D;
+  --display:"Anton","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Zen Kaku Gothic New","Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --b3-green:#16A765; --b3-deep:#087A4B; --b3-bright:#35E58A; --b3-dark:#06291D; --b3-black:#080D0B; --b3-paper:#F1F4EF; --b3-grey:#9BA69F;
+}
+:root[data-theme="light"]{
+  --bg:#F1F4EF; --surface:#FFFFFF; --sunk:#E4EAE5; --line:#D2DCD5;
+  --fg:#0B1A13; --muted:#56635B; --accent:#087A4B; --accent-soft:#D5EEDF; --on-accent:#FFFFFF;
+}
+html{font-synthesis-weight:none}
+.brand h1{display:flex;align-items:center;gap:8px;font-family:"Anton",var(--display);font-weight:400;letter-spacing:.04em;font-style:normal}
+.brand h1 img{width:28px;height:28px;border-radius:7px}
+.ex-acts .a-swap{background:var(--b3-deep)}
+.herostart{border-color:color-mix(in srgb,var(--b3-green) 35%,transparent)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--b3-green) 14%,transparent),transparent) var(--surface)!important}
+/* écran de lancement */
+#b3-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#0C3322 0,#06291D 32%,#080D0B 72%);pointer-events:none;transition:opacity .45s ease}
+#b3-splash.out{opacity:0}
+#b3-splash .b3-svg{width:min(78vw,380px);height:auto;overflow:visible}
+#b3-splash .b3-tag{position:absolute;bottom:calc(10vh + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-family:"Anton",sans-serif;letter-spacing:.28em;font-size:.78rem;color:#9BA69F;opacity:0;animation:b3fade .5s .9s ease forwards}
+#b3-splash .b3-ring{transform-box:fill-box;transform-origin:center;opacity:0;animation:b3ring .6s .05s cubic-bezier(.2,.8,.2,1) forwards}
+#b3-splash .b3-blade{clip-path:inset(100% 0 0 0);animation:b3cut .38s .45s cubic-bezier(.7,0,.2,1) forwards}
+#b3-splash .b3-word{opacity:0;animation:b3fade .45s .7s ease forwards}
+@keyframes b3ring{from{opacity:0;transform:scale(.82) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes b3cut{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes b3fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#b3-splash *{animation:none!important;opacity:1!important;clip-path:none!important;transform:none}}

@@ -1,11 +1,13 @@
 import os,shutil
 W="/home/claude"
 p=open(W+"/work/private.html").read()
-js="\n".join(open(W+"/plus/"+f).read() for f in ["p1_core.js","p2_sessions.js","p3_sports.js","p4_routines.js","p5_plans.js","p5b_plans2.js","p6_nutri.js","p7_ui.js","p10_coach.js","p9_safety.js"])
-css=open(W+"/plus/p8.css").read()
+js="\n".join(open(W+"/plus/"+f).read() for f in ["p1_core.js","p2_sessions.js","p3_sports.js","p4_routines.js","p5_plans.js","p5b_plans2.js","p6_nutri.js","p7_ui.js","p10_coach.js","p9_safety.js","p11_brand.js"])
+css=open(W+"/plus/p8.css").read()+"\n"+open(W+"/plus/p11_brand.css").read()
 M="/* ---------- render & events ---------- */"
 assert p.count(M)==1
 p=p.replace(M,js+"\n"+M)
 i=p.index("</style>"); p=p[:i]+css+p[i:]
+for a,b in [("<title>Winter Arc</title>","<title>3D2Y</title>"),('<img src="icons/app-64.png" alt="">Winter Arc</h1>','<img src="icons/app-64.png" alt="">3D2Y</h1>')]:
+    assert p.count(a)==1,a; p=p.replace(a,b)
 open(W+"/winter-arc.html","w").write(p)
 print("private",len(p))
