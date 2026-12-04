@@ -95,3 +95,7 @@
 .pxedh .thumb{width:40px;height:40px}.pxedh{grid-template-columns:40px minmax(0,1fr) auto}
 .pxrrun #pxr-clock{font-size:3.4rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 @media (max-width:420px){.pxedh{grid-template-columns:40px minmax(0,1fr)}.pxedctl{grid-column:1/-1;justify-content:flex-end}}
+.pxvol{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.pxvol span{display:grid;padding:8px;border-radius:10px;background:var(--sunk);font-size:.85rem}
+.pxvol span.low{border:1px solid var(--warn,#e0a040)}
+.pxrefs{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}

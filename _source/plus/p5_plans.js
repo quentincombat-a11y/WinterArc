@@ -175,6 +175,7 @@ function pxPlanHTML(id, p){
       : `<span class="notice">Pas encore de test : fais le test prévu, puis entre ton chrono pour calculer tes allures.</span>`}
     ${p.fam && p.fam !== "course" ? "" : PXP.recalc ? `<div class="fgrid"><div class="field"><label for="pxp-rkm">Distance du test (km)</label><input type="text" id="pxp-rkm" inputmode="decimal" value="5"></div><div class="field"><label for="pxp-rt">Temps (min:s)</label><input type="text" id="pxp-rt" placeholder="26:30"></div></div><div class="row"><button class="btn" data-pxprecalcok="${id}">Recalculer les allures</button><button class="btn ghost" data-pxprecalc="0">Annuler</button></div>`
       : `<button class="linkbtn" data-pxprecalc="1">J'ai fait un nouveau test : mettre à jour mes allures</button>`}</section>
+  ${pxPlanInsightsHTML(p)}
   <section class="card"><h2>Semaine par semaine</h2>
     <div class="pxweeks">${p.weeks.map((w, i) => `<details class="pxwk ${i === wi ? "cur" : ""}" ${i === open ? "open" : ""}><summary><b>S${w.n}</b> · ${esc(w.ph)}${w.km ? ` · ${w.km} ${w.unit || "km"}` : ""}<span class="meta">${fmtShort.format(parseKey(w.s[0] ? w.s[0].date : t))}</span></summary>
       ${w.s.map(s => { const dn = s.date < t ? pxDoneOn(s.date, p.fam) : null; return `<div class="pxsess k${s.kind} ${dn === true ? "done" : dn === false ? "miss" : ""} ${s.date === t ? "today" : ""}"><span class="pxsd">${PX_DOW[parseKey(s.date).getDay()]} ${parseKey(s.date).getDate()}</span><div><b>${esc(s.t)}</b> <span class="pill">${pxKindLbl(s.kind)}</span>${dn === true ? ` <span class="pill ok">fait</span>` : dn === false ? ` <span class="pill">manqué</span>` : ""}<span class="meta">${esc(s.d)}</span></div></div>` }).join("")}
@@ -199,4 +200,15 @@ function pxPlanCardHTML(){
     const done = pxDoneOn(k, p.fam), s0 = list[0], btn = p.fam === "muscu" ? (p.cust && p.cust[s0.tk] ? `<button class="btn" data-pxstart="${p.cust[s0.tk]}">Démarrer la séance</button>` : "") : `<button class="btn" data-pxprun="${s0.kind}|${p.fam || "course"}">Enregistrer cette séance</button>`;
     return `<section class="card hcard pxtoday"><span class="lbl">Plan ${esc(p.name)} · ${k === todayKey() ? "aujourd'hui" : fmtLong.format(parseKey(k))}</span>${list.map(s => `<div class="hmid">${esc(s.t)}${s.km && p.fam !== "muscu" ? ` · ${s.km} km` : ""}</div><span class="meta">${esc(s.d)}</span>`).join("")}
     <div class="row">${done ? `<span class="pill ok">Fait</span>` : btn}<button class="btn ghost" data-goto="plans">Voir le plan</button></div></section>` }).join("");
+}
+
+function pxPlanInsightsHTML(p){
+  let h = "";
+  if(p.fam === "muscu" && p.vol){ const tgt = p.goal === "masse" ? 10 : p.goal === "seche" ? 8 : 0;
+    h += `<span class="lbl">Volume par muscle et par semaine</span><div class="pxvol">${p.vol.map(([g, s, fq]) => `<span class="${tgt && s < tgt && g !== "Mollets" && g !== "Abdos" ? "low" : ""}"><b>${g}</b>${fmt(s, s % 1 ? 1 : 0)} séries · ${fq}×/sem</span>`).join("")}</div>
+      <span class="meta">Séries directes comptées 1, indirectes 0,5. Repères : environ 10 séries par muscle et par semaine pour la prise de muscle (ACSM 2026), davantage apporte encore un peu avec des rendements décroissants ; chaque grand groupe au moins 2 fois par semaine.${p.goal === "force" ? " Pour la force : charges lourdes (environ 80 % du max et plus), 2 à 3 séries suffisent sur chaque mouvement." : ""}${p.goal === "seche" ? " En sèche : perte visée de 0,5 à 1 % du poids par semaine, protéines entre 1,8 et 2,7 g par kg." : ""}</span>` }
+  if(p.fam && p.fam !== "muscu" || !p.fam){ let e = 0, hd = 0; (p.weeks || []).forEach(w => w.s.forEach(s => { const m = s.min || 0; if(/[ELQ]/.test(s.kind)) e += m; else hd += m }));
+    if(e + hd) h += `<span class="lbl">Répartition des intensités</span><div class="bar"><i style="width:${Math.round(e / (e + hd) * 100)}%" class="ok"></i></div><span class="meta">${Math.round(e / (e + hd) * 100)} % du temps en intensité facile (échauffements et retours au calme des séances dures inclus dans ces dernières). Repère : les athlètes d'endurance font environ 80 % de leur entraînement à basse intensité. Affûtage : volume réduit de 40 à 60 % sur 1 à 3 semaines, intensité maintenue.</span>` }
+  if(p.refs) h += `<details><summary>Repères et sources</summary><ul class="pxrefs">${p.refs.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></details>`;
+  return h ? `<section class="card">${h}</section>` : "";
 }
