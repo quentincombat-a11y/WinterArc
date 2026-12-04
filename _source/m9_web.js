@@ -7,7 +7,14 @@ const OB_GOALS = [
   ["muscle", "Prendre du muscle", "Prise de masse progressive"],
   ["recompo", "Recomposition", "Perdre un peu de gras et prendre du muscle, poids à peu près stable"],
   ["forme", "Garder la forme", "Maintenir le poids, rester en forme"],
-  ["endurance", "Endurance", "Courir, faire du sport, tenir plus longtemps"]];
+  ["endurance", "Endurance", "Courir, faire du sport, tenir plus longtemps"],
+  ["noter", "Pas d'objectif de poids", "Juste suivre mes séances, mes sports et ma forme"]];
+const OB_WHY = [["noter", "Noter mes séances"], ["forme", "Garder la forme"], ["gras", "Perdre du gras"], ["muscle", "Prendre du muscle"], ["force", "Gagner en force"], ["course", "Préparer une course"], ["sport", "Progresser dans mon sport"], ["sante", "Santé et bien-être"]];
+const OB_MODS = [["muscu", "Musculation"], ["cardio", "Cardio et sports"], ["nutrition", "Nutrition"], ["poids", "Poids"], ["plans", "Plans d'objectif"]];
+const OB_SPORTS = ["padel", "tennis", "foot", "basket", "volley", "hand", "rugby", "badminton", "squash", "pingpong", "boxe", "combat", "judo", "escalade", "rando", "ski", "yoga", "danse", "crossfit", "pilates", "roller", "surf", "vtt", "equitation", "golf"];
+document.addEventListener("click", e => { const t = e.target.closest("[data-obtog]"); if(!t || !onb.d) return; e.stopImmediatePropagation(); readOnb();
+  const [k, v] = t.dataset.obtog.split("|"); const a = onb.d[k] = onb.d[k] || []; const i = a.indexOf(v); if(i >= 0) a.splice(i, 1); else a.push(v); render() }, true);
+function obTog(k, v, l){ const on = (onb.d[k] || []).includes(v); return `<button class="chip ${on ? "on" : ""}" data-obtog="${k}|${v}" aria-pressed="${on}">${l}</button>` }
 const OB_DOW = [[1, "L"], [2, "M"], [3, "M"], [4, "J"], [5, "V"], [6, "S"], [0, "D"]];
 const DOW_NAME = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
 function onbNeeded(){ return state.status === "ready" && (onb.force || !(state.profile && state.profile.plan)) }
@@ -16,6 +23,7 @@ function obDefaults(){
   const w = lw || P.start || null;
   return { name: P.name || "", sex: P.sex || "h", age: P.age || null, height: P.height || null, weight: w, goal: P.plan ? P.goal : (P.goal && P.onboarded ? P.goal : null),
     obj: (P.plan && P.plan.obj) || (P.goal && w ? (P.goal < w - 0.5 ? "gras" : P.goal > w + 0.5 ? "muscle" : "forme") : ""), pace: (P.plan && P.plan.pace) || "modere",
+    why: (P.sp && P.sp.why) || [], sports: (P.sp && P.sp.sports) || [], mods: (P.sp && P.sp.mods) ? Object.keys(P.sp.mods).filter(k => P.sp.mods[k]) : ["muscu", "cardio", "nutrition", "poids", "plans"], prog: P.plan && P.plan.sessions && !P.plan.sessions.length ? "non" : "oui",
     act: (P.plan && P.plan.act) || "", level: (P.plan && P.plan.level) || "", days: (P.plan && P.plan.days) || [], dur: (P.plan && P.plan.dur) || 60, equip: (P.plan && P.plan.equip) || "salle" };
 }
 /* ---- cibles : Mifflin-St Jeor × niveau d'activité, puis ajustement selon l'objectif (estimations) ---- */
@@ -76,6 +84,7 @@ function obSession(tpl, variant, d, avoid){
   return list.sort((a, b) => ord(a) - ord(b)).map(({ comp, g, ...e }) => e);
 }
 function buildPlan(d){
+  if(d.prog === "non") return { id: Date.now().toString(36), created: todayKey(), obj: d.obj, pace: d.pace, act: d.act, level: d.level, days: d.days.slice(), dur: d.dur, equip: d.equip, sessions: [] };
   const days = d.days.slice().sort((a, b) => ((a || 7) - (b || 7))), split = obSplit(days.length, d.level), seen = {}, avoid = {};
   const sessions = split.map((tpl, i) => {
     const v = seen[tpl] = (seen[tpl] == null ? 0 : seen[tpl] + 1), letter = split.filter(x => x === tpl).length > 1 ? " " + "ABC"[v] : "";
@@ -115,7 +124,10 @@ function viewOnboarding(){
     ${f("ob-name", "Prénom", d.name, "", "text")}
     <div class="field"><label>Sexe (pour le calcul de la dépense)</label><div class="obgrid two">${obChoice("sex", "h", "Homme")}${obChoice("sex", "f", "Femme")}</div></div>
     <div class="fgrid">${f("ob-age", "Âge", d.age, "ans", "numeric")}${f("ob-height", "Taille (cm)", d.height, "", "numeric")}${f("ob-weight", "Poids actuel (kg)", d.weight, "")}</div>`;
-  if(st === 1) body = `<h2>Ton objectif</h2><div class="obgrid">${OB_GOALS.map(([v, l, s2]) => obChoice("obj", v, l, s2)).join("")}</div>
+  if(st === 1) body = `<h2>Ce que tu fais</h2>
+    <div class="field"><label>Pourquoi tu utilises l'appli (plusieurs choix possibles)</label><div class="chips">${OB_WHY.map(([v, l]) => obTog("why", v, l)).join("")}</div></div>
+    <div class="field"><label>Tes sports (facultatif)</label><div class="chips">${OB_SPORTS.filter(k => SPORTS[k]).map(k => obTog("sports", k, esc(SPORTS[k].n))).join("")}</div><span class="meta">Plus de 60 sports disponibles ensuite dans Entraînement et dans Profil → Mon profil sportif.</span></div>
+    <h2>Ton objectif</h2><div class="obgrid">${OB_GOALS.map(([v, l, s2]) => obChoice("obj", v, l, s2)).join("")}</div>
     ${d.obj === "gras" || d.obj === "muscle" ? `${f("ob-goal", "Poids visé (kg)", d.goal, d.obj === "gras" ? "ex. " + Math.round((d.weight || 80) - 5) : "ex. " + Math.round((d.weight || 70) + 4))}
       <div class="field"><label>Rythme</label><div class="obgrid three">${obChoice("pace", "doux", "Doux")}${obChoice("pace", "modere", "Modéré")}${obChoice("pace", "soutenu", "Soutenu")}</div>
       <span class="meta">${d.obj === "gras" ? "Doux : environ 0,25 kg par semaine. Modéré : 0,5 kg. Soutenu : 0,75 kg (jamais plus de 1 % du poids par semaine). Plus c'est lent, mieux le muscle est préservé." : "Doux : environ +0,1 kg par semaine. Modéré : +0,2 kg. Soutenu : +0,35 kg. Une prise lente limite la prise de gras."}</span></div>` : ""}`;
@@ -126,12 +138,15 @@ function viewOnboarding(){
     <div class="field"><label>Quels jours peux-tu t'entraîner ?</label><div class="obdays">${OB_DOW.map(([v, l]) => `<button class="${d.days.includes(v) ? "on" : ""}" data-obday="${v}" aria-label="${DOW_NAME[v]}">${l}</button>`).join("")}</div>
       <span class="meta">${d.days.length ? d.days.length + " séance" + (d.days.length > 1 ? "s" : "") + " par semaine" : "Choisis au moins un jour"}${d.days.length >= 2 ? " · " + ({ 2: "2 full body", 3: d.level === "debutant" ? "3 full body" : "Push, Pull, Jambes", 4: "Haut et bas du corps, deux fois", 5: "Push, Pull, Jambes, Haut, Bas", 6: "Push, Pull, Jambes, deux fois", 7: "Push, Pull, Jambes, deux fois" }[d.days.length]) : ""}</span></div>
     <div class="field"><label>Durée d'une séance</label><div class="obgrid four">${[30, 45, 60, 75].map(m => obChoice("dur", m, m + " min")).join("")}</div></div>
-    <div class="field"><label>Matériel</label><div class="obgrid">${obChoice("equip", "salle", "Salle de sport complète")}${obChoice("equip", "halteres", "Haltères seulement")}${obChoice("equip", "pdc", "Poids du corps")}</div></div>`;
+    <div class="field"><label>Matériel</label><div class="obgrid">${obChoice("equip", "salle", "Salle de sport complète")}${obChoice("equip", "halteres", "Haltères seulement")}${obChoice("equip", "pdc", "Poids du corps")}</div></div>
+    <div class="field"><label>Programme de musculation</label><div class="obgrid two">${obChoice("prog", "oui", "Oui, crée-le", "selon tes jours et ton matériel")}${obChoice("prog", "non", "Non merci", "je crée mes séances moi-même")}</div></div>
+    <div class="field"><label>Ce que tu veux voir dans l'appli</label><div class="chips">${OB_MODS.map(([v, l]) => obTog("mods", v, l)).join("")}</div><span class="meta">Tout reste modifiable dans Profil → Mon profil sportif.</span></div>`;
   if(st === 4){ const t = planTargets(d), pl = buildPlan(d); onb.preview = pl;
     body = `<h2>Ton plan</h2>
     <div class="wodtarget"><b>${t.kcalMin}–${t.kcalMax} kcal et ${t.prot} g de protéines par jour · ${t.steps.toLocaleString("fr-FR")} pas</b>
       <span class="meta">Dépense estimée : environ ${t.tdee.toLocaleString("fr-FR")} kcal par jour (formule de Mifflin-St Jeor et ton niveau d'activité), ${t.note}. Protéines : ${String(t.protK).replace(".", ",")} g par kg${d.weight > 25 * (d.height / 100) ** 2 ? " de ton poids de référence (IMC 25)" : ""}, dans la fourchette usuelle de 1,6 à 2,2 g/kg pour progresser en musculation.${t.floored ? " Les calories sont remontées à un plancher de sécurité : ton objectif sera atteint plus lentement." : ""}${t.weeks ? ` À ce rythme : environ ${t.weeks} semaines pour atteindre ${fmt(d.goal)} kg, si tout se passe comme prévu.` : ""}</span>
       <span class="meta">Ce sont des estimations de départ. Après 2 à 4 semaines de pesées et de repas notés, l'appli calcule ta dépense réelle et te propose un ajustement à valider (Profil → Réglages).</span></div>
+    ${pl.sessions.length ? "" : `<div class="obsess"><b>Pas de programme de musculation</b><span class="meta">Crée tes séances quand tu veux dans Entraînement → Mes séances, ou ajoute un programme prêt à l'emploi.</span></div>`}
     ${pl.sessions.map(s => `<div class="obsess"><b>${DOW_NAME[s.dow]} · ${esc(s.name)}</b><span class="meta">${s.ex.map(e => esc(e.n) + " " + e.t).join(" · ")}</span></div>`).join("")}
     <span class="meta">Chaque exercice est remplaçable pendant la séance, et tu peux créer d'autres séances à tout moment. ${d.level === "debutant" ? "Débutant : garde 2 à 3 répétitions en réserve les premières semaines et soigne la technique." : "Monte la charge quand tu atteins le haut de la fourchette de répétitions sur toutes les séries."}${d.obj === "gras" || d.obj === "endurance" ? " Ajoute du cardio dans l'onglet Activité (marche, course, vélo) : il est compté dans ta dépense." : ""}</span>`; }
   const dots = `<div class="obdots">${Array.from({ length: N }, (_, i) => `<i class="${i === st ? "on" : i < st ? "done" : ""}"></i>`).join("")}</div>`;
@@ -164,7 +179,7 @@ async function saveOnb(){
   if(redo) await makeBackup("avant nouveau programme");
   const goal = d.obj === "gras" || d.obj === "muscle" ? d.goal : d.weight;
   const hist = (P0.planHist || []).slice(); if(P0.plan) hist.push(P0.plan);
-  const P = Object.assign({}, P0, { onboarded: true, name: d.name, sex: d.sex, age: d.age, height: d.height, kcalMin: t.kcalMin, kcalMax: t.kcalMax, prot: t.prot, steps: t.steps, plan: pl, planHist: hist });
+  const P = Object.assign({}, P0, { onboarded: true, name: d.name, sex: d.sex, age: d.age, height: d.height, kcalMin: t.kcalMin, kcalMax: t.kcalMax, prot: t.prot, steps: t.steps, plan: pl, planHist: hist, sp: { why: d.why || [], sports: d.sports || [], mods: Object.fromEntries(OB_MODS.map(([k]) => [k, (d.mods || []).includes(k)])) } });
   if(!redo || P0.goal !== goal || !P0.start){ P.start = d.weight; P.goal = goal; P.goalStart = today }
   if(!P0.startDate) P.startDate = today;
   if(redo){ logChange("Objectif et programme", (P0.plan.sessions || []).map(s => s.name).join(", ") + " · " + P0.kcalMin + "–" + P0.kcalMax + " kcal · " + P0.prot + " g", pl.sessions.map(s => s.name).join(", ") + " · " + t.kcalMin + "–" + t.kcalMax + " kcal · " + t.prot + " g", "toi") }

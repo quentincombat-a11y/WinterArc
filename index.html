@@ -604,6 +604,103 @@ nav.tabs .in{gap:4px}
 }
 .brand h1{display:flex;align-items:center;gap:8px}
 .brand h1 img{width:26px;height:26px;border-radius:7px}
+/* ===== extensions : exercices, séances, sports, routines, plans, nutrition ===== */
+.useg.wide button{flex:0 0 auto;padding:9px 12px}
+.pxfilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pxfilters select{min-width:0;font-size:.84rem}
+.pxbodywrap summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--accent)}
+.pxbodies{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:6px auto 8px}
+.pxbodies>div{display:grid;justify-items:center;gap:2px}
+.pxbody{width:100%;max-height:330px}
+.pxsil{fill:var(--sunk);stroke:var(--line);stroke-width:1.2}
+.pxz{fill:color-mix(in srgb,var(--muted) 35%,transparent);stroke:var(--surface);stroke-width:1;cursor:pointer;transition:fill .15s}
+.pxz:hover,.pxz:focus{fill:color-mix(in srgb,var(--accent) 45%,transparent);outline:none}
+.pxz.on{fill:var(--accent)}
+.pxlist{display:grid;gap:6px}
+.pxrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);font:inherit}
+.pxrow.on{border-color:var(--accent);background:var(--accent-soft)}
+.pxrow .thumb,.pxed .thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--surface)}
+.pxico{display:grid;place-items:center;background:var(--accent-soft)!important}
+.pxico svg{width:26px;height:26px;fill:var(--accent)}
+.pxmid{display:grid;gap:2px;min-width:0}.pxmid b{overflow:hidden;text-overflow:ellipsis}
+.pxchk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-weight:700}
+.pxrow.on .pxchk{background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent)}
+.pxpickbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--accent);margin-bottom:12px}
+.pxphoto{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#fff}
+.pxphoto.icon{max-height:140px;background:var(--sunk)}
+.kpis3 .v.sm{font-size:.95rem}
+.pxins{margin:0;padding-left:20px;display:grid;gap:6px}.pxins .meta{display:inline}
+.pxhist{display:grid;gap:3px}
+.pxaddto{display:grid;gap:6px}
+.pxblk{margin-top:10px}
+.pxed{display:grid;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);margin-bottom:8px}
+.pxed.grp{border-left:4px solid var(--accent)}
+.pxedh{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center}
+.pxedctl{display:flex;gap:2px}
+.pxedf{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.pxedf .field{flex:1 1 90px;min-width:0;margin:0}
+.pxedf .chip{flex:0 0 auto}
+.pxnote{font-size:.85rem}
+.pxgrp{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:6px;background:var(--accent);color:var(--on-accent,#fff);font-size:.75rem}
+.pxcolors{display:flex;gap:6px;flex-wrap:wrap}
+.pxcolors button{width:30px;height:30px;border-radius:50%;border:2px solid transparent}
+.pxcolors button.on{border-color:var(--fg);box-shadow:0 0 0 2px var(--surface) inset}
+.pxcard{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px;display:grid;gap:8px;margin-bottom:8px;background:var(--sunk)}
+.pxcardh{display:grid;gap:2px}.pxexl{font-size:.8rem}
+.pxcardb{flex-wrap:wrap}
+.pxmore{position:relative}
+.pxmore>summary{list-style:none;cursor:pointer}.pxmore>summary::-webkit-details-marker{display:none}
+.pxmenu{position:absolute;right:0;bottom:calc(100% + 4px);z-index:20;display:grid;min-width:180px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);overflow:hidden}
+.pxmenu button{text-align:left;padding:12px 14px;border:0;background:transparent;color:var(--fg);font:inherit;border-bottom:1px solid var(--line)}
+.pxarch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.pxready{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pxready .meta{grid-column:1}.pxready .btn{grid-row:1/3;grid-column:2}
+#px-imp,#px-share{width:100%;font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);padding:10px;box-sizing:border-box}
+.pxfile{cursor:pointer}
+.pximp{display:grid;gap:8px;margin-top:8px}
+.pximprow{display:grid;gap:2px;padding:8px;border-radius:10px;background:var(--sunk)}
+.pximprow.bad{border:1px dashed var(--bad)}
+.pxfam summary{cursor:pointer;font-weight:600;padding:8px 0}
+.pxsst{display:grid;gap:8px}.pxssr{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pxbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:160px;margin:10px 0}
+.pxbar{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;gap:2px;font-size:.7rem}
+.pxbar i{align-self:end;display:block;background:var(--accent-soft);border-radius:6px 6px 0 0;min-height:2px}
+.pxbar i.ok{background:var(--accent)}
+.pxrrun .pxrname{margin:4px 0 0;text-align:center}
+.pxrrun p.meta{text-align:center;margin:0}
+.pxpaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.pxpaces span{display:grid;padding:8px;border-radius:10px;background:var(--sunk);font-variant-numeric:tabular-nums}
+.pxpaces b{font-size:.75rem;color:var(--muted);font-weight:600}
+.pxweeks{display:grid;gap:6px}
+.pxwk{border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--sunk)}
+.pxwk.cur{border-color:var(--accent)}
+.pxwk summary{cursor:pointer;padding:10px 0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.pxwk summary .meta{margin-left:auto}
+.pxsess{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.pxsess>div{display:grid;gap:2px}
+.pxsd{font-weight:700;font-size:.8rem;color:var(--muted)}
+.pxsess.today .pxsd{color:var(--accent)}
+.pxsess.done{opacity:.7}.pxsess.miss b{text-decoration:line-through;text-decoration-color:var(--bad)}
+.pxsess.kR b,.pxsess.kX b{color:var(--accent)}
+.pill.ok{background:var(--good-soft);color:var(--good)}
+.notice.ok{border-color:var(--good);background:var(--good-soft)}
+.pxalert{display:grid;gap:6px;padding:10px;border-radius:12px;margin:8px 0}
+.pxtoday{border-left:4px solid var(--accent)}
+.pxcats{display:grid;gap:6px}
+.pxdaysel{flex-wrap:nowrap;overflow-x:auto}
+.pxntot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:8px 0;font-variant-numeric:tabular-nums}
+.pxntot b{font-size:1.3rem}
+.pxmeal{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pxshop{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:2px}
+.pxshop li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.nomod-nutrition .hcard:has(img[src$="i-flame.webp"]),.nomod-poids .hcard:has(.bar.big),.nomod-muscu .sesscard{display:none}
+@media (max-width:420px){.pxfilters{grid-template-columns:1fr 1fr}.pxfilters select:last-child{grid-column:1/3}}
+.notice.ok{color:var(--fg)}
+.pxdaysel .chip{white-space:nowrap;flex:0 0 auto}
+.pxedctl .ib{width:34px;height:34px;min-width:34px}
+.pxedh .thumb{width:40px;height:40px}.pxedh{grid-template-columns:40px minmax(0,1fr) auto}
+.pxrrun #pxr-clock{font-size:3.4rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+@media (max-width:420px){.pxedh{grid-template-columns:40px minmax(0,1fr)}.pxedctl{grid-column:1/-1;justify-content:flex-end}}
 .obgrid{display:grid;gap:8px}.obgrid.two{grid-template-columns:1fr 1fr}.obgrid.three{grid-template-columns:repeat(3,1fr)}.obgrid.four{grid-template-columns:repeat(4,1fr)}
 .obopt{display:grid;gap:2px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);font:inherit}
 .obgrid.two .obopt,.obgrid.three .obopt,.obgrid.four .obopt{text-align:center}
@@ -4408,6 +4505,1208 @@ document.addEventListener("click", e => { const t = e.target.closest("[data-fave
       aiNote: "Copie personnelle de cet aliment : tes modifications remplaceront l'original dans tes favoris. La base d'origine ne change pas." } }
   fb.open = true; fb.msg = ""; render(); setTimeout(() => { const el = document.querySelector(".fbcreate"); if(el) el.scrollIntoView({ block: "start", behavior: "smooth" }) }, 30) }, true);
 
+/* =====================  EXTENSIONS (décembre 2026) : exercices, mes séances, sports, routines, plans, nutrition  ===================== */
+const PX = { q: "", zone: "", side: "front", cat: "", eq: "", lvl: "", open: "", pick: null, limit: 60, msg: "", tr: {}, trBusy: "" };
+if(!EXTRA_COLLS.includes("plans")){ EXTRA_COLLS.push("plans"); state.plans = state.plans || {} }
+const PX_NORM = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " ");
+const pxEsc = s => esc(s).replace(/'/g, "&#39;");
+function pxSafe(f){ try{ return f() }catch(e){ console.warn(e); return `<section class="card"><span class="notice">Cet écran a rencontré une erreur : ${esc(e.message || e)}</span></section>` } }
+
+/* ---------- zones musculaires détaillées ---------- */
+const PX_ZONES = {
+  pecs: ["Pectoraux", "front"], epaules: ["Épaules", "both"], biceps: ["Biceps", "front"], avantbras: ["Avant-bras", "both"], abdos: ["Abdos", "front"], obliques: ["Obliques", "front"],
+  quadriceps: ["Quadriceps", "front"], adducteurs: ["Adducteurs", "front"], abducteurs: ["Abducteurs", "front"], cou: ["Cou", "front"],
+  trapezes: ["Trapèzes", "back"], dorsaux: ["Grand dorsal", "back"], milieudos: ["Milieu du dos", "back"], lombaires: ["Lombaires", "back"], triceps: ["Triceps", "back"],
+  fessiers: ["Fessiers", "back"], ischios: ["Ischio-jambiers", "back"], mollets: ["Mollets", "both"] };
+const PX_ZONE_ATLAS = { pecs: ["pec_stern", "pec_clav"], epaules: ["delt_ant", "delt_lat", "delt_post"], biceps: ["bic_long", "bic_short", "brachialis"], triceps: ["tri_long", "tri_lat", "tri_med"],
+  avantbras: ["fa_flex", "fa_ext", "brachiorad"], abdos: ["rectus", "transv"], obliques: ["ext_obl", "int_obl"], dorsaux: ["lats", "teres_maj"], milieudos: ["rhomb", "trap_mid"], trapezes: ["trap_sup"],
+  lombaires: ["erect"], fessiers: ["glute_max", "glute_med"], quadriceps: ["rf", "vl", "vm", "vi"], ischios: ["bf", "st", "sm"], mollets: ["gast_med", "gast_lat", "soleus"], adducteurs: ["add"],
+  abducteurs: ["glute_med", "tfl"], cou: ["trap_sup"] };
+const PX_ZONE_LIB = { pecs: "pecs", epaules: "épaules", biceps: "biceps", triceps: "triceps", avantbras: "biceps", abdos: "abdos", obliques: "abdos", dorsaux: "dos", milieudos: "dos", trapezes: "dos",
+  lombaires: "dos", fessiers: "jambes", quadriceps: "quadriceps", ischios: "ischios", mollets: "mollets", adducteurs: "jambes", abducteurs: "jambes", cou: "dos" };
+const PX_LIBMUS = { pecs: ["pecs"], dos: ["dorsaux", "milieudos"], "épaules": ["epaules"], jambes: ["quadriceps", "fessiers"], triceps: ["triceps"], biceps: ["biceps"], abdos: ["abdos"], ischios: ["ischios"], mollets: ["mollets"], quadriceps: ["quadriceps"] };
+const PX_SYN = [
+  [/^(abdo|abdos|abdominaux|ventre|gainage|sangle|core|tablette)/, ["abdos", "obliques"]], [/^(oblique)/, ["obliques"]], [/^(pec|pecs|pectora|poitrine|torse)/, ["pecs"]],
+  [/^(dos|dorsa|lats)$/, ["dorsaux", "milieudos", "lombaires", "trapezes"]], [/^(epaule|deltoide|delto)/, ["epaules"]], [/^(bras)$/, ["biceps", "triceps", "avantbras"]], [/^(biceps|bicep)$/, ["biceps"]],
+  [/^(triceps|tricep)$/, ["triceps"]], [/^(avant-bras|avantbras|poignet|grip)/, ["avantbras"]], [/^(jambe|jambes|cuisse|cuisses)$/, ["quadriceps", "ischios", "fessiers", "adducteurs", "mollets"]],
+  [/^(quadri|quad)/, ["quadriceps"]], [/^(ischio)/, ["ischios"]], [/^(fesse|fessier|glute|booty)/, ["fessiers"]], [/^(mollet)/, ["mollets"]], [/^(lombaire|lombes)/, ["lombaires"]],
+  [/^(trapeze|trap)s?$/, ["trapezes"]], [/^(cou|nuque)$/, ["cou"]], [/^(adducteur)/, ["adducteurs"]], [/^(abducteur)/, ["abducteurs"]]];
+const PX_CATS = { muscu: "Musculation", etirement: "Étirement", mobilite: "Mobilité", echauffement: "Échauffement", plio: "Pliométrie", force: "Force athlétique", halte: "Haltérophilie",
+  strongman: "Strongman", cardio: "Cardio", course: "Éducatif de course", massage: "Auto-massage", gainage: "Gainage et abdos" };
+const PX_EQ = { pdc: "Poids du corps", halteres: "Haltères", barre: "Barre", ez: "Barre EZ", poulie: "Poulie", machine: "Machine", kettlebell: "Kettlebell", elastique: "Élastique", medball: "Médecine-ball",
+  ballon: "Ballon", rouleau: "Rouleau", autre: "Autre", aucun: "Sans matériel" };
+const PX_LVL = ["", "Débutant", "Intermédiaire", "Confirmé"];
+
+/* ---------- exercices maison (consignes en français) ---------- */
+const PX_HOUSE = [
+  ["planche-genoux", "Planche sur les genoux", "gainage", "pdc", 1, ["abdos"], ["epaules"], "Comme la planche, genoux au sol|Corps aligné des genoux à la tête|Version pour débuter"],
+  ["planche-epaules", "Planche avec touchers d'épaules", "gainage", "pdc", 2, ["abdos", "obliques"], ["epaules"], "Position de pompe, pieds écartés|Touche l'épaule opposée sans faire tourner le bassin|Alterne lentement"],
+  ["planche-dyn", "Planche dynamique (montée-descente)", "gainage", "pdc", 2, ["abdos"], ["triceps", "epaules"], "Depuis la planche sur avant-bras, monte en appui sur les mains une main après l'autre|Redescends sur les avant-bras|Garde le bassin stable"],
+  ["gainage-lat-rot", "Gainage latéral avec rotation", "gainage", "pdc", 2, ["obliques"], ["epaules", "abdos"], "Sur un avant-bras, corps aligné|Passe le bras libre sous le buste puis ouvre vers le plafond|Change de côté"],
+  ["gainage-lat-genou", "Gainage latéral genoux au sol", "gainage", "pdc", 1, ["obliques"], ["abdos"], "Sur un avant-bras, genoux pliés au sol|Pousse la hanche vers le haut|Tiens puis change de côté"],
+  ["crunch-velo", "Crunch vélo", "gainage", "pdc", 1, ["abdos", "obliques"], [], "Sur le dos, mains derrière la tête sans tirer sur la nuque|Amène le coude vers le genou opposé en tendant l'autre jambe|Alterne sans à-coups"],
+  ["releve-jambes-sol", "Relevé de jambes allongé", "gainage", "pdc", 1, ["abdos"], [], "Sur le dos, mains sous les fesses|Monte les jambes tendues à la verticale|Redescends lentement sans toucher le sol"],
+  ["v-ups", "V-ups", "gainage", "pdc", 2, ["abdos"], [], "Allongé bras au-dessus de la tête|Monte en même temps buste et jambes tendues pour toucher les pieds|Redescends contrôlé"],
+  ["bird-dog", "Bird dog", "gainage", "pdc", 1, ["lombaires", "abdos"], ["fessiers", "epaules"], "À quatre pattes, dos neutre|Tends bras et jambe opposés sans bouger le bassin|Tiens 2 s et alterne"],
+  ["l-sit", "L-sit", "gainage", "pdc", 3, ["abdos"], ["triceps", "quadriceps"], "Mains au sol ou sur des parallettes|Décolle les fesses, jambes tendues devant|Tiens bras verrouillés"],
+  ["dragon-flag", "Dragon flag", "gainage", "pdc", 3, ["abdos"], ["lombaires"], "Allongé sur un banc, mains derrière la tête tenant le banc|Monte le corps gainé à la verticale sur les épaules|Redescends très lentement, corps droit"],
+  ["crunch-talon", "Crunch talons (touchers)", "gainage", "pdc", 1, ["obliques"], ["abdos"], "Sur le dos, genoux pliés, épaules décollées|Va toucher un talon puis l'autre en restant enroulé|Petits mouvements rapides"],
+  ["mountain-lent", "Mountain climbers lents", "gainage", "pdc", 1, ["abdos"], ["epaules", "quadriceps"], "Position de pompe|Amène un genou vers la poitrine, reviens, change|Garde le bassin bas et stable"],
+  ["superman-hold", "Superman tenu", "gainage", "pdc", 1, ["lombaires"], ["fessiers"], "À plat ventre, bras devant|Décolle bras, poitrine et jambes|Tiens en regardant le sol"],
+  ["pont-fessier-pdc", "Pont fessier au sol", "muscu", "pdc", 1, ["fessiers"], ["ischios", "lombaires"], "Sur le dos, pieds à plat près des fesses|Pousse dans les talons pour monter le bassin|Serre les fessiers en haut, redescends lentement"],
+  ["squat-saute", "Squat sauté", "plio", "pdc", 2, ["quadriceps", "fessiers"], ["mollets"], "Descends en squat|Saute le plus haut possible|Réceptionne-toi en souplesse et enchaîne"],
+  ["burpee", "Burpees", "cardio", "pdc", 2, ["quadriceps", "pecs"], ["epaules", "abdos"], "Accroupis, mains au sol|Saute pieds en arrière, pompe facultative|Ramène les pieds et saute bras en l'air"],
+  ["jumping-jack", "Jumping jacks", "cardio", "pdc", 1, ["mollets"], ["epaules"], "Saute en écartant bras et jambes|Reviens pieds joints bras le long du corps|Rythme régulier"],
+  ["fente-laterale", "Fente latérale", "muscu", "pdc", 1, ["quadriceps", "adducteurs"], ["fessiers"], "Grand pas sur le côté|Fléchis la jambe d'appui, l'autre reste tendue|Repousse pour revenir"],
+  ["cossack", "Squat cosaque", "mobilite", "pdc", 2, ["adducteurs", "quadriceps"], ["fessiers"], "Pieds très écartés|Descends sur une jambe, l'autre tendue pointe vers le haut|Passe d'un côté à l'autre"],
+  ["pistol-assist", "Squat sur une jambe assisté", "muscu", "pdc", 2, ["quadriceps", "fessiers"], [], "Tiens un appui (poteau, sangle)|Descends sur une jambe, l'autre tendue devant|Remonte en poussant dans le talon"],
+  ["nordic-assist", "Nordic hamstring assisté", "muscu", "pdc", 3, ["ischios"], [], "À genoux, chevilles bloquées|Descends le buste droit le plus lentement possible|Rattrape-toi avec les mains, remonte en t'aidant"],
+  ["pompes-genoux", "Pompes sur les genoux", "muscu", "pdc", 1, ["pecs"], ["triceps", "epaules"], "Genoux au sol, corps aligné des genoux à la tête|Descends la poitrine près du sol|Pousse fort"],
+  ["pompes-archer", "Pompes archer", "muscu", "pdc", 3, ["pecs"], ["triceps", "epaules"], "Mains très écartées|Descends vers une main, l'autre bras reste tendu|Alterne les côtés"],
+  ["dips-chaise", "Dips sur chaise", "muscu", "pdc", 1, ["triceps"], ["pecs", "epaules"], "Mains sur le bord d'une chaise stable|Descends en pliant les coudes vers l'arrière|Pousse pour remonter"],
+  ["rowing-table", "Rowing sous une table", "muscu", "pdc", 2, ["dorsaux", "milieudos"], ["biceps"], "Allongé sous une table solide, mains au bord|Tire la poitrine vers la table, corps gainé|Redescends contrôlé"],
+  ["superman-yt", "Y-T au sol", "muscu", "pdc", 1, ["milieudos", "trapezes"], ["epaules"], "À plat ventre|Monte les bras en Y puis en T, pouces vers le plafond|Serre les omoplates"],
+  ["chaise-murale", "Chaise contre le mur", "muscu", "pdc", 1, ["quadriceps"], ["fessiers"], "Dos au mur, cuisses parallèles au sol|Genoux au-dessus des chevilles|Tiens le temps prévu"],
+  ["mollets-marche", "Mollets sur une marche", "muscu", "pdc", 1, ["mollets"], [], "Avant des pieds sur une marche|Descends les talons sous la marche|Monte le plus haut possible"],
+  ["gamme-skip-a", "Montées de genoux (skipping A)", "course", "pdc", 1, ["quadriceps"], ["mollets", "abdos"], "Monte le genou à hauteur de hanche|Pose l'avant du pied sous le bassin|Bras actifs, petites foulées rapides"],
+  ["gamme-talons", "Talons-fesses", "course", "pdc", 1, ["ischios"], ["mollets"], "Ramène les talons vers les fesses|Reste sur l'avant du pied|Fréquence élevée"],
+  ["gamme-skip-b", "Skipping B (jambe tendue griffée)", "course", "pdc", 2, ["ischios", "quadriceps"], [], "Monte le genou, tends la jambe devant|Ramène le pied en griffant le sol vers l'arrière|Rythme régulier"],
+  ["gamme-bondissantes", "Foulées bondissantes", "course", "pdc", 2, ["quadriceps", "mollets"], ["fessiers"], "Grandes foulées en bondissant|Pousse fort sur la jambe arrière|Atterris sur l'avant du pied"],
+  ["gamme-chasses", "Pas chassés", "course", "pdc", 1, ["adducteurs", "abducteurs"], ["mollets"], "De profil, pas chassés sans croiser les pieds|Reste bas sur les appuis|Change de côté"],
+  ["gamme-acceleration", "Accélérations progressives (lignes droites)", "course", "pdc", 1, ["quadriceps", "ischios"], ["mollets"], "60 à 100 m en accélérant progressivement|Termine vite mais relâché|Retour en marchant"],
+  ["gamme-cotes", "Montées de côte courtes", "course", "pdc", 2, ["quadriceps", "fessiers"], ["mollets"], "Côte de 6 à 10 %|8 à 15 s d'effort vif|Redescends en marchant"],
+  ["rot-thoracique", "Rotation thoracique à quatre pattes", "mobilite", "pdc", 1, ["milieudos"], ["obliques"], "Main derrière la tête|Tourne le coude vers le plafond en suivant du regard|Bassin immobile"],
+  ["hanche-9090", "Mobilité 90/90 des hanches", "mobilite", "pdc", 1, ["fessiers", "abducteurs"], [], "Assis, les deux genoux à 90°|Bascule les genoux d'un côté à l'autre sans les mains si possible|Buste droit"],
+  ["chat-vache", "Chat-vache", "mobilite", "pdc", 1, ["lombaires"], ["abdos"], "À quatre pattes|Arrondis le dos en expirant puis creuse en inspirant|Mouvement lent"],
+  ["fente-basse", "Fente basse (fléchisseurs de hanche)", "etirement", "pdc", 1, ["quadriceps"], ["abdos"], "Genou arrière au sol|Avance le bassin sans cambrer|Change de côté"],
+  ["pigeon", "Posture du pigeon", "etirement", "pdc", 1, ["fessiers"], ["lombaires"], "Jambe avant pliée devant toi, l'autre tendue derrière|Penche le buste vers l'avant|Respire et relâche"],
+  ["wall-slide", "Glissés au mur (wall slides)", "mobilite", "pdc", 1, ["epaules", "trapezes"], ["milieudos"], "Dos et avant-bras contre le mur|Fais glisser les bras vers le haut sans décoller|Redescends en serrant les omoplates"],
+  ["dislocation", "Passages d'épaules au bâton ou à l'élastique", "mobilite", "elastique", 1, ["epaules"], ["pecs"], "Prise large|Passe les bras tendus au-dessus de la tête jusque derrière|Reviens devant, sans forcer"],
+  ["cheville-genou-mur", "Mobilité de cheville genou au mur", "mobilite", "pdc", 1, ["mollets"], [], "Pied à 10 cm du mur|Avance le genou vers le mur sans décoller le talon|Recule le pied si c'est facile"],
+  ["rotation-poignets", "Rotations des poignets", "echauffement", "pdc", 1, ["avantbras"], [], "Doigts croisés|Fais des cercles dans les deux sens|Relâché"],
+  ["cercles-hanches-debout", "Cercles de hanches debout", "echauffement", "pdc", 1, ["fessiers"], ["lombaires"], "Mains sur les hanches|Grands cercles avec le bassin|Change de sens"],
+  ["fentes-avant-alt", "Fentes avant alternées", "echauffement", "pdc", 1, ["quadriceps", "fessiers"], [], "Grand pas en avant, genou arrière près du sol|Repousse pour revenir|Alterne"]
+];
+
+/* ---------- base d'exercices (bibliothèque libre de droits, traduite) ---------- */
+const PX_DB = { list: null, map: {}, loading: false, err: "" };
+function pxHouse(){
+  return PX_HOUSE.map(([id, n, cat, eq, lv, p, s, ins]) => ({ id: "h-" + id, n, en: "", cat, eq, lv, p, s, img: "", ins: ins.split("|"), fr: true, src: "maison" }));
+}
+function pxLibItems(){
+  return Object.values(LIB).filter(x => !String(x.id).startsWith("x-") && !String(x.id).startsWith("h-")).map(x => {
+    const z = (PX_LIBMUS[x.mus] || []).slice();
+    return { id: x.id, n: x.n, en: "", cat: x.pat === "core" || x.pat === "core_lat" ? "gainage" : "muscu", eq: ({ "poids du corps": "pdc", "haltères": "halteres" }[x.eq] || x.eq || "aucun"), lv: 0, p: z, s: [], img: "", icon: x.icon, ins: [], fr: true, src: "appli" };
+  });
+}
+async function pxLoadDB(){
+  if(PX_DB.list || PX_DB.loading) return; PX_DB.loading = true;
+  let raw = null;
+  try{ const r = await fetch("data/exdb.json"); if(!r.ok) throw new Error("HTTP " + r.status); raw = await r.json() }catch(e){ PX_DB.err = "La grande base d'exercices n'a pas pu se charger (" + (e.message || "erreur") + "). Les exercices de l'appli restent disponibles." }
+  const list = pxLibItems().concat(pxHouse());
+  if(raw) raw.forEach(([id, n, en, cat, eq, lv, p, s, img, ins, mech, force]) => list.push({ id, n, en, cat, eq, lv, p, s, img: img || 0, ins, fr: false, mech, force, src: "free-exercise-db" }));
+  list.forEach(x => { x._t = PX_NORM(x.n + " " + x.en + " " + (PX_CATS[x.cat] || "") + " " + (PX_EQ[x.eq] || "")); PX_DB.map[x.id] = x });
+  PX_DB.list = list; PX_DB.loading = false; pxRegisterAll(); safeRender();
+}
+/* exercices de la base -> utilisables dans les séances, l'atlas et les statistiques */
+function pxRegister(x){
+  if(!x || LIB[x.id] || !(String(x.id).startsWith("x-") || String(x.id).startsWith("h-"))) return;
+  const mus = PX_ZONE_LIB[x.p[0]] || "abdos", time = /gainage|etirement|mobilite|massage|echauffement/.test(x.cat) && !/crunch|releve|v-ups|crunch|pont|pompes|squat|fente/.test(x.id);
+  LIB[x.id] = { id: x.id, n: x.n, pat: "", mus, eq: PX_EQ[x.eq] || "", rest: x.cat === "muscu" || x.cat === "force" ? 90 : 45, time, bw: x.eq === "pdc", icon: x.img && window.WA_CONFIG ? "../ex/" + x.img : ({ gainage: "gainage", cardio: "i-flame", plio: "i-flame", course: "i-steps", muscu: "i-dumbbell", force: "i-dumbbell" }[x.cat] || "i-muscle") };
+}
+function pxRegisterAll(){ Object.values(state.customs || {}).forEach(c => (c && c.ex || []).forEach(e => pxRegister(PX_DB.map[e.id]))) }
+const _pxAtDefault = atDefault;
+atDefault = function(id){
+  const x = PX_DB.map[id];
+  if(x && (String(id).startsWith("x-") || String(id).startsWith("h-"))){
+    if(_atCache[id]) return _atCache[id];
+    const L = {}; x.p.forEach(z => (PX_ZONE_ATLAS[z] || []).forEach(a => L[a] = 1)); x.s.forEach(z => (PX_ZONE_ATLAS[z] || []).forEach(a => { if(!L[a]) L[a] = .5 }));
+    const list = Object.entries(L).filter(([a]) => ATM[a]); return _atCache[id] = { list, src: list.length ? "base d'exercices" : "aucune" };
+  }
+  return _pxAtDefault(id);
+};
+const _pxExInfo = exInfo;
+exInfo = function(id, cur){ if(!LIB[id] && PX_DB.map[id]) pxRegister(PX_DB.map[id]); return _pxExInfo(id, cur) };
+
+/* ---------- recherche ---------- */
+function pxSearch(q, zone, f){
+  const list = PX_DB.list || pxLibItems().concat(pxHouse());
+  const toks = PX_NORM(q).split(/[^a-z0-9-]+/).filter(Boolean);
+  const want = []; const txt = [];
+  toks.forEach(t => { const s = PX_SYN.find(([re]) => re.test(t)); if(s) want.push(s[1]); else if(t.length > 1 && !["de", "du", "des", "la", "le", "les", "a", "au", "aux", "et", "en", "pour"].includes(t)) txt.push(t) });
+  const out = [];
+  for(const x of list){
+    if(f.cat && x.cat !== f.cat) continue;
+    if(f.eq && x.eq !== f.eq) continue;
+    if(f.lvl && x.lv && x.lv > +f.lvl) continue;
+    if(zone && !x.p.includes(zone) && !x.s.includes(zone)) continue;
+    let sc = 0, ok = true;
+    for(const g of want){ const hp = x.p.some(z => g.includes(z)), hs = x.s.some(z => g.includes(z)); if(!hp && !hs){ ok = false; break } sc += hp ? 6 : 2 }
+    if(!ok) continue;
+    for(const t of txt){ const i = x._t ? x._t.indexOf(t) : PX_NORM(x.n).indexOf(t); if(i < 0){ ok = false; break } sc += i === 0 ? 5 : 3 }
+    if(!ok) continue;
+    if(zone) sc += x.p.includes(zone) ? 4 : 1;
+    sc += x.fr ? 2 : 0; sc += x.src === "appli" ? 2 : 0; sc -= (x.lv || 1) * .2;
+    out.push([sc, x]);
+  }
+  out.sort((a, b) => b[0] - a[0] || a[1].n.localeCompare(b[1].n, "fr"));
+  return out.map(o => o[1]);
+}
+
+/* ---------- corps à toucher (schéma) ---------- */
+const PX_BODY_BASE = `<circle cx="100" cy="32" r="19"/><rect x="90" y="48" width="20" height="18" rx="6"/>
+  <path d="M60 66 Q100 56 140 66 L152 82 Q148 140 134 200 L138 238 Q100 252 62 238 L66 200 Q52 140 48 82 Z"/>
+  <path d="M50 78 Q34 84 33 112 L27 170 Q22 212 20 252 L34 254 Q38 212 43 172 L56 120 Z"/><path d="M150 78 Q166 84 167 112 L173 170 Q178 212 180 252 L166 254 Q162 212 157 172 L144 120 Z"/>
+  <path d="M64 236 Q58 290 64 332 Q60 372 66 412 L88 412 Q92 372 89 332 Q99 290 99 246 Z"/><path d="M136 236 Q142 290 136 332 Q140 372 134 412 L112 412 Q108 372 111 332 Q101 290 101 246 Z"/>`;
+const PX_BODY = {
+  front: [["cou", `<rect x="92" y="52" width="16" height="13" rx="4"/>`], ["epaules", `<ellipse cx="56" cy="84" rx="12" ry="10"/><ellipse cx="144" cy="84" rx="12" ry="10"/>`],
+    ["pecs", `<path d="M66 88 Q82 82 98 88 L98 118 Q82 124 66 114 Z"/><path d="M102 88 Q118 82 134 88 L134 114 Q118 124 102 118 Z"/>`],
+    ["biceps", `<ellipse cx="42" cy="120" rx="7" ry="20"/><ellipse cx="158" cy="120" rx="7" ry="20"/>`], ["avantbras", `<ellipse cx="31" cy="202" rx="6" ry="27"/><ellipse cx="169" cy="202" rx="6" ry="27"/>`],
+    ["abdos", `<rect x="88" y="124" width="24" height="70" rx="7"/>`], ["obliques", `<path d="M68 124 L85 128 L85 192 L72 196 Q65 160 68 124 Z"/><path d="M132 124 L115 128 L115 192 L128 196 Q135 160 132 124 Z"/>`],
+    ["abducteurs", `<ellipse cx="66" cy="238" rx="6" ry="13"/><ellipse cx="134" cy="238" rx="6" ry="13"/>`],
+    ["quadriceps", `<path d="M71 248 Q80 241 90 248 L88 320 Q80 328 72 320 Z"/><path d="M110 248 Q120 241 129 248 L128 320 Q120 328 112 320 Z"/>`],
+    ["adducteurs", `<path d="M91 250 L98 250 L96 300 L91 296 Z"/><path d="M102 250 L109 250 L109 296 L104 300 Z"/>`],
+    ["mollets", `<ellipse cx="77" cy="366" rx="7" ry="28"/><ellipse cx="123" cy="366" rx="7" ry="28"/>`]],
+  back: [["trapezes", `<path d="M80 60 L120 60 L134 76 L100 98 L66 76 Z"/>`], ["epaules", `<ellipse cx="56" cy="86" rx="12" ry="10"/><ellipse cx="144" cy="86" rx="12" ry="10"/>`],
+    ["dorsaux", `<path d="M64 98 L94 102 L92 160 Q75 150 66 130 Z"/><path d="M136 98 L106 102 L108 160 Q125 150 134 130 Z"/>`], ["milieudos", `<rect x="94" y="100" width="12" height="56" rx="4"/>`],
+    ["lombaires", `<rect x="84" y="164" width="32" height="34" rx="7"/>`], ["triceps", `<ellipse cx="42" cy="120" rx="7" ry="20"/><ellipse cx="158" cy="120" rx="7" ry="20"/>`],
+    ["avantbras", `<ellipse cx="31" cy="202" rx="6" ry="27"/><ellipse cx="169" cy="202" rx="6" ry="27"/>`],
+    ["fessiers", `<path d="M66 208 Q82 201 98 211 L98 244 Q82 252 66 240 Z"/><path d="M134 208 Q118 201 102 211 L102 244 Q118 252 134 240 Z"/>`],
+    ["ischios", `<path d="M70 256 Q80 249 90 256 L88 322 Q80 330 72 322 Z"/><path d="M130 256 Q120 249 110 256 L112 322 Q120 330 128 322 Z"/>`],
+    ["mollets", `<ellipse cx="77" cy="362" rx="9" ry="27"/><ellipse cx="123" cy="362" rx="9" ry="27"/>`]] };
+function pxBodyHTML(sel, attr){
+  const one = side => `<svg viewBox="0 0 200 420" class="pxbody" role="group" aria-label="Corps vu de ${side === "front" ? "face" : "dos"}"><g class="pxsil">${PX_BODY_BASE}</g>
+    ${PX_BODY[side].map(([z, d]) => `<g class="pxz ${sel === z ? "on" : ""}" ${attr}="${z}" role="button" tabindex="0" aria-label="${PX_ZONES[z][0]}" aria-pressed="${sel === z}"><title>${PX_ZONES[z][0]}</title>${d}</g>`).join("")}</svg>`;
+  return `<div class="pxbodies"><div><span class="meta">Face</span>${one("front")}</div><div><span class="meta">Dos</span>${one("back")}</div></div>`;
+}
+
+/* ---------- écrans : bibliothèque d'exercices ---------- */
+const PX_CAT_ICO = { muscu: "M6 10h2v4H6zM16 10h2v4h-2zM8 11h8v2H8zM3 9h2v6H3zM19 9h2v6h-2z", gainage: "M3 14h18v2H3zM5 11h4l2-2h6v2h-5l-2 2H5z", etirement: "M12 3a2 2 0 110 4 2 2 0 010-4zM6 20l4-7-2-3 4-2 3 4 4 1-1 2-4-1-2 3 3 3-1 1-4-3-2 2z",
+  mobilite: "M12 4a8 8 0 108 8h-2a6 6 0 11-6-6V4zm0 0l3 3-3 3", cardio: "M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z", course: "M13 4a2 2 0 110 4 2 2 0 010-4zM7 21l3-6 2 2v5h2v-6l-2-3 1-3 2 2h4v-2h-3l-3-3-4 1-3 4 2 1 2-2-3 7z",
+  plio: "M12 3l4 6h-3v6h-2V9H8zM5 19h14v2H5z", echauffement: "M12 2c1 4-3 5-3 9a3 3 0 006 0c0-2-1-3-1-3 2 1 4 3 4 6a6 6 0 01-12 0c0-6 6-8 6-12z", massage: "M4 10h16v4H4zM2 11h2v2H2zm18 0h2v2h-2z",
+  force: "M6 10h2v4H6zM16 10h2v4h-2zM8 11h8v2H8zM3 9h2v6H3zM19 9h2v6h-2z", halte: "M5 10h14v2H5zM3 8h2v6H3zm16 0h2v6h-2zM11 12h2v8h-2z", strongman: "M4 16h16v3H4zM7 9h10l2 7H5z" };
+function pxIcon(x, cls){
+  if(x.icon) return `<img class="${cls || "thumb"}" src="icons/${esc(x.icon)}.webp" alt="" loading="lazy">`;
+  return `<span class="${cls || "thumb"} pxico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${PX_CAT_ICO[x.cat] || PX_CAT_ICO.muscu}"/></svg></span>`;
+}
+function pxChips(x){ return `<span class="mchips">${x.p.map(z => `<span class="mchip p">${esc((PX_ZONES[z] || [z])[0])}</span>`).join("")}${x.s.slice(0, 3).map(z => `<span class="mchip s">${esc((PX_ZONES[z] || [z])[0])}</span>`).join("")}</span>` }
+function pxRow(x, pickMode){
+  const on = pickMode && PX.pick && PX.pick.sel.includes(x.id);
+  return `<button class="pxrow ${on ? "on" : ""}" ${pickMode ? `data-pxpick="${pxEsc(x.id)}" aria-pressed="${on}"` : `data-pxopen="${pxEsc(x.id)}"`}>${pxIcon(x)}<span class="pxmid"><b>${esc(x.n)}</b><span class="meta">${esc(PX_CATS[x.cat] || "")} · ${esc(PX_EQ[x.eq] || "")}${x.lv ? " · " + PX_LVL[x.lv] : ""}</span>${pxChips(x)}</span>${pickMode ? `<span class="pxchk">${on ? "✓" : "+"}</span>` : `<span class="chev">›</span>`}</button>`;
+}
+function pxFilters(){
+  const sel = (id, cur, opts, l) => `<select id="${id}" aria-label="${l}"><option value="">${l}</option>${opts.map(([v, t]) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  return `<div class="pxfilters">${sel("px-cat", PX.cat, Object.entries(PX_CATS), "Tous les types")}${sel("px-eq", PX.eq, Object.entries(PX_EQ), "Tout le matériel")}${sel("px-lvl", PX.lvl, [["1", "Débutant"], ["2", "Jusqu'à intermédiaire"]], "Tous les niveaux")}</div>`;
+}
+function viewExLib(pickMode){
+  if(!PX_DB.list && !PX_DB.loading) pxLoadDB();
+  if(PX.open && !pickMode) return viewExSheet(PX.open);
+  const res = pxSearch(PX.q, PX.zone, { cat: PX.cat, eq: PX.eq, lvl: PX.lvl }), shown = res.slice(0, PX.limit);
+  const total = (PX_DB.list || []).length;
+  return `${pickMode ? "" : statusNotice()}
+  <section class="card"><h2 class="ttl">${pickMode ? "Ajouter des exercices" : "Exercices"}</h2>
+    <input type="search" id="px-q" placeholder="Rechercher : abdos, pompes, fessiers, kettlebell…" value="${pxEsc(PX.q)}" autocomplete="off">
+    ${pxFilters()}
+    <details class="pxbodywrap" ${PX.zone || !PX.q ? "open" : ""}><summary>Toucher une zone du corps${PX.zone ? " · " + esc(PX_ZONES[PX.zone][0]) : ""}</summary>${pxBodyHTML(PX.zone, "data-pxzone")}
+      <div class="chips">${Object.entries(PX_ZONES).map(([z, [l]]) => `<button class="chip ${PX.zone === z ? "on" : ""}" data-pxzone="${z}">${l}</button>`).join("")}</div></details>
+    <span class="meta">${PX_DB.loading ? "Chargement de la base complète…" : PX_DB.err ? esc(PX_DB.err) : `${res.length.toLocaleString("fr-FR")} exercice${res.length > 1 ? "s" : ""} sur ${total.toLocaleString("fr-FR")}`}${PX.zone || PX.q || PX.cat || PX.eq || PX.lvl ? ` · <button class="linkbtn" data-pxreset="1">Tout effacer</button>` : ""}</span></section>
+  ${pickMode && PX.pick.sel.length ? `<div class="pxpickbar"><span><b>${PX.pick.sel.length}</b> sélectionné${PX.pick.sel.length > 1 ? "s" : ""}</span><button class="btn" data-pxpickdone="1">Ajouter à la séance</button></div>` : ""}
+  <section class="card"><div class="pxlist">${shown.map(x => pxRow(x, pickMode)).join("") || `<p class="empty">Aucun exercice ne correspond. Essaie un autre mot ou retire un filtre.</p>`}</div>
+    ${res.length > shown.length ? `<button class="btn ghost wide" data-pxmore="1">Afficher plus (${res.length - shown.length} restants)</button>` : ""}</section>
+  ${pickMode ? `<section class="card"><button class="btn ghost wide" data-pxpickcancel="1">Annuler</button></section>` : pxCreditHTML()}`;
+}
+function pxCreditHTML(){
+  return `<section class="card"><span class="meta">Base d'exercices : exercices de l'appli, ajouts maison et <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">Free Exercise DB</a> (domaine public, licence Unlicense), noms traduits en français. Les consignes de cette base sont en anglais.</span></section>`;
+}
+function viewExSheet(id){
+  const x = PX_DB.map[id] || pxLibItems().find(e => e.id === id);
+  if(!x) return `<button class="back" data-pxclose="1">‹ Exercices</button><section class="card"><p class="empty">Exercice introuvable.</p></section>`;
+  const tr = PX.tr[id];
+  const hist = pxHistory(id);
+  return `<button class="back" data-pxclose="1">‹ Exercices</button>
+  <section class="card pxsheet">${x.img ? `<img class="pxphoto" data-pxph="${x.img}" alt="${pxEsc(x.n)}">` : x.icon ? `<img class="pxphoto icon" src="icons/${esc(x.icon)}.webp" alt="">` : ""}
+    <h2>${esc(x.n)}</h2>${x.en ? `<span class="meta">${esc(x.en)}</span>` : ""}
+    ${pxChips(x)}
+    <div class="kpis3"><div><span class="lbl">Type</span><span class="v sm">${esc(PX_CATS[x.cat] || "–")}</span></div><div><span class="lbl">Matériel</span><span class="v sm">${esc(PX_EQ[x.eq] || "–")}</span></div><div><span class="lbl">Niveau</span><span class="v sm">${x.lv ? PX_LVL[x.lv] : "–"}</span></div></div>
+    ${x.ins && x.ins.length ? `<span class="lbl">Consignes${x.fr || tr ? "" : " (en anglais)"}</span><ol class="pxins">${(tr || x.ins).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+      ${!x.fr && !tr && PX.canAI ? `<button class="linkbtn" data-pxtr="${pxEsc(id)}" ${PX.trBusy ? "disabled" : ""}>${PX.trBusy === id ? "Traduction en cours…" : "Traduire les consignes en français (IA)"}</button>` : ""}${tr ? `<span class="meta">Traduction automatique par IA, à relire.</span>` : ""}` : x.src === "appli" ? `<span class="meta">Exercice de ton programme : la technique et l'historique sont détaillés pendant la séance.</span>` : ""}
+    ${hist.length ? `<span class="lbl">Tes dernières fois</span><div class="pxhist">${hist.slice(0, 5).map(h => `<span><b>${fmtShort.format(parseKey(h.k))}</b> ${esc(h.txt)}</span>`).join("")}</div>` : ""}
+    <div class="row"><button class="btn" data-pxaddto="${pxEsc(id)}">Ajouter à une séance</button></div>
+    ${PX.addto === id ? pxAddToHTML(id) : ""}
+    <span class="meta">${x.src === "free-exercise-db" ? "Source : Free Exercise DB (domaine public). Photo de démonstration issue de la même base." : x.src === "maison" ? "Exercice ajouté à l'appli, consignes rédigées en français." : "Exercice de la bibliothèque d'origine de l'appli."}</span></section>`;
+}
+function pxHistory(id){
+  const out = [];
+  Object.keys(state.sessions).sort().reverse().slice(0, 120).forEach(k => { const s = state.sessions[k]; const e = s && s.ex && s.ex[id]; if(!e || !e.sets) return;
+    const sets = e.sets.filter(st => num(st.r) != null); if(!sets.length) return;
+    out.push({ k, txt: sets.map(st => (num(st.kg) != null ? fmt(num(st.kg), num(st.kg) % 1 ? 1 : 0) + " kg × " : "") + st.r).join(" · ") }) });
+  return out;
+}
+function pxAddToHTML(id){
+  const mine = Object.entries(state.customs || {}).filter(([, c]) => c && !c.archived);
+  return `<div class="pxaddto"><span class="lbl">Dans quelle séance ?</span>
+    <button class="crow" data-pxaddnew="${pxEsc(id)}"><b>+ Nouvelle séance</b><span class="meta">Ouvre l'éditeur avec cet exercice</span></button>
+    ${mine.map(([cid, c]) => `<button class="crow" data-pxaddcust="${cid}|${pxEsc(id)}"><b>${esc(c.name)}</b><span class="meta">${(c.ex || []).length} exercice${(c.ex || []).length > 1 ? "s" : ""}</span></button>`).join("")}</div>`;
+}
+async function pxTranslate(id){
+  const x = PX_DB.map[id]; if(!x || PX.trBusy) return;
+  PX.trBusy = id; render();
+  try{
+    const sample = await window.claude.use("sample"); if(!sample) throw new Error("IA indisponible");
+    const r = await sample.json(`Traduis en français ces consignes d'un exercice de musculation nommé « ${x.n} ». Réponds uniquement par un tableau JSON de chaînes, une par étape, dans le même ordre, avec un français simple et précis, en tutoyant.\n\n${JSON.stringify(x.ins)}`, { modelTier: "quick" });
+    if(Array.isArray(r) && r.length) PX.tr[id] = r.map(String).slice(0, 12);
+  }catch(e){ PX.msg = "Traduction impossible pour le moment." }
+  PX.trBusy = ""; render();
+}
+(async () => { try{ const s = window.claude && window.claude.use ? await window.claude.use("sample") : null; PX.canAI = !!s && !window.WA_CONFIG }catch(e){ PX.canAI = false } })();
+
+/* photos : un fichier par photo sur le web, regroupées par lots dans la version Claude (limite de fichiers) */
+const PX_CHUNK = 60, pxChunks = {};
+async function pxPhoto(n){ if(window.WA_CONFIG) return "ex/" + n + ".webp"; const c = Math.floor((n - 1) / PX_CHUNK);
+  if(!pxChunks[c]) pxChunks[c] = fetch("ex/p" + c + ".json").then(r => r.ok ? r.json() : {}).catch(() => ({})); const m = await pxChunks[c]; return m[n] || "" }
+function pxFillPhotos(){ document.querySelectorAll("img[data-pxph]:not([src])").forEach(img => { pxPhoto(+img.dataset.pxph).then(u => { if(u) img.src = u; else img.remove() }) }) }
+
+/* ---------- MES SÉANCES : création de A à Z, modèles, import et export ---------- */
+const PXS = { ed: null, msg: "", imp: null, impTxt: "", folder: "", share: "" };
+const PX_BLOCKS = [["warm", "Échauffement"], ["main", "Corps de séance"], ["cool", "Retour au calme"]];
+const PX_MODES = [["reps", "Charge × reps"], ["bw", "Poids du corps × reps"], ["time", "Durée"], ["dist", "Distance"]];
+const PX_COLORS = ["#62BDF6", "#E0524F", "#3FB97B", "#EE9A3E", "#A57CF0", "#F06EAA", "#8A94A6"];
+function pxT(e){ const s = e.sets || 1, r = String(e.reps || "").trim();
+  if(e.mode === "time") return s + "×" + (r || "30") + " s";
+  if(e.mode === "dist") return s + "×" + (r || "400") + " m";
+  return s + "×" + (r || "10"); }
+function pxNewEx(id){
+  const x = PX_DB.map[id] || (LIB[id] ? { id, n: LIB[id].n, cat: "muscu", eq: "" } : null); if(!x) return null;
+  pxRegister(PX_DB.map[id]);
+  const L = LIB[id] || {}, time = L.time || /etirement|mobilite|gainage|massage/.test(x.cat) && /planche|gainage|hollow|tenu|chaise|etirement|posture|l-sit/.test(PX_NORM(x.n + " " + x.cat));
+  return { id, n: x.n, mode: time ? "time" : (L.bw || x.eq === "pdc" ? "bw" : "reps"), sets: x.cat === "etirement" || x.cat === "mobilite" ? 1 : 3, reps: time ? "30" : x.cat === "cardio" ? "20" : "10", load: "", rest: L.rest || (x.cat === "muscu" ? 90 : 45),
+    block: x.cat === "echauffement" ? "warm" : x.cat === "etirement" ? "cool" : "main", grp: "", note: "" };
+}
+function pxEdOpen(id, addEx){
+  const c = id && state.customs[id];
+  const doc = c ? JSON.parse(JSON.stringify(c)) : { name: "", folder: PXS.folder || "", color: PX_COLORS[0], ex: [], v: 2 };
+  doc.ex = (doc.ex || []).map(e => Object.assign({ mode: LIB[e.id] && LIB[e.id].time ? "time" : "reps", reps: (String(e.t || "").split("×")[1] || "").replace(/[^\d–-]/g, "") || "10", load: "", block: "main", grp: "", note: "" }, e));
+  (addEx || []).forEach(x => { const e = pxNewEx(x); if(e) doc.ex.push(e) });
+  PXS.ed = { id: id || null, doc }; PXS.msg = ""; state.tab = "messeances"; PX.open = ""; PX.addto = "";
+}
+function pxEstMin(doc){ return Math.round((doc.ex || []).reduce((a, e) => a + (e.sets || 1) * ((e.mode === "time" ? (num(e.reps) || 30) : e.mode === "dist" ? (num(e.reps) || 400) / 4 : 40) + (+e.rest || 60)), 0) / 60) }
+function pxEdHTML(){
+  const ed = PXS.ed, d = ed.doc, folders = pxFolders();
+  const rows = PX_BLOCKS.map(([b, bl]) => { const list = d.ex.map((e, i) => [e, i]).filter(([e]) => (e.block || "main") === b);
+    if(!list.length && b !== "main") return "";
+    return `<span class="lbl pxblk">${bl}</span>${list.map(([e, i]) => pxEdRow(e, i, d)).join("") || `<p class="meta">Aucun exercice pour l'instant.</p>`}` }).join("");
+  return `<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${ed.id ? "Modifier la séance" : "Nouvelle séance"}</h2><button class="btn ghost" data-pxedclose="1">Fermer</button></div>
+    <div class="field"><label for="px-ed-name">Nom</label><input type="text" id="px-ed-name" maxlength="40" value="${pxEsc(d.name)}" placeholder="ex. Pecs lourd, Abdos 15 min"></div>
+    <div class="fgrid"><div class="field"><label for="px-ed-folder">Dossier</label><input type="text" id="px-ed-folder" list="px-folders" maxlength="24" value="${pxEsc(d.folder || "")}" placeholder="ex. Salle, Maison"><datalist id="px-folders">${folders.map(f => `<option value="${pxEsc(f)}">`).join("")}</datalist></div>
+      <div class="field"><label>Couleur</label><div class="pxcolors">${PX_COLORS.map(c => `<button class="${d.color === c ? "on" : ""}" style="background:${c}" data-pxcolor="${c}" aria-label="Couleur ${c}"></button>`).join("")}</div></div></div></section>
+  <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Exercices</h2><span class="meta">${d.ex.length} exercice${d.ex.length > 1 ? "s" : ""} · environ ${pxEstMin(d)} min</span></div>
+    ${rows}
+    <button class="btn wide" data-pxpickopen="1">+ Ajouter des exercices</button>
+    <span class="meta">Le lien ⛓ regroupe un exercice avec le suivant (superset ou circuit) : enchaîne-les sans repos, le repos se prend après le dernier.</span></section>
+  <section class="card">${PXS.msg ? `<span class="notice">${esc(PXS.msg)}</span>` : ""}
+    <div class="row"><button class="btn" data-pxedsave="start">Enregistrer et faire maintenant</button><button class="btn ghost" data-pxedsave="save">Enregistrer</button></div></section>`;
+}
+function pxEdRow(e, i, d){
+  const nx = d.ex[i + 1], linked = e.grp && nx && nx.grp === e.grp;
+  const u = e.mode === "time" ? "s" : e.mode === "dist" ? "m" : "reps";
+  return `<div class="pxed ${e.grp ? "grp" : ""}">
+    <div class="pxedh">${pxIcon(PX_DB.map[e.id] || { icon: LIB[e.id] && LIB[e.id].icon, cat: "muscu" })}<b>${e.grp ? `<span class="pxgrp">${esc(e.grp)}</span> ` : ""}${esc(e.n)}</b>
+      <span class="pxedctl"><button class="ib" data-pxmv="${i}|-1" aria-label="Monter" ${i ? "" : "disabled"}>↑</button><button class="ib" data-pxmv="${i}|1" aria-label="Descendre" ${i < d.ex.length - 1 ? "" : "disabled"}>↓</button><button class="ib" data-pxdup="${i}" aria-label="Dupliquer">⧉</button><button class="ib" data-pxdel="${i}" aria-label="Retirer">×</button></span></div>
+    <div class="pxedf">
+      <div class="field"><label>Séries</label><div class="sbctl"><button class="ib" data-pxsets="${i}|-1" aria-label="Une série de moins">−</button><span class="num">${e.sets}</span><button class="ib" data-pxsets="${i}|1" aria-label="Une série de plus">+</button></div></div>
+      <div class="field"><label for="pxf-${i}-reps">${u === "reps" ? "Reps" : u === "s" ? "Secondes" : "Mètres"}</label><input type="text" id="pxf-${i}-reps" data-pxf="${i}|reps" inputmode="${u === "reps" ? "text" : "numeric"}" value="${pxEsc(e.reps)}" placeholder="${u === "reps" ? "8-10" : u === "s" ? "45" : "400"}"></div>
+      ${e.mode === "reps" ? `<div class="field"><label for="pxf-${i}-load">Charge (kg)</label><input type="text" id="pxf-${i}-load" data-pxf="${i}|load" inputmode="decimal" value="${pxEsc(e.load)}" placeholder="auto"></div>` : ""}
+      <div class="field"><label for="pxf-${i}-rest">Repos</label><select id="pxf-${i}-rest" data-pxf="${i}|rest">${[0, 15, 30, 45, 60, 75, 90, 120, 150, 180, 240].map(s => `<option value="${s}" ${+e.rest === s ? "selected" : ""}>${s ? restLabel(s) : "aucun"}</option>`).join("")}</select></div>
+    </div>
+    <div class="pxedf">
+      <div class="field"><label for="pxf-${i}-mode">Mesure</label><select id="pxf-${i}-mode" data-pxf="${i}|mode">${PX_MODES.map(([v, l]) => `<option value="${v}" ${e.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      <div class="field"><label for="pxf-${i}-block">Bloc</label><select id="pxf-${i}-block" data-pxf="${i}|block">${PX_BLOCKS.map(([v, l]) => `<option value="${v}" ${(e.block || "main") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      ${i < d.ex.length - 1 ? `<button class="chip ${linked ? "on" : ""}" data-pxlink="${i}" aria-pressed="${!!linked}" title="Enchaîner avec l'exercice suivant">⛓ ${linked ? "Enchaîné" : "Enchaîner"}</button>` : ""}
+    </div>
+    <input type="text" class="pxnote" data-pxf="${i}|note" value="${pxEsc(e.note)}" placeholder="Note (tempo, prise, réglage machine…)" aria-label="Note pour ${pxEsc(e.n)}">
+  </div>`;
+}
+function pxFolders(){ return [...new Set(Object.values(state.customs || {}).filter(c => c && !c.archived).map(c => c.folder || "").filter(Boolean))].sort() }
+function pxRelink(d){ // regroupements consécutifs -> lettres A, B, C…
+  let L = 0, prev = ""; const map = {};
+  d.ex.forEach((e, i) => { if(!e.grp){ prev = ""; return } if(!map[e.grp]) map[e.grp] = "ABCDEFGHIJ"[L++] || "Z"; e.grp = map[e.grp] });
+  d.ex.forEach((e, i) => { if(!e.grp) return; const p = d.ex[i - 1], n = d.ex[i + 1]; if(!(p && p.grp === e.grp) && !(n && n.grp === e.grp)) e.grp = "" });
+}
+async function pxEdSave(start){
+  const d = PXS.ed.doc;
+  d.name = (d.name || "").trim().slice(0, 40);
+  if(!d.name){ PXS.msg = "Donne un nom à ta séance."; render(); return }
+  if(!d.ex.length){ PXS.msg = "Ajoute au moins un exercice."; render(); return }
+  pxRelink(d);
+  d.ex.forEach((e, i) => { e.sets = Math.max(1, Math.min(20, +e.sets || 1)); e.t = pxT(e); e.rest = +e.rest; const nx = d.ex[i + 1]; if(e.grp && nx && nx.grp === e.grp) e.rest = 0 });
+  const muscles = [...new Set(d.ex.flatMap(e => { const x = PX_DB.map[e.id]; return x ? x.p.map(z => ({ pecs: "Pecs", dorsaux: "Dos", milieudos: "Dos", trapezes: "Dos", lombaires: "Dos", epaules: "Épaules", biceps: "Biceps", triceps: "Triceps", quadriceps: "Quadriceps", ischios: "Ischios", fessiers: "Fessiers", mollets: "Mollets", abdos: "Abdos", obliques: "Abdos" }[z])).filter(Boolean) : [] }))];
+  const id = PXS.ed.id || uid(), prev = state.customs[id];
+  const doc = Object.assign({}, prev || {}, { name: d.name, folder: (d.folder || "").trim().slice(0, 24), color: d.color, v: 2, muscles: muscles.length ? muscles : (prev && prev.muscles) || [], dur: pxEstMin(d) || 30, ex: d.ex.map(e => ({ id: e.id, n: e.n, t: e.t, sets: e.sets, rest: e.rest, mode: e.mode, reps: String(e.reps || ""), load: String(e.load || ""), block: e.block || "main", grp: e.grp || "", note: String(e.note || "").slice(0, 120) })), ts: Date.now() });
+  doc.ex.forEach(e => pxRegister(PX_DB.map[e.id]));
+  state.customs[id] = doc; await putDoc("customs", id, doc); registerCustoms();
+  if(prev) logChange("Séance « " + doc.name + " »", (prev.ex || []).length + " exercices", doc.ex.length + " exercices", "toi");
+  PXS.ed = null; PXS.msg = "";
+  if(start) pxStartCustom(id); else { PXS.flash = "Séance « " + doc.name + " » enregistrée."; render(); toTop() }
+}
+function pxStartCustom(id){
+  const k = todayKey(); state.sel = k; const b = sessionBody(); b.type = "c_" + id; save("sessions", k, b);
+  state.tab = "seance"; state.sessCat = "muscu"; render(); toTop();
+}
+function viewMesSeances(){
+  if(!PX_DB.list && !PX_DB.loading) pxLoadDB();
+  if(PX.pick) return viewExLib(true);
+  if(PXS.ed) return pxEdHTML();
+  const all = Object.entries(state.customs || {}).filter(([, c]) => c && c.ex && !c.archived).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+  const groups = {}; all.forEach(([id, c]) => (groups[c.folder || "Sans dossier"] = groups[c.folder || "Sans dossier"] || []).push([id, c]));
+  const arch = Object.entries(state.customs || {}).filter(([, c]) => c && c.archived && c.ex);
+  return `${statusNotice()}${PXS.flash ? `<section class="card"><span class="notice ok">${esc(PXS.flash)}</span></section>` : ""}
+  <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Mes séances</h2><button class="btn" data-pxednew="1">+ Nouvelle séance</button></div>
+    ${all.length ? Object.entries(groups).sort((a, b) => a[0] === "Sans dossier" ? 1 : b[0] === "Sans dossier" ? -1 : a[0].localeCompare(b[0], "fr")).map(([f, list]) => `<span class="lbl pxblk">${esc(f)}</span>${list.map(([id, c]) => pxCardHTML(id, c)).join("")}`).join("")
+      : `<p class="empty">Aucune séance enregistrée. Crée la tienne, pars d'un programme ci-dessous ou importe une séance.</p>`}</section>
+  ${PXS.share ? `<section class="card"><span class="lbl">Partager</span><textarea id="px-share" rows="4" readonly>${esc(PXS.share)}</textarea><div class="row"><button class="btn" data-pxcopy="px-share">Copier</button><button class="btn ghost" data-pxshareclose="1">Fermer</button></div>
+    <span class="meta">${location.protocol.startsWith("http") && window.WA_CONFIG ? "Le lien ouvre l'appli et propose d'ajouter la séance. Le code fonctionne aussi : colle-le dans « Importer »." : "Envoie ce code : il se colle dans « Importer » de l'appli, sur n'importe quel compte."}</span></section>` : ""}
+  ${pxImportHTML()}
+  ${pxReadyHTML()}
+  ${arch.length ? `<section class="card"><details><summary>Séances archivées (${arch.length})</summary>${arch.map(([id, c]) => `<div class="pxarch"><span>${esc(c.name)}</span><button class="linkbtn" data-pxunarch="${id}">Restaurer</button></div>`).join("")}</details></section>` : ""}`;
+}
+function pxCardHTML(id, c){
+  const exs = c.ex || [], dur = c.dur || 0;
+  return `<div class="pxcard" style="--c:${esc(c.color || PX_COLORS[0])}"><div class="pxcardh"><b>${esc(c.name)}</b><span class="meta">${exs.length} exercice${exs.length > 1 ? "s" : ""}${dur ? " · ~" + dur + " min" : ""}${(c.muscles || []).length ? " · " + esc(c.muscles.slice(0, 4).join(", ")) : ""}</span>
+      <span class="meta pxexl">${exs.slice(0, 6).map(e => esc(e.n) + " " + esc(e.t || "")).join(" · ")}${exs.length > 6 ? " …" : ""}</span></div>
+    <div class="row pxcardb"><button class="btn" data-pxstart="${id}">Faire maintenant</button><button class="btn ghost" data-pxedit="${id}">Modifier</button>
+      <details class="pxmore"><summary class="btn ghost" aria-label="Plus d'actions">…</summary><div class="pxmenu"><button data-pxdupl="${id}">Dupliquer</button><button data-pxsharec="${id}">Partager</button><button data-pxcsv="${id}">Exporter en CSV</button><button data-pxarch="${id}">Archiver</button></div></details></div></div>`;
+}
+
+/* ---- programmes prêts à l'emploi ---- */
+const PX_READY = [
+  { k: "fb-a", f: "Full body débutant", n: "Full body A", lv: "Débutant", ex: [["squat-goblet", 3, "10-12", 90], ["dc-halt", 3, "8-12", 90], ["rowing-poulie", 3, "10-12", 90], ["dev-epaules", 2, "10-12", 75], ["leg-curl", 2, "12-15", 60], ["gainage", 3, "30", 45, "time"]] },
+  { k: "fb-b", f: "Full body débutant", n: "Full body B", lv: "Débutant", ex: [["presse", 3, "10-12", 90], ["tirage", 3, "10-12", 90], ["incline-halt", 3, "8-12", 90], ["sdt-roumain-halt", 3, "10-12", 90], ["elev-lat", 2, "12-15", 60], ["dead-bug", 2, "10", 45, "bw"]] },
+  { k: "push", f: "Push Pull Legs", n: "Push (poussée)", lv: "Intermédiaire", ex: [["dc-barre", 4, "6-8", 150], ["incline-halt", 3, "8-10", 120], ["dev-epaules", 3, "8-10", 90], ["elev-lat", 3, "12-15", 60], ["triceps-poulie", 3, "10-12", 60], ["extension-corde-nuque", 2, "12-15", 60]] },
+  { k: "pull", f: "Push Pull Legs", n: "Pull (tirage)", lv: "Intermédiaire", ex: [["tractions", 4, "6-10", 120], ["rowing-barre", 3, "8-10", 120], ["tirage-serre", 3, "10-12", 90], ["face-pull", 3, "12-15", 60], ["curl-ez", 3, "8-12", 60], ["marteau", 2, "10-12", 60]] },
+  { k: "legs", f: "Push Pull Legs", n: "Legs (jambes)", lv: "Intermédiaire", ex: [["squat-barre", 4, "6-8", 150], ["sdt-roumain", 3, "8-10", 120], ["presse", 3, "10-12", 90], ["leg-curl", 3, "10-12", 60], ["mollets", 4, "10-15", 60], ["releve-jambes", 3, "10-12", 60, "bw"]] },
+  { k: "haut", f: "Haut / bas", n: "Haut du corps", lv: "Intermédiaire", ex: [["dc-halt", 4, "6-10", 120], ["rowing-halt", 4, "8-10", 90], ["dev-epaules", 3, "8-10", 90], ["tirage", 3, "10-12", 90], ["curl", 2, "10-12", 60], ["triceps-poulie", 2, "10-12", 60]] },
+  { k: "bas", f: "Haut / bas", n: "Bas du corps", lv: "Intermédiaire", ex: [["squat-barre", 4, "6-8", 150], ["hip-thrust", 3, "8-10", 120], ["bulgare-halt", 3, "8-10", 90], ["leg-curl-assis", 3, "10-12", 60], ["mollets-assis", 3, "12-15", 60], ["pallof", 3, "10", 45]] },
+  { k: "5x5a", f: "Force 5×5", n: "5×5 A", lv: "Intermédiaire", ex: [["squat-barre", 5, "5", 180], ["dc-barre", 5, "5", 180], ["rowing-barre", 5, "5", 150]] },
+  { k: "5x5b", f: "Force 5×5", n: "5×5 B", lv: "Intermédiaire", ex: [["squat-barre", 5, "5", 180], ["dev-militaire", 5, "5", 180], ["x-barbell-deadlift", 1, "5", 180]] },
+  { k: "pdc", f: "Poids du corps", n: "Poids du corps complet", lv: "Tous niveaux", ex: [["h-squat-saute", 3, "10", 60, "bw"], ["pompes", 4, "8-15", 75, "bw"], ["h-rowing-table", 3, "8-12", 75, "bw"], ["bulgare", 3, "10", 60, "bw"], ["pompes-pike", 3, "8-10", 60, "bw"], ["gainage", 3, "40", 30, "time"], ["h-burpee", 3, "10", 60, "bw"]] },
+  { k: "abdos", f: "Abdos", n: "Abdos 15 min", lv: "Tous niveaux", ex: [["h-crunch-velo", 3, "20", 20, "bw"], ["releve-jambes", 3, "12", 30, "bw"], ["gainage-lat", 3, "30", 20, "time"], ["h-planche-epaules", 3, "20", 30, "bw"], ["dead-bug", 3, "12", 20, "bw"], ["hollow", 3, "25", 30, "time"]] },
+  { k: "maison", f: "Maison sans matériel", n: "Maison 30 min", lv: "Débutant", ex: [["h-jumping-jack", 2, "45", 15, "time"], ["h-fente-laterale", 3, "10", 45, "bw"], ["h-pompes-genoux", 3, "10-15", 60, "bw"], ["h-pont-fessier-pdc", 3, "15", 45, "bw"], ["h-superman-yt", 3, "12", 45, "bw"], ["h-chaise-murale", 3, "40", 45, "time"], ["h-planche-genoux", 3, "30", 30, "time"]] }];
+function pxReadyHTML(){
+  const fam = {}; PX_READY.forEach(r => (fam[r.f] = fam[r.f] || []).push(r));
+  return `<section class="card"><h2>Programmes prêts à l'emploi</h2><span class="meta">Ajoute une séance à « Mes séances », puis modifie-la librement. Les charges te seront proposées d'après tes séances précédentes.</span>
+    ${Object.entries(fam).map(([f, list]) => `<div class="pxready"><b>${esc(f)}</b><span class="meta">${esc(list[0].lv)} · ${list.length} séance${list.length > 1 ? "s" : ""} : ${list.map(r => esc(r.n)).join(", ")}</span><button class="btn ghost" data-pxready="${esc(f)}">Ajouter</button></div>`).join("")}
+    <span class="meta">Repères de fréquence (ACSM) : 2 à 3 séances par semaine pour débuter, 3 à 4 en intermédiaire, 4 à 5 en confirmé. Augmente la charge de 2 à 10 % quand tu fais 1 à 2 répétitions de plus que le haut de la fourchette.</span></section>`;
+}
+async function pxAddReady(f){
+  const list = PX_READY.filter(r => r.f === f); let n = 0;
+  for(const r of list){
+    const ex = r.ex.map(([id, sets, reps, rest, mode]) => { const L = LIB[id] || PX_DB.map[id]; if(!L) return null; pxRegister(PX_DB.map[id]);
+      const e = { id, n: L.n, mode: mode || (LIB[id] && LIB[id].bw ? "bw" : "reps"), sets, reps, load: "", rest, block: "main", grp: "", note: "" }; e.t = pxT(e); return e }).filter(Boolean);
+    if(!ex.length) continue;
+    const id = uid(), doc = { name: r.n, folder: f, color: PX_COLORS[n % PX_COLORS.length], v: 2, muscles: [], dur: pxEstMin({ ex }), ex, ts: Date.now() + n };
+    state.customs[id] = doc; await putDoc("customs", id, doc); n++;
+  }
+  registerCustoms(); PXS.flash = n + " séance" + (n > 1 ? "s" : "") + " ajoutée" + (n > 1 ? "s" : "") + " dans le dossier « " + f + " »."; render(); toTop();
+}
+
+/* ---- import : texte collé, code ou lien de partage, fichier CSV ou Excel ---- */
+function pxImportHTML(){
+  const I = PXS.imp;
+  return `<section class="card"><h2>Importer une séance</h2>
+    <textarea id="px-imp" rows="5" placeholder="Colle ta séance, une ligne par exercice :&#10;Développé couché 4x8 80 kg&#10;3 séries de 12 pompes&#10;Planche 3 x 45 s&#10;ou un code de partage">${esc(PXS.impTxt)}</textarea>
+    <div class="row"><button class="btn" data-pximp="1">Analyser le texte</button><label class="btn ghost pxfile">Fichier CSV ou Excel<input type="file" id="px-file" accept=".csv,.txt,.xlsx,.xls" hidden></label><button class="linkbtn" data-pxtpl="1">Modèle de fichier</button></div>
+    ${I ? pxImpPreview(I) : ""}</section>`;
+}
+function pxBestMatch(name){
+  const q = PX_NORM(name).replace(/\b(series?|reps?|repetitions?|x|kg|sec|s|min|m)\b/g, " ").trim(); if(!q) return null;
+  const toks = q.split(/[^a-z0-9]+/).filter(t => t.length > 1);
+  let best = null, bs = 0;
+  for(const x of (PX_DB.list || pxLibItems().concat(pxHouse()))){
+    const t = PX_NORM(x.n); let s = 0; toks.forEach(tk => { if(t.includes(tk)) s += tk.length }); s = s / Math.max(t.replace(/[^a-z]/g, "").length, 1) * 2 + (t === q ? 5 : 0) + (x.src === "appli" ? .15 : x.fr ? .1 : 0);
+    if(s > bs){ bs = s; best = x }
+  }
+  return bs > .5 ? best : null;
+}
+function pxParseLine(l){
+  let s = l.trim().replace(/^[-•*\d]+[.)]\s+/, ""); if(!s) return null;
+  let sets = null, reps = null, load = null, mode = "reps", rest = null, m;
+  if((m = s.match(/(\d+)\s*(?:min|')\s*(?:de\s*)?repos|repos\s*:?\s*(\d+)\s*(s|sec|min)?/i))){ const v = +(m[1] || m[2]); rest = m[1] || /min/i.test(m[3] || "") ? v * 60 : v; s = s.replace(m[0], " ") }
+  if((m = s.match(/(\d+(?:[.,]\d+)?)\s*kg/i))){ load = m[1].replace(".", ","); s = s.replace(m[0], " ") }
+  if((m = s.match(/(\d+)\s*[x×*]\s*(\d+(?:\s*[-–à]\s*\d+)?)\s*(s|sec|secondes?|min|m|km)?\b/i))){ sets = +m[1]; reps = m[2].replace(/\s/g, "").replace("à", "-"); const u = (m[3] || "").toLowerCase();
+    if(/^s/.test(u)) mode = "time"; else if(u === "min"){ mode = "time"; reps = String(+reps * 60) } else if(u === "m"){ mode = "dist" } else if(u === "km"){ mode = "dist"; reps = String(+reps * 1000) } s = s.replace(m[0], " ") }
+  else if((m = s.match(/(\d+)\s*s[ée]ries?\s*(?:de\s*)?(\d+(?:\s*[-–à]\s*\d+)?)?\s*(s|sec|secondes?|reps?|r[ée]p[ée]titions?)?/i))){ sets = +m[1]; if(m[2]){ reps = m[2].replace(/\s/g, ""); if(/^s/i.test(m[3] || "")) mode = "time" } s = s.replace(m[0], " ") }
+  if(!reps && (m = s.match(/(\d+)\s*(s|sec|secondes?)\b/i))){ reps = m[1]; mode = "time"; s = s.replace(m[0], " ") }
+  if(!reps && (m = s.match(/(\d+)\s*(reps?|r[ée]p[ée]titions?)\b/i))){ reps = m[1]; s = s.replace(m[0], " ") }
+  if(!reps && (m = s.match(/^\s*(\d+)\s+(?=[a-zA-ZÀ-ÿ])/))){ reps = m[1]; s = s.replace(m[0], " ") }
+  const name = s.replace(/\b(de|d')\s*$/i, "").replace(/[,:;()]+/g, " ").replace(/\s+/g, " ").trim();
+  if(!name) return null;
+  const x = pxBestMatch(name);
+  return { raw: l.trim(), name, id: x ? x.id : "", sets: sets || 3, reps: reps || (mode === "time" ? "30" : "10"), load: load || "", mode: x && mode === "reps" && (x.eq === "pdc" || (LIB[x.id] && LIB[x.id].bw)) && !load ? "bw" : mode, rest: rest != null ? rest : 90 };
+}
+function pxDecodeShare(txt){
+  const m = String(txt).match(/WA-SEANCE:([A-Za-z0-9_-]+)/); if(!m) return null;
+  try{ const b = m[1].replace(/-/g, "+").replace(/_/g, "/"); const j = JSON.parse(decodeURIComponent(escape(atob(b + "===".slice((b.length + 3) % 4))))); return j && j.n && Array.isArray(j.e) ? j : null }catch(e){ return null }
+}
+function pxEncodeShare(c){
+  const j = { n: c.name, f: c.folder || "", e: (c.ex || []).map(e => [e.id, e.n, e.sets, e.reps || "", e.mode || "reps", e.rest, e.load || "", e.block || "main", e.grp || "", e.note || ""]) };
+  return "WA-SEANCE:" + btoa(unescape(encodeURIComponent(JSON.stringify(j)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function pxImportText(txt){
+  PXS.impTxt = txt;
+  const sh = pxDecodeShare(txt);
+  if(sh){ PXS.imp = { name: sh.n, folder: sh.f || "Importées", rows: sh.e.map(([id, n, sets, reps, mode, rest, load, block, grp, note]) => ({ raw: n, name: n, id: (PX_DB.map[id] || LIB[id]) ? id : (pxBestMatch(n) || {}).id || "", sets, reps, mode, rest, load, block, grp, note })) }; render(); return }
+  const rows = txt.split(/\n|;(?=\s*[A-Za-zÀ-ÿ])/).map(pxParseLine).filter(Boolean);
+  PXS.imp = rows.length ? { name: "Séance importée", folder: "Importées", rows } : null;
+  PXS.msg = rows.length ? "" : "Aucun exercice reconnu dans ce texte."; render();
+}
+function pxImpPreview(I){
+  const ok = I.rows.filter(r => r.id).length;
+  return `<div class="pximp"><div class="field"><label for="px-imp-name">Nom de la séance</label><input type="text" id="px-imp-name" value="${pxEsc(I.name)}" maxlength="40"></div>
+    ${I.rows.map((r, i) => { const x = PX_DB.map[r.id] || (LIB[r.id] && { n: LIB[r.id].n });
+      return `<div class="pximprow ${r.id ? "" : "bad"}"><span class="meta">« ${esc(r.raw)} »</span><span>${x ? `<b>${esc(x.n)}</b>` : `<b>Pas reconnu</b>`} · ${r.sets} × ${esc(r.reps)}${r.mode === "time" ? " s" : r.mode === "dist" ? " m" : ""}${r.load ? " · " + esc(r.load) + " kg" : ""}</span>
+        <button class="linkbtn" data-pximpfix="${i}">${r.id ? "Changer" : "Choisir l'exercice"}</button></div>` }).join("")}
+    <span class="meta">${ok}/${I.rows.length} exercice${I.rows.length > 1 ? "s" : ""} reconnu${ok > 1 ? "s" : ""}. Vérifie chaque correspondance avant de valider.${ok < I.rows.length ? " Les lignes non reconnues seront ignorées." : ""}</span>
+    <div class="row"><button class="btn" data-pximpok="1" ${ok ? "" : "disabled"}>Créer la séance</button><button class="btn ghost" data-pximpcancel="1">Annuler</button></div></div>`;
+}
+async function pxImpCommit(){
+  const I = PXS.imp; const nm = document.getElementById("px-imp-name"); if(nm) I.name = nm.value.trim().slice(0, 40) || I.name;
+  const ex = I.rows.filter(r => r.id).map(r => { const x = PX_DB.map[r.id], L = LIB[r.id]; pxRegister(x); const e = { id: r.id, n: (L || x).n, mode: r.mode, sets: +r.sets || 3, reps: String(r.reps), load: String(r.load || ""), rest: +r.rest || 90, block: r.block || "main", grp: r.grp || "", note: r.note || "" }; e.t = pxT(e); return e });
+  const id = uid(), doc = { name: I.name, folder: I.folder || "Importées", color: PX_COLORS[1], v: 2, muscles: [], dur: pxEstMin({ ex }), ex, ts: Date.now(), imported: true };
+  state.customs[id] = doc; await putDoc("customs", id, doc); registerCustoms();
+  PXS.imp = null; PXS.impTxt = ""; PXS.flash = "Séance « " + doc.name + " » importée (" + ex.length + " exercices). Tu peux la modifier."; render(); toTop();
+}
+function pxCSV(c){
+  const q = v => { v = String(v ?? ""); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v };
+  return "﻿exercice;series;reps;charge_kg;repos_s;mesure;bloc;groupe;note\n" + (c.ex || []).map(e => [e.n, e.sets, e.reps || (String(e.t || "").split("×")[1] || ""), e.load || "", e.rest, e.mode || "reps", e.block || "main", e.grp || "", e.note || ""].map(q).join(";")).join("\n");
+}
+function pxParseCSV(text){
+  const rows = []; let row = [], cur = "", q = false; const sep = (text.split("\n")[0].match(/;/g) || []).length >= (text.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
+  for(let i = 0; i < text.length; i++){ const ch = text[i];
+    if(q){ if(ch === '"' && text[i + 1] === '"'){ cur += '"'; i++ } else if(ch === '"') q = false; else cur += ch }
+    else if(ch === '"') q = true; else if(ch === sep){ row.push(cur); cur = "" } else if(ch === "\n"){ row.push(cur); rows.push(row); row = []; cur = "" } else if(ch !== "\r") cur += ch }
+  if(cur || row.length){ row.push(cur); rows.push(row) }
+  return rows.filter(r => r.some(c => c.trim()));
+}
+function pxRowsToImport(rows, fname){
+  const h = rows[0].map(c => PX_NORM(c).replace(/[^a-z]/g, "")); const col = (...ks) => h.findIndex(c => ks.some(k => c.startsWith(k)));
+  const ci = { n: col("exercice", "exercise", "nom", "name"), s: col("serie", "sets", "set"), r: col("rep", "reps", "duree", "distance"), l: col("charge", "poids", "kg", "load", "weight"), rest: col("repos", "rest"), m: col("mesure", "mode"), b: col("bloc", "block"), g: col("groupe", "group", "superset"), no: col("note") };
+  const hasHead = ci.n >= 0; const data = hasHead ? rows.slice(1) : rows; if(!hasHead){ ci.n = 0; ci.s = 1; ci.r = 2; ci.l = 3; ci.rest = 4 }
+  const out = data.map(r => { const name = (r[ci.n] || "").trim(); if(!name) return null; const x = pxBestMatch(name), mode = ci.m >= 0 && r[ci.m] ? r[ci.m].trim() : "reps";
+    return { raw: name, name, id: x ? x.id : "", sets: num(r[ci.s]) || 3, reps: String(r[ci.r] || "10").trim(), load: ci.l >= 0 ? String(r[ci.l] || "").trim() : "", mode: ["reps", "bw", "time", "dist"].includes(mode) ? mode : "reps", rest: ci.rest >= 0 ? num(r[ci.rest]) || 90 : 90, block: ci.b >= 0 ? r[ci.b] || "main" : "main", grp: ci.g >= 0 ? r[ci.g] || "" : "", note: ci.no >= 0 ? r[ci.no] || "" : "" } }).filter(Boolean);
+  PXS.imp = out.length ? { name: String(fname || "Séance importée").replace(/\.[a-z]+$/i, "").slice(0, 40), folder: "Importées", rows: out } : null;
+  PXS.msg = out.length ? "" : "Aucune ligne exploitable dans ce fichier."; render();
+}
+async function pxReadFile(file){
+  if(!file) return;
+  try{
+    if(/\.xlsx?$/i.test(file.name)){
+      if(!window.XLSX) await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = ok; s.onerror = () => ko(new Error("lecteur Excel indisponible")); document.head.appendChild(s) });
+      const wb = XLSX.read(await file.arrayBuffer(), { type: "array" }); const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false }).map(r => r.map(c => String(c ?? "")));
+      pxRowsToImport(rows.filter(r => r.some(c => c.trim())), file.name);
+    } else pxRowsToImport(pxParseCSV(await file.text()), file.name);
+  }catch(e){ PXS.flash = ""; PXS.imp = null; PXS.msg = ""; alertMsg("Lecture impossible : " + (e.message || "erreur") + ". Enregistre le fichier en CSV et réessaie.") }
+}
+function alertMsg(m){ PXS.flash = m; render(); toTop() }
+/* lien de partage (version web) : ?seance=WA-SEANCE:… */
+try{ const qs = new URLSearchParams(location.search).get("seance"); if(qs){ PXS.impTxt = qs; setTimeout(() => { state.tab = "messeances"; pxImportText(qs) }, 1500) } }catch(e){}
+
+/* ---------- SPORTS : tous les sports, données propres à chaque sport, statistiques ---------- */
+/* coûts énergétiques (MET) : Compendium of Physical Activities 2024 (code entre crochets) ; les sports déjà présents restent inchangés */
+const PX_FAM = { raquette: "Raquette", collectif: "Sports collectifs", combat: "Combat", glisse: "Glisse et montagne", eau: "Sports d'eau", forme: "Forme et cours", danse: "Danse", nature: "Nature et autres", athle: "Athlétisme" };
+const PX_SPORTS_ADD = {
+  pingpong: { n: "Tennis de table", f: "raquette", lv: [["Loisir", 4, 15660]] },
+  volley: { n: "Volley-ball", f: "collectif", lv: [["Loisir", 3, 15720], ["Compétition", 6, 15711], ["Beach-volley", 8, 15725]] },
+  hand: { n: "Handball", f: "collectif", lv: [["Match", 8, 15330]] },
+  rugby: { n: "Rugby", f: "collectif", lv: [["Touché, loisir", 6.3, 15562], ["Compétition", 8.3, 15560]] },
+  hockeyglace: { n: "Hockey sur glace", f: "collectif", lv: [["Loisir", 8, 15360], ["Compétition", 10, 15362]] },
+  hockeygazon: { n: "Hockey sur gazon", f: "collectif", lv: [["Normal", 7.8, 15350]] },
+  ultimate: { n: "Ultimate frisbee", f: "collectif", lv: [["Normal", 8, 15250]] },
+  waterpolo: { n: "Water-polo", f: "collectif", lv: [["Normal", 10, 18360]] },
+  judo: { n: "Judo", f: "combat", lv: [["Normal", 11.3, 15433]] },
+  karate: { n: "Karaté, jiu-jitsu", f: "combat", lv: [["Technique", 5.3, 15425], ["Rythme modéré", 10.3, 15430]] },
+  taekwondo: { n: "Taekwondo", f: "combat", lv: [["Technique", 5.3, 15425], ["Combat", 14.3, 15432]] },
+  kickboxing: { n: "Kickboxing", f: "combat", lv: [["Normal", 7.3, 15457]] },
+  lutte: { n: "Lutte", f: "combat", lv: [["Compétition", 6, 15730]] },
+  escrime: { n: "Escrime", f: "combat", lv: [["Loisir", 6, 15200], ["Épée, compétition", 9.8, 15203]] },
+  snowboard: { n: "Snowboard", f: "glisse", lv: [["Modéré", 6.3, 19160], ["Intense", 8, 19170]] },
+  skifond: { n: "Ski de fond", f: "glisse", lv: [["Lent", 6.8, 19080], ["Modéré", 8.5, 19090], ["Soutenu", 11.3, 19100], ["Skating", 13.3, 19135]] },
+  raquettes: { n: "Raquettes à neige", f: "glisse", lv: [["Modéré", 5.3, 19190], ["Intense", 10, 19192]] },
+  patinage: { n: "Patinage sur glace", f: "glisse", lv: [["Tranquille", 5.5, 19020], ["Normal", 7, 19030], ["Rapide", 9, 19040]] },
+  roller: { n: "Roller", f: "glisse", lv: [["Loisir", 7.5, 15591], ["Modéré", 9.8, 15592], ["Rapide", 12.3, 15593]] },
+  skate: { n: "Skateboard", f: "glisse", lv: [["Modéré", 5, 15580], ["Intense", 6, 15582]] },
+  surf: { n: "Surf", f: "eau", lv: [["Loisir", 3, 18220], ["Rame soutenue", 6.8, 18221]] },
+  paddle: { n: "Stand up paddle", f: "eau", lv: [["Normal", 6.5, 18224]] },
+  kayak: { n: "Kayak, canoë", f: "eau", lv: [["Loisir", 3.5, 18070], ["Modéré", 5, 18100], ["Compétition", 12.5, 18060]] },
+  aviron: { n: "Aviron sur l'eau", f: "eau", lv: [["Loisir", 3.5, 18070], ["Compétition", 12, 18080]] },
+  voile: { n: "Voile, planche à voile", f: "eau", lv: [["Loisir", 3, 18120], ["Compétition", 4.5, 18130]] },
+  kitesurf: { n: "Kitesurf, windsurf", f: "eau", lv: [["Loisir", 5, 18380], ["Soutenu", 11, 18385]] },
+  plongee: { n: "Plongée", f: "eau", lv: [["Loisir", 6.8, 18208]] },
+  aquagym: { n: "Aquagym", f: "eau", lv: [["Normal", 5.5, 18355], ["Intense", 7.5, 18358]] },
+  crossfit: { n: "CrossFit, HIIT", f: "forme", lv: [["Modéré", 7, 2210], ["Intense", 11, 2214]] },
+  circuit: { n: "Circuit training", f: "forme", lv: [["Modéré", 5, 2035], ["Avec kettlebells", 7.5, 2040]] },
+  pilates: { n: "Pilates", f: "forme", lv: [["Normal", 2.8, 2105]] },
+  zumba: { n: "Zumba", f: "forme", lv: [["Cours", 6.5, 2310]] },
+  step: { n: "Step, aérobic", f: "forme", lv: [["Step", 7.3, 2002], ["Aérobic intense", 8, 2006]] },
+  coursco: { n: "Cours collectif (body pump, cardio…)", f: "forme", lv: [["Normal", 7.8, 2062]] },
+  calisthenics: { n: "Street workout, calisthenics", f: "forme", lv: [["Modéré", 3.8, 2022], ["Intense", 7.5, 2020]] },
+  stretching: { n: "Étirements", f: "forme", lv: [["Doux", 2.3, 2101]] },
+  salsa: { n: "Salsa, danses latines", f: "danse", lv: [["Avec partenaire", 4.8, 3090]] },
+  classique: { n: "Danse classique, moderne, jazz", f: "danse", lv: [["Cours", 5, 3010], ["Spectacle", 6.8, 3012]] },
+  hiphop: { n: "Danse en soirée, hip-hop", f: "danse", lv: [["Intense", 9.8, 3031]] },
+  salon: { n: "Danse de salon", f: "danse", lv: [["Loisir", 6, 3042], ["Compétition", 11.3, 3038]] },
+  marchenord: { n: "Marche nordique", f: "nature", lv: [["Modérée", 5.3, 17304], ["Rapide", 8.5, 17305]] },
+  vtt: { n: "VTT", f: "nature", lv: [["Balade", 8.5, 1009], ["Montée intense", 14, 1003]] },
+  orientation: { n: "Course d'orientation", f: "nature", lv: [["Normal", 9, 15480]] },
+  equitation: { n: "Équitation", f: "nature", lv: [["Pas", 3.8, 15400], ["Trot", 5.8, 15390], ["Galop", 7.3, 15395], ["Saut", 9, 15402]] },
+  golf: { n: "Golf", f: "nature", lv: [["Avec voiturette", 3.5, 15290], ["À pied, sac porté", 4.3, 15265]] },
+  bowling: { n: "Bowling", f: "nature", lv: [["Normal", 3.8, 15092]] },
+  petanque: { n: "Pétanque", f: "nature", lv: [["Normal", 3.3, 15465]] },
+  trampoline: { n: "Trampoline", f: "nature", lv: [["Loisir", 6.3, 15700], ["Compétition", 10.3, 15702]] },
+  gym: { n: "Gymnastique", f: "nature", lv: [["Normal", 3.8, 15300]] },
+  athlancers: { n: "Lancers (poids, disque…)", f: "athle", lv: [["Normal", 4, 15732]] },
+  athsauts: { n: "Sauts (hauteur, longueur…)", f: "athle", lv: [["Normal", 6, 15733]] },
+  athhaies: { n: "Haies, steeple", f: "athle", lv: [["Normal", 10, 15734]] } };
+const PX_FAM_OF = { padel: "raquette", tennis: "raquette", badminton: "raquette", squash: "raquette", foot: "collectif", futsal: "collectif", basket: "collectif", boxe: "combat", combat: "combat", escalade: "nature", rando: "nature", ski: "glisse", yoga: "forme", danse: "danse", autre: "nature" };
+Object.entries(PX_SPORTS_ADD).forEach(([k, v]) => { if(!SPORTS[k]){ const o = Object.assign({}, v); delete o.f; SPORTS[k] = o; PX_FAM_OF[k] = v.f } });
+// garder « Autre sport » en dernier
+if(SPORTS.autre){ const a = SPORTS.autre; delete SPORTS.autre; SPORTS.autre = a }
+const PX_STATS = {
+  raquette: [["kind", "Type", "sel", ["Match", "Entraînement", "Cours"]], ["res", "Résultat", "sel", ["Victoire", "Défaite", "Nul"]], ["score", "Score", "txt", "6-4 3-6 7-5"], ["with", "Partenaire ou adversaire", "txt", ""]],
+  collectif: [["kind", "Type", "sel", ["Match", "Entraînement"]], ["res", "Résultat", "sel", ["Victoire", "Défaite", "Nul"]], ["score", "Score", "txt", "3-1"], ["pos", "Poste", "txt", ""], ["buts", "Buts / points marqués", "num", ""], ["passes", "Passes décisives", "num", ""], ["mins", "Minutes jouées", "num", ""]],
+  combat: [["kind", "Type", "sel", ["Technique", "Sparring", "Combat"]], ["rounds", "Rounds", "num", ""], ["rlen", "Durée d'un round (min)", "num", ""], ["res", "Résultat (combat)", "sel", ["Victoire", "Défaite", "Nul"]]],
+  nature: [["dist", "Distance (km)", "num", ""], ["dplus", "Dénivelé + (m)", "num", ""], ["voies", "Voies ou blocs (escalade)", "num", ""], ["grade", "Cotation max", "txt", "6a"]],
+  glisse: [["dist", "Distance (km)", "num", ""], ["dplus", "Dénivelé (m)", "num", ""], ["runs", "Descentes", "num", ""]],
+  eau: [["dist", "Distance (km)", "num", ""]], forme: [["score", "Score / résultat (WOD…)", "txt", ""]], danse: [], athle: [["perf", "Meilleure performance", "txt", "ex. 5,20 m"]] };
+const PX_STAT_ALL = [["pts", "Points / score perso", "num", ""], ["note", "Note", "txt", ""]];
+function pxSportFam(t){ return PX_FAM_OF[t] || "nature" }
+function pxStatsHTML(e){
+  const st = e.stats || {}, f = PX_STATS[pxSportFam(e.t)] || [], all = f.concat(PX_STAT_ALL);
+  return `<section class="card pxstats"><h2>Données du ${esc(cname(e).toLowerCase())}</h2><div class="fgrid">${all.map(([k, l, ty, ph]) => {
+    if(ty === "sel") return `<div class="field"><label>${l}</label><div class="chips">${ph.map(o => `<button class="chip ${st[k] === o ? "on" : ""}" data-pxstat="${e.id}|${k}|${pxEsc(o)}">${o}</button>`).join("")}</div></div>`;
+    return `<div class="field"><label for="pxs-${k}">${l}</label><input type="text" id="pxs-${k}" data-pxstatf="${e.id}|${k}" ${ty === "num" ? 'inputmode="decimal"' : ""} value="${pxEsc(st[k] ?? "")}" placeholder="${pxEsc(ph)}"></div>` }).join("")}</div>
+    <span class="meta">Enregistré automatiquement. Ces données alimentent tes statistiques de sport (Profil → Sports : statistiques).</span></section>`;
+}
+const _pxCEntry = cEntryHTML;
+cEntryHTML = function(e, k){ const h = _pxCEntry(e, k); if(e.cat === "sport" && (e.done || e.mode === "manual")) return h + pxStatsHTML(e); return h };
+const _pxViewCardio = viewCardio;
+viewCardio = function(cat){
+  const h = _pxViewCardio(cat);
+  if(cat !== "sport" || cv.open) return h;
+  const i = h.indexOf('<div class="sgrid">'); if(i < 0) return h;
+  const j = h.indexOf("</div>", i); if(j < 0) return h;
+  const q = PX_NORM(PX.sq || ""), mine = ((state.profile.sp || {}).sports || []).filter(k => SPORTS[k]);
+  const fams = {}; Object.entries(SPORTS).forEach(([id, d]) => { if(q && !PX_NORM(d.n).includes(q)) return; (fams[pxSportFam(id)] = fams[pxSportFam(id)] || []).push([id, d]) });
+  const btn = ([id, d]) => `<button class="spick noimg" data-cnew="sport|${id}"><span><b>${esc(d.n)}</b></span></button>`;
+  const grid = `<input type="search" id="px-sq" placeholder="Chercher un sport (${Object.keys(SPORTS).length} disponibles)" value="${pxEsc(PX.sq || "")}" autocomplete="off">
+    ${mine.length && !q ? `<span class="lbl">Mes sports</span><div class="sgrid">${mine.map(id => btn([id, SPORTS[id]])).join("")}</div>` : ""}
+    ${Object.entries(PX_FAM).filter(([f]) => fams[f]).map(([f, l]) => `<details class="pxfam" ${q ? "open" : ""}><summary>${l} <span class="meta">${fams[f].length}</span></summary><div class="sgrid">${fams[f].map(btn).join("")}</div></details>`).join("") || `<p class="meta">Aucun sport trouvé : choisis « Autre sport » et donne-lui un nom.</p>`}
+    <button class="linkbtn" data-psub2="sportstats">Mes statistiques de sport ›</button>`;
+  return h.slice(0, i) + grid + h.slice(j + 6);
+};
+/* minutes et dépense d'une activité, à partir des fonctions existantes */
+function pxActMin(a){ return a.done && a.dur ? a.dur / 60 : 0 }
+function pxActMET(a){ try{ return cMET(a) }catch(e){ return 6 } }
+function viewSportStats(){
+  const rows = []; Object.keys(state.sessions).sort().forEach(k => (actsOf(k) || []).forEach(a => { if(a.done) rows.push([k, a]) }));
+  const now = todayKey(), y0 = addDays(now, -364);
+  const sp = rows.filter(([k, a]) => a.cat === "sport" && k >= y0);
+  const by = {}; sp.forEach(([k, a]) => { const t = a.t === "autre" && a.name ? "autre:" + a.name : a.t; const b = by[t] = by[t] || { n: cname(a), min: 0, nb: 0, match: 0, v: 0, d: 0, nul: 0, buts: 0, passes: 0, pts: 0, last: k, best: "" };
+    b.min += pxActMin(a); b.nb++; b.last = k; const s = a.stats || {}; if(s.kind === "Match" || s.kind === "Combat") b.match++; if(s.res === "Victoire") b.v++; if(s.res === "Défaite") b.d++; if(s.res === "Nul") b.nul++;
+    b.buts += num(s.buts) || 0; b.passes += num(s.passes) || 0; b.pts += num(s.pts) || 0 });
+  // MET-minutes par semaine (8 dernières semaines), toutes activités confondues (muscu non comprise)
+  const wk = []; for(let i = 7; i >= 0; i--){ const end = addDays(now, -i * 7), start = addDays(end, -6); let mm = 0, mn = 0;
+    rows.forEach(([k, a]) => { if(k >= start && k <= end){ const m = pxActMin(a); mm += m * pxActMET(a); mn += m } }); wk.push({ end, mm: Math.round(mm), mn: Math.round(mn) }) }
+  const mx = Math.max(1000, ...wk.map(w => w.mm));
+  return `<section class="card"><h2>Sports : statistiques</h2><span class="meta">12 derniers mois · ${sp.length} séance${sp.length > 1 ? "s" : ""} de sport</span>
+    ${Object.keys(by).length ? `<div class="pxsst">${Object.values(by).sort((a, b) => b.min - a.min).map(b => { const tot = b.v + b.d + b.nul;
+      return `<div class="pxssr"><b>${esc(b.n)}</b><span class="meta">${b.nb} séance${b.nb > 1 ? "s" : ""} · ${hfmt0(b.min)}${b.match ? ` · ${b.match} match${b.match > 1 ? "s" : ""}` : ""}${tot ? ` · ${b.v} V / ${b.d} D${b.nul ? " / " + b.nul + " N" : ""} (${Math.round(b.v / tot * 100)} % de victoires)` : ""}${b.buts ? ` · ${b.buts} buts/points` : ""}${b.passes ? ` · ${b.passes} passes déc.` : ""}${b.pts ? ` · ${fmt(b.pts, 0)} pts` : ""}</span><span class="meta">Dernière fois : ${fmtShort.format(parseKey(b.last))}</span></div>` }).join("")}</div>` : `<p class="empty">Aucun sport enregistré sur les 12 derniers mois. Ajoute-les depuis Entraînement → Séance → Sports.</p>`}</section>
+  <section class="card"><h2>Volume d'activité par semaine</h2><span class="meta">En MET-minutes (intensité × durée), cardio et sports. Repère : 500 à 1 000 MET-minutes par semaine correspondent aux recommandations de santé (150 à 300 min d'activité modérée). Estimation, la musculation n'est pas comptée ici.</span>
+    <div class="pxbars">${wk.map(w => `<div class="pxbar"><i style="height:${Math.round(w.mm / mx * 100)}%" class="${w.mm >= 500 ? "ok" : ""}"></i><span class="num">${w.mm}</span><span class="meta">${parseKey(w.end).getDate()}/${parseKey(w.end).getMonth() + 1}</span></div>`).join("")}</div>
+    <span class="meta">Cette semaine : ${wk[7].mn} min d'activité, ${wk[7].mm} MET-minutes.</span></section>`;
+}
+function hfmt0(min){ min = Math.round(min); const h = Math.floor(min / 60), m = min % 60; return h ? h + " h" + (m ? " " + String(m).padStart(2, "0") : "") : m + " min" }
+
+/* ---------- ÉCHAUFFEMENTS, ÉTIREMENTS, MOBILITÉ : routines guidées avec minuteur ---------- */
+/* mouvement : [nom, secondes, consigne, côtés (1 = à faire de chaque côté)] */
+const PX_ROUT = [
+  { id: "ech-gen", t: "echauffement", n: "Échauffement général", d: "Avant n'importe quelle séance", m: [["Marche ou trot sur place", 60, "Monte progressivement le rythme"], ["Cercles de bras", 30, "Petits puis grands cercles, dans les deux sens"], ["Cercles de hanches", 30, "Mains sur les hanches, grands cercles"], ["Rotations du buste", 30, "Bras relâchés, tourne les épaules de gauche à droite"], ["Fentes avant alternées", 45, "Genou arrière près du sol, buste droit"], ["Squats au poids du corps", 45, "Descends lentement, remonte dynamique"], ["Jumping jacks", 45, "Rythme régulier"], ["Montées de genoux", 30, "Sur place, genoux à hauteur de hanche"], ["Chenille (inchworm)", 45, "Marche avec les mains jusqu'à la planche, reviens"], ["Fente avec rotation (world's greatest stretch)", 30, "Grande fente, coude vers le pied, puis ouvre le bras vers le plafond", 1], ["Gainage", 30, "Corps aligné, abdos serrés"]] },
+  { id: "ech-haut", t: "echauffement", n: "Échauffement haut du corps", d: "Avant pecs, dos, épaules, bras", m: [["Cercles de bras", 30, "Dans les deux sens"], ["Rotations d'épaules", 30, "Monte, recule et descends les épaules"], ["Écartés à l'élastique (pull apart)", 45, "Bras tendus, serre les omoplates"], ["Rotations externes à l'élastique", 45, "Coude collé au corps, tourne l'avant-bras vers l'extérieur", 1], ["Y-T au sol", 40, "À plat ventre, bras en Y puis en T"], ["Pompes inclinées lentes", 40, "Mains sur un banc, descente contrôlée"], ["Passages d'épaules au bâton ou à l'élastique", 40, "Prise large, sans forcer"], ["Chat-vache", 30, "Arrondis puis creuse le dos"]] },
+  { id: "ech-bas", t: "echauffement", n: "Échauffement bas du corps", d: "Avant squat, soulevé de terre, jambes", m: [["Vélo ou marche rapide", 120, "Monte doucement en température"], ["Balanciers de jambe avant-arrière", 30, "Tiens-toi à un appui, jambe relâchée", 1], ["Balanciers de jambe latéraux", 30, "Devant toi, de gauche à droite", 1], ["Squats au poids du corps", 45, "Amplitude complète"], ["Pont fessier", 40, "Serre les fessiers en haut"], ["Fentes arrière", 45, "Alterne les jambes"], ["Mobilité de cheville genou au mur", 30, "Talon au sol", 1], ["Good morning à vide", 30, "Dos plat, bascule depuis les hanches"], ["Squats sautés légers", 30, "Atterrissage souple"]] },
+  { id: "ech-course", t: "echauffement", n: "Échauffement course à pied", d: "Avant fractionné, tempo ou compétition", m: [["Footing très facile", 480, "Tu dois pouvoir parler sans difficulté"], ["Montées de genoux (skipping A)", 25, "Petites foulées rapides"], ["Marche de récupération", 30, "Respire"], ["Talons-fesses", 25, "Sur l'avant du pied"], ["Marche de récupération", 30, "Respire"], ["Pas chassés", 20, "De profil, sans croiser", 1], ["Skipping B (jambe tendue griffée)", 25, "Griffe le sol vers l'arrière"], ["Foulées bondissantes", 25, "Pousse fort, atterris sur l'avant du pied"], ["Accélération progressive", 20, "Jusqu'à l'allure de ta séance"], ["Retour en marchant", 40, ""], ["Accélération progressive", 20, "Relâché"], ["Retour en marchant", 40, ""], ["Accélération progressive", 20, "Rapide mais fluide"]] },
+  { id: "ech-raq", t: "echauffement", n: "Échauffement raquette (padel, tennis, badminton)", d: "Appuis, rotation du buste, épaules", m: [["Trot léger", 120, "Autour du terrain"], ["Pas chassés", 30, "Bas sur les appuis", 1], ["Pas croisés", 30, "Reste face au filet", 1], ["Rotations du buste", 30, "Comme un coup droit puis un revers"], ["Cercles d'épaules et de bras", 30, "Dans les deux sens"], ["Rotations des poignets", 20, "Doigts croisés"], ["Fentes latérales", 40, "Alterne les côtés"], ["Petits sauts pieds joints", 30, "Sur l'avant du pied, rythme rapide"], ["Démarrages courts", 40, "3 à 4 pas explosifs, retour en marchant"], ["Gestes à vide", 40, "Coup droit, revers, smash au ralenti puis plus vite"]] },
+  { id: "ech-co", t: "echauffement", n: "Échauffement sports collectifs", d: "Foot, basket, hand, rugby", m: [["Course légère", 180, "Aller-retour sur la largeur du terrain"], ["Montées de genoux", 25, ""], ["Talons-fesses", 25, ""], ["Pas chassés", 25, "", 1], ["Ouverture de hanches en marchant", 40, "Monte le genou et ouvre vers l'extérieur"], ["Fentes avant avec rotation", 40, "Tourne le buste du côté de la jambe avant"], ["Sprints progressifs", 60, "3 fois 20 m en accélérant"], ["Changements de direction", 60, "Courses en zigzag, freine et repars"], ["Sauts et réceptions", 30, "Atterris genoux fléchis, bien alignés"]] },
+  { id: "ech-combat", t: "echauffement", n: "Échauffement sports de combat", d: "Boxe, MMA, judo, karaté", m: [["Corde à sauter ou sautillements", 120, "Sur l'avant des pieds"], ["Rotations de nuque lentes", 30, "Sans forcer"], ["Cercles d'épaules", 30, ""], ["Rotations du buste", 30, ""], ["Shadow boxing léger", 90, "Garde haute, déplacements"], ["Squats", 40, ""], ["Fentes latérales", 40, ""], ["Pompes", 30, ""], ["Shadow boxing rapide", 60, "Enchaînements vifs"]] },
+  { id: "eti-course", t: "etirement", n: "Étirements après la course", d: "Retour au calme, 30 s par côté sans à-coups", m: [["Marche lente", 120, "Laisse redescendre le souffle"], ["Mollets contre un mur", 30, "Jambe arrière tendue, talon au sol", 1], ["Ischio-jambiers debout", 30, "Talon sur un appui bas, dos droit, penche-toi", 1], ["Quadriceps debout", 30, "Talon vers la fesse, genoux serrés", 1], ["Fente basse (fléchisseurs de hanche)", 30, "Avance le bassin sans cambrer", 1], ["Fessiers allongé (figure 4)", 30, "Cheville sur le genou opposé, tire la cuisse", 1], ["Adducteurs en papillon", 40, "Plantes de pieds collées, genoux vers le sol"], ["Genoux à la poitrine", 40, "Bas du dos relâché"]] },
+  { id: "eti-haut", t: "etirement", n: "Étirements haut du corps", d: "Après pecs, dos, épaules, bras", m: [["Pectoraux dans un cadre de porte", 30, "Avant-bras contre le montant, avance doucement", 1], ["Épaule bras croisé", 30, "Tire le bras vers la poitrine", 1], ["Triceps bras derrière la tête", 30, "Pousse doucement le coude", 1], ["Posture de l'enfant", 45, "Bras tendus loin devant, fesses vers les talons"], ["Grand dorsal sur le côté", 30, "Bras au-dessus de la tête, penche-toi", 1], ["Avant-bras paume vers le haut", 30, "Tire les doigts vers toi", 1], ["Nuque inclinée", 30, "Oreille vers l'épaule, sans forcer", 1]] },
+  { id: "eti-bas", t: "etirement", n: "Étirements bas du corps", d: "Après jambes, fessiers", m: [["Quadriceps allongé sur le côté", 30, "Talon vers la fesse", 1], ["Ischio-jambiers allongé", 30, "Jambe tendue vers le plafond, serviette autour du pied", 1], ["Fessiers (figure 4)", 30, "", 1], ["Posture du pigeon", 40, "Respire et relâche", 1], ["Adducteurs en papillon", 40, ""], ["Mollets contre un mur", 30, "", 1], ["Torsion allongée", 30, "Genoux d'un côté, épaules au sol", 1]] },
+  { id: "eti-complet", t: "etirement", n: "Étirements complets 15 min", d: "Séance à part, jour de repos", m: [["Respiration ventrale", 60, "Allongé, inspire par le ventre"], ["Genoux à la poitrine", 45, ""], ["Torsion allongée", 40, "", 1], ["Ischio-jambiers allongé", 40, "", 1], ["Fessiers (figure 4)", 40, "", 1], ["Posture de l'enfant", 60, ""], ["Chat-vache", 45, ""], ["Fente basse", 40, "", 1], ["Quadriceps allongé sur le côté", 40, "", 1], ["Adducteurs en papillon", 45, ""], ["Pectoraux au mur", 40, "", 1], ["Épaule bras croisé", 30, "", 1], ["Triceps bras derrière la tête", 30, "", 1], ["Mollets contre un mur", 30, "", 1]] },
+  { id: "mob-hanches", t: "mobilite", n: "Mobilité des hanches", d: "10 min, idéal en position assise prolongée", m: [["Cercles de hanches debout", 40, ""], ["Mobilité 90/90", 60, "Bascule les genoux d'un côté à l'autre"], ["Squat cosaque", 50, "Passe d'une jambe à l'autre"], ["Fente basse avec bras levé", 40, "", 1], ["Rotations de hanche à quatre pattes (fire hydrant)", 30, "Monte le genou sur le côté", 1], ["Posture du pigeon", 45, "", 1], ["Squat profond tenu", 60, "Talons au sol, coudes poussent les genoux"], ["Pont fessier", 45, ""]] },
+  { id: "mob-epaules", t: "mobilite", n: "Mobilité épaules et dos", d: "10 min, pour le haut du dos et la posture", m: [["Chat-vache", 45, ""], ["Rotation thoracique à quatre pattes", 30, "Main derrière la tête", 1], ["Enfiler l'aiguille (thread the needle)", 30, "Glisse le bras sous le buste", 1], ["Glissés au mur", 45, "Avant-bras collés au mur"], ["Passages d'épaules à l'élastique", 45, ""], ["Écartés à l'élastique", 45, ""], ["Suspension passive à la barre", 30, "Si tu as une barre, sinon posture de l'enfant"], ["Posture de l'enfant", 45, ""]] },
+  { id: "mob-chevilles", t: "mobilite", n: "Chevilles et pieds", d: "5 min, utile pour la course et le squat", m: [["Cercles de chevilles", 30, "", 1], ["Mobilité de cheville genou au mur", 40, "", 1], ["Montées sur la pointe des pieds", 40, "Lentement"], ["Marche sur les talons", 30, ""], ["Marche sur la pointe des pieds", 30, ""], ["Écrasement d'une balle sous le pied", 40, "Fais rouler la balle sous la voûte", 1]] },
+  { id: "rec-matin", t: "recup", n: "Réveil en douceur", d: "5 min au lever", m: [["Respiration profonde", 45, ""], ["Chat-vache", 40, ""], ["Posture de l'enfant", 40, ""], ["Rotations du buste", 30, ""], ["Cercles de bras", 30, ""], ["Squat profond tenu", 40, ""], ["Inclinaison latérale bras levé", 30, "", 1]] }];
+const PX_RT = { "echauffement": "Échauffements", "etirement": "Étirements", "mobilite": "Mobilité", "recup": "Récupération" };
+const PXR = { run: null, beep: true };
+function pxRoutSteps(r){ const out = []; r.m.forEach(([n, s, c, two]) => { if(two){ out.push([n + " · côté gauche", s, c]); out.push([n + " · côté droit", s, c]) } else out.push([n, s, c]) }); return out }
+function pxRoutDur(r){ return Math.round(pxRoutSteps(r).reduce((a, m) => a + m[1] + 5, 0) / 60) }
+function viewRoutines(){
+  if(PXR.run) return pxRoutRunHTML();
+  return `${statusNotice()}<section class="card"><h2>Échauffements, étirements, mobilité</h2>
+    <span class="meta">Avant l'effort : échauffement dynamique (mouvements actifs). Après la séance ou un autre jour : étirements tenus 30 s, sans douleur. Ce choix suit la recherche : un échauffement avec étirements dynamiques et mise en action réduit le risque de blessure, et des étirements statiques courts (moins de 90 s au total par muscle) n'ont pas d'effet négatif sur la performance.</span></section>
+  ${Object.entries(PX_RT).map(([t, l]) => `<section class="card"><h2>${l}</h2><div class="clist">${PX_ROUT.filter(r => r.t === t).map(r => `<button class="crow" data-pxrout="${r.id}"><b>${esc(r.n)}</b><span class="meta">${esc(r.d)} · ${pxRoutDur(r)} min · ${pxRoutSteps(r).length} mouvements</span></button>`).join("")}</div></section>`).join("")}
+  <section class="card"><span class="meta">Sources : <a href="https://doi.org/10.1007/s40279-023-01847-8" target="_blank" rel="noopener">Sports Medicine, 2023</a> (étirements dynamiques et blessures) ; <a href="https://pubmed.ncbi.nlm.nih.gov/21373870/" target="_blank" rel="noopener">Eur J Appl Physiol, 2011</a> (effets aigus des étirements).</span></section>`;
+}
+function pxRoutDetailHTML(r){ return `<ol class="pxins">${pxRoutSteps(r).map(([n, s, c]) => `<li><b>${esc(n)}</b> · ${s < 60 ? s + " s" : restLabel(s)}${c ? `<span class="meta"> — ${esc(c)}</span>` : ""}</li>`).join("")}</ol>` }
+function pxRoutRunHTML(){
+  const R = PXR.run, r = PX_ROUT.find(x => x.id === R.id), st = pxRoutSteps(r);
+  if(!R.start) return `<button class="back" data-pxroutstop="1">‹ Routines</button><section class="card"><h2>${esc(r.n)}</h2><span class="meta">${esc(r.d)} · ${pxRoutDur(r)} min</span>${pxRoutDetailHTML(r)}
+    <label class="cchk"><input type="checkbox" id="px-beep" ${PXR.beep ? "checked" : ""}> Bip à chaque changement</label>
+    <button class="btn wodgo" data-pxroutgo="1">Démarrer</button></section>`;
+  const i = R.i, cur = st[i], nx = st[i + 1];
+  if(i >= st.length) return `<button class="back" data-pxroutstop="1">‹ Routines</button><section class="card wodrun"><div class="cclockbig"><span>Terminé</span><span class="meta">${esc(r.n)} · ${pxRoutDur(r)} min</span></div><button class="btn wide" data-pxroutstop="1">Fermer</button></section>`;
+  const left = pxRoutLeft();
+  return `<button class="back" data-pxroutstop="1">‹ Arrêter</button><section class="card wodrun pxrrun ${R.paused ? "paused" : ""}">
+    <span class="meta">${i + 1} / ${st.length}</span><h2 class="pxrname">${esc(cur[0])}</h2>${cur[2] ? `<p class="meta">${esc(cur[2])}</p>` : ""}
+    <div class="cclockbig"><span id="pxr-clock" role="timer">${left < 0 ? "Prêt" : mmss(left * 1000)}</span><span class="meta">${left < 0 ? "dans " + Math.ceil(-left) + " s" : R.paused ? "En pause" : "restant"}</span></div>
+    <div class="bar"><i id="pxr-bar" style="width:${Math.max(0, 100 - left / cur[1] * 100)}%"></i></div>
+    ${nx ? `<span class="meta">Ensuite : ${esc(nx[0])} (${nx[1]} s)</span>` : `<span class="meta">Dernier mouvement</span>`}
+    <div class="wodbtns"><button class="btn ghost" data-pxroutnav="-1" ${i ? "" : "disabled"}>Précédent</button><button class="btn ghost" data-pxroutpause="1">${R.paused ? "Reprendre" : "Pause"}</button><button class="btn" data-pxroutnav="1">Suivant</button></div></section>`;
+}
+function pxRoutLeft(){ const R = PXR.run, r = PX_ROUT.find(x => x.id === R.id), cur = pxRoutSteps(r)[R.i]; if(!cur) return 0; const el = (R.paused ? R.paused : Date.now()) - R.t0 - 5000; return Math.ceil(cur[1] - el / 1000) }
+let pxRTick = null;
+function pxRoutTick(){
+  clearInterval(pxRTick); if(!PXR.run || !PXR.run.start) return;
+  pxRTick = setInterval(() => { const R = PXR.run; if(!R || state.tab !== "routines"){ clearInterval(pxRTick); return } if(R.paused) return;
+    const r = PX_ROUT.find(x => x.id === R.id), st = pxRoutSteps(r), left = pxRoutLeft();
+    if(left <= 0 && R.i < st.length && Date.now() - R.t0 > 5000){ R.i++; R.t0 = Date.now() - 5000; pxBeep(R.i >= st.length ? 3 : 2); render(); if(R.i >= st.length){ clearInterval(pxRTick); keepAwake(false) } return }
+    const c = document.getElementById("pxr-clock"); if(c) c.textContent = left > R.lastLeft ? c.textContent : (left < 0 ? "Prêt" : mmss(Math.max(0, left) * 1000));
+    if(left <= 3 && left > 0 && left !== R.lastLeft) pxBeep(1); R.lastLeft = left;
+    const b = document.getElementById("pxr-bar"), cur = st[R.i]; if(b && cur) b.style.width = Math.max(0, 100 - left / cur[1] * 100) + "%";
+    if(left < 0 && R.i === 0){ const m = document.querySelector(".pxrrun .cclockbig .meta"); if(m) m.textContent = "dans " + Math.ceil(-left) + " s" }
+    if(left >= 0 && R.i === 0 && !R.shown){ R.shown = 1; render() } }, 250);
+}
+let pxAudio = null;
+function pxBeep(n){ if(!PXR.beep) return; try{ pxAudio = pxAudio || new (window.AudioContext || window.webkitAudioContext)(); const t = pxAudio.currentTime;
+  for(let k = 0; k < (n === 3 ? 3 : 1); k++){ const o = pxAudio.createOscillator(), g = pxAudio.createGain(); o.frequency.value = n === 1 ? 660 : 990; g.gain.setValueAtTime(.0001, t + k * .25); g.gain.exponentialRampToValueAtTime(.3, t + k * .25 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + k * .25 + .18); o.connect(g).connect(pxAudio.destination); o.start(t + k * .25); o.stop(t + k * .25 + .2) } }catch(e){} }
+
+/* ---------- PLANS D'OBJECTIF : course à pied et trail (test, allures, garde-fous, plan semaine par semaine, calendrier) ---------- */
+const PXP = { f: null, msg: "", open: "", wk: -1, recalc: false };
+const PX_GOALS = { debut: ["Débuter la course (jusqu'à 30 min)", 0], "5k": ["5 km", 5], "10k": ["10 km", 10], semi: ["Semi-marathon", 21.0975], marathon: ["Marathon", 42.195], trail: ["Trail", 0] };
+const PX_DOW = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+/* méthode VDOT de Jack Daniels : VO2 d'une vitesse et part de VO2max tenable selon la durée */
+const pxVO2 = v => -4.6 + 0.182258 * v + 0.000104 * v * v;                       // v en m/min
+const pxPct = t => 0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.exp(-0.1932605 * t); // t en min
+const pxVdot = (m, min) => pxVO2(m / min) / pxPct(min);
+const pxVelAt = vo2 => (-0.182258 + Math.sqrt(0.182258 ** 2 + 4 * 0.000104 * (vo2 + 4.6))) / (2 * 0.000104);
+function pxRaceTime(vdot, m){ let lo = m / 600, hi = m / 40; for(let k = 0; k < 60; k++){ const mid = (lo + hi) / 2; if(pxVdot(m, mid) > vdot) lo = mid; else hi = mid } return (lo + hi) / 2 }
+function pxRaceDistForTime(vdot, min){ let lo = 100, hi = 60000; for(let k = 0; k < 60; k++){ const mid = (lo + hi) / 2; if(pxRaceTime(vdot, mid) < min) lo = mid; else hi = mid } return (lo + hi) / 2 }
+function pxPaces(vdot){ // secondes par km
+  const sp = v => 60000 / v;
+  const T = pxRaceDistForTime(vdot, 60), I = pxRaceDistForTime(vdot, 11);
+  return { E: [sp(pxVelAt(vdot * .74)), sp(pxVelAt(vdot * .62))], M: pxRaceTime(vdot, 42195) * 60 / 42.195, T: 60 * 60 / (T / 1000), I: 11 * 60 / (I / 1000), R: pxRaceTime(vdot, 1609) * 60 / 1.609,
+    semi: pxRaceTime(vdot, 21097.5) * 60 / 21.0975, k10: pxRaceTime(vdot, 10000) * 60 / 10, k5: pxRaceTime(vdot, 5000) * 60 / 5 };
+}
+const pxPace = s => { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + "/km" };
+const pxHMS = min => { const s = Math.round(min * 60), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return h ? h + " h " + String(m).padStart(2, "0") : m + " min " + String(ss).padStart(2, "0") };
+function pxPredict(goal, vdot, testKm, testMin, km){
+  const D = (goal === "trail" ? km : PX_GOALS[goal][1]) * 1000; if(!D || !vdot) return null;
+  const v = pxRaceTime(vdot, D), r6 = testMin * (D / 1000 / testKm) ** 1.06, r10 = testMin * (D / 1000 / testKm) ** 1.10;
+  return { lo: Math.min(v, r6), hi: Math.max(v, r10) * (D > 30000 ? 1.04 : 1) };
+}
+function pxMinWeeks(goal, beg, km){
+  if(goal === "debut") return 8; if(goal === "5k") return beg ? 8 : 6; if(goal === "10k") return beg ? 10 : 8; if(goal === "semi") return beg ? 12 : 10; if(goal === "marathon") return beg ? 16 : 12;
+  return km <= 21 ? (beg ? 12 : 10) : km <= 45 ? (beg ? 16 : 12) : (beg ? 20 : 16);
+}
+function pxMonday(k){ const d = parseKey(k), w = (d.getDay() + 6) % 7; return addDays(k, -w) }
+function pxPlanDefaults(){
+  const P = state.profile || {}, sp = P.sp || {};
+  return { goal: "10k", date: addDays(todayKey(), 84), tgt: "", weekKm: "", longKm: "", days: [2, 4, 6], longDow: 0, testKm: "5", testTime: "", dplus: "", trailKm: "", hour: "18:30", name: "" };
+}
+function pxPlanFormHTML(){
+  const f = PXP.f, beg = (num(f.weekKm) || 0) < 15;
+  const inp = (id, l, v, ph, mode) => `<div class="field"><label for="${id}">${l}</label><input type="text" id="${id}" data-pxpf="${id.slice(4)}" inputmode="${mode || "decimal"}" value="${pxEsc(v)}" placeholder="${ph || ""}"></div>`;
+  return `<button class="back" data-pxpclose="1">‹ Plans</button>
+  <section class="card"><h2>Nouveau plan</h2>
+    <div class="field"><label>Objectif</label><div class="chips">${Object.entries(PX_GOALS).map(([k, [l]]) => `<button class="chip ${f.goal === k ? "on" : ""}" data-pxpgoal="${k}">${l}</button>`).join("")}</div></div>
+    ${f.goal === "trail" ? `<div class="fgrid">${inp("pxp-trailKm", "Distance du trail (km)", f.trailKm, "ex. 30")}${inp("pxp-dplus", "Dénivelé positif (m)", f.dplus, "ex. 1500", "numeric")}</div>` : ""}
+    ${f.goal !== "debut" ? `<div class="fgrid"><div class="field"><label for="pxp-date">Date de la course</label><input type="date" id="pxp-date" data-pxpf="date" value="${esc(f.date)}" min="${todayKey()}"></div>${inp("pxp-tgt", "Temps visé (facultatif)", f.tgt, "ex. 50:00 ou 1:45:00", "text")}</div>` : `<div class="field"><label for="pxp-date">Date de départ</label><input type="date" id="pxp-date" data-pxpf="date" value="${esc(f.date)}"></div>`}
+  </section>
+  <section class="card"><h2>Ton niveau actuel</h2>
+    <div class="fgrid">${inp("pxp-weekKm", "Km par semaine en ce moment", f.weekKm, "0 si tu ne cours pas")}${inp("pxp-longKm", "Plus longue sortie récente (km)", f.longKm, "")}</div>
+    <span class="lbl">Test de niveau</span><span class="meta">Un chrono récent, idéalement un 5 km couru le plus vite possible (sur plat, après échauffement). Sans chrono, le plan commence par ce test et les allures seront calculées ensuite.</span>
+    <div class="fgrid">${inp("pxp-testKm", "Distance du test (km)", f.testKm, "5")}${inp("pxp-testTime", "Temps (min:s)", f.testTime, "ex. 26:30", "text")}</div>
+  </section>
+  <section class="card"><h2>Ta semaine</h2>
+    <div class="field"><label>Jours de course</label><div class="obdays pxdays">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button class="${f.days.includes(d) ? "on" : ""}" data-pxpday="${d}">${PX_DOW[d]}</button>`).join("")}</div><span class="meta">${f.days.length} sortie${f.days.length > 1 ? "s" : ""} par semaine${f.days.length < 3 && f.goal !== "debut" ? " · 3 sorties minimum recommandées pour progresser" : ""}</span></div>
+    <div class="field"><label>Jour de la sortie longue</label><div class="chips">${f.days.slice().sort((a, b) => (a || 7) - (b || 7)).map(d => `<button class="chip ${f.longDow === d ? "on" : ""}" data-pxplong="${d}">${PX_DOW[d]}</button>`).join("")}</div></div>
+    ${inp("pxp-hour", "Heure habituelle (pour le calendrier)", f.hour, "18:30", "text")}
+  </section>
+  ${PXP.msg ? `<section class="card"><span class="notice">${esc(PXP.msg)}</span></section>` : ""}
+  <section class="card"><button class="btn wodgo" data-pxpgen="1">Calculer mon plan</button><span class="meta">Le plan est calculé par des règles (méthode VDOT de Jack Daniels pour les allures, progression d'environ 10 % par semaine au maximum, environ 80 % du temps en endurance facile). Les temps prédits sont des estimations.</span></section>`;
+}
+function pxParseTime(s){ s = String(s || "").trim(); if(!s) return null; const p = s.split(/[:h'"]/).filter(x => x !== "").map(Number); if(p.some(isNaN)) return null;
+  return p.length === 3 ? p[0] * 60 + p[1] + p[2] / 60 : p.length === 2 ? p[0] + p[1] / 60 : p[0] }
+const PX_DEBUT = [["8 × (1 min de course + 1 min 30 de marche)", 20], ["8 × (1 min 30 de course + 1 min 30 de marche)", 24], ["6 × (2 min de course + 1 min 30 de marche)", 21], ["5 × (3 min de course + 1 min 30 de marche)", 23], ["4 × (5 min de course + 2 min de marche)", 28], ["3 × (8 min de course + 2 min de marche)", 30], ["2 × (12 min de course + 2 min de marche)", 28], ["30 min de course continue, très facile", 30]];
+function pxBuildPlan(f){
+  const goal = f.goal, today = todayKey(), weekKm = Math.max(0, num(f.weekKm) || 0), longKm = Math.max(0, num(f.longKm) || 0);
+  const tkm = num(f.testKm) || 5, tmin = pxParseTime(f.testTime), trailKm = num(f.trailKm) || 0, dplus = num(f.dplus) || 0;
+  if(!f.days.length) return { err: "Choisis au moins un jour de course." };
+  if(goal === "trail" && !trailKm) return { err: "Indique la distance du trail." };
+  if(tmin && (tmin / tkm < 2.4 || tmin / tkm > 15)) return { err: "Le chrono du test semble incorrect : vérifie la distance et le temps." };
+  const beg = weekKm < 15 || longKm < 8;
+  const vdot = tmin ? pxVdot(tkm * 1000, tmin) : null, paces = vdot ? pxPaces(vdot) : null;
+  const start = pxMonday(goal === "debut" ? (f.date || today) : today);
+  const race = goal === "debut" ? null : f.date;
+  if(goal !== "debut" && (!race || race <= today)) return { err: "Choisis une date de course dans le futur." };
+  let weeks = goal === "debut" ? 8 : Math.floor((parseKey(race) - parseKey(start)) / 864e5 / 7) + 1;
+  const minW = pxMinWeeks(goal, beg, trailKm), warn = [];
+  if(goal !== "debut" && weeks < minW){
+    const long = goal === "marathon" || goal === "trail" && trailKm > 30;
+    if(long && beg) return { err: `Il reste ${weeks} semaine${weeks > 1 ? "s" : ""} avant la course. Pour un ${goal === "marathon" ? "premier marathon" : "trail de cette distance"} avec ton volume actuel, les plans sérieux durent au moins ${minW} semaines (16 à 20 pour un premier marathon). Le risque de blessure est trop élevé : choisis une course plus courte (un semi par exemple), une date plus lointaine, ou cours d'abord quelques semaines pour atteindre 15 à 20 km par semaine.`, alt: true };
+    warn.push(`Délai court : ${weeks} semaines au lieu des ${minW} recommandées. Le plan est raccourci, la progression reste limitée à environ 10 % par semaine : vise surtout de finir en bon état.`);
+  }
+  if(weeks > 24){ weeks = 24 }
+  const first = goal === "debut" ? start : addDays(pxMonday(race), -(weeks - 1) * 7);
+  const days = f.days.slice().sort((a, b) => (a || 7) - (b || 7)), longDow = days.includes(f.longDow) ? f.longDow : days[days.length - 1];
+  const out = { id: uid(), goal, name: goal === "trail" ? `Trail ${fmt(trailKm, trailKm % 1 ? 1 : 0)} km${dplus ? " · " + dplus + " m D+" : ""}` : PX_GOALS[goal][0], created: today, race, weeks: [], vdot, paces, test: tmin ? { km: tkm, min: tmin } : null,
+    trailKm, dplus, hour: f.hour || "18:30", tgt: pxParseTime(f.tgt), beg, warn, pred: vdot ? pxPredict(goal, vdot, tkm, tmin, trailKm) : null, active: true };
+  if(out.tgt && out.pred){ const D = goal === "trail" ? 0 : PX_GOALS[goal][1]; if(D && out.tgt < out.pred.lo * .93) warn.push(`Le temps visé (${pxHMS(out.tgt)}) est nettement plus rapide que ce que ton test permet d'estimer (${pxHMS(out.pred.lo)} à ${pxHMS(out.pred.hi)}). Le plan utilise les allures de ton test ; refais un test dans 4 à 6 semaines pour les mettre à jour.`) }
+  const dateOf = (wk, dow) => addDays(addDays(first, wk * 7), (dow + 6) % 7);
+  const P = paces, pz = k => P ? pxPace(P[k]) : "allure à définir après le test", eZ = P ? pxPace(P.E[0]) + " à " + pxPace(P.E[1]) : "allure facile, tu peux parler";
+  if(goal === "debut"){
+    for(let w = 0; w < 8; w++){ const s = days.slice(0, 3).filter(d => dateOf(w, d) >= today).map((d, j) => ({ date: dateOf(w, d), kind: "E", t: "Course-marche", d: PX_DEBUT[w][0] + (j === 2 && w < 7 ? " (ou une séance de la semaine précédente si c'était dur)" : ""), min: PX_DEBUT[w][1] + 10, km: 0 }));
+      s.forEach(x => x.d += ". Commence par 5 min de marche rapide, termine par 5 min de marche."); out.weeks.push({ n: w + 1, ph: w < 4 ? "Base" : "Progression", km: 0, s }) }
+    return out;
+  }
+  const D = goal === "trail" ? trailKm : PX_GOALS[goal][1];
+  const cls = goal === "trail" ? (trailKm <= 21 ? "semi" : trailKm <= 45 ? "marathon" : "ultra") : goal;
+  const peakKm = { "5k": beg ? 25 : 40, "10k": beg ? 30 : 50, semi: beg ? 38 : 55, marathon: beg ? 55 : 70, ultra: beg ? 60 : 80 }[cls] * (goal === "trail" ? 1.05 : 1);
+  const peakLong = { "5k": 10, "10k": 14, semi: beg ? 17 : 19, marathon: beg ? 28 : 32, ultra: beg ? 32 : 38 }[cls];
+  const taper = { "5k": 1, "10k": 2, semi: 2, marathon: 3, ultra: 3 }[cls];
+  const build = Math.max(1, weeks - taper), base = Math.max(1, Math.round(build * .3)), dev = Math.max(1, Math.round(build * .4));
+  let km = Math.max(weekKm, Math.min(days.length * 5, 12)), lg = Math.max(longKm || km * .3, 5), prevKm = km;
+  const testWeeks = weeks >= 10 ? [Math.min(base + 1, build - 2), Math.min(base + dev, build - 1)].filter((x, i, a) => x > 0 && a.indexOf(x) === i) : [];
+  for(let w = 0; w < weeks; w++){
+    const ph = w < base ? "Base" : w < base + dev ? "Développement" : w < build ? "Spécifique" : "Affûtage";
+    const rec = ph !== "Affûtage" && w > 0 && (w + 1) % 4 === 0;
+    let wkKm, wkLong;
+    if(ph === "Affûtage"){ const i = w - build, fr = taper === 3 ? [.8, .65, .45][i] : taper === 2 ? [.75, .5][i] : .6; wkKm = prevKm * fr; wkLong = Math.min(lg, wkKm * .35) }
+    else if(rec){ wkKm = km * .75; wkLong = lg * .75 }
+    else { if(w > 0) km = Math.min(peakKm, km * 1.1, km + 6); km = Math.max(km, 8); prevKm = km; wkKm = km;
+      if(w > 0) lg = Math.min(peakLong, lg + (lg < 16 ? 1.5 : 2)); lg = Math.min(lg, wkKm * (cls === "marathon" || cls === "ultra" ? .5 : .4)); wkLong = lg }
+    wkKm = Math.round(wkKm); wkLong = Math.round(wkLong * 2) / 2;
+    const s = [], others = days.filter(d => d !== longDow);
+    const nQ = ph === "Base" || rec ? (days.length >= 3 ? 1 : 0) : ph === "Affûtage" ? 1 : days.length >= 4 ? 2 : days.length >= 2 ? 1 : 0;
+    const qDays = others.filter((d, i) => i % 2 === 0).slice(0, nQ).concat(others.filter((d, i) => i % 2 === 1)).slice(0, nQ);
+    let rest = wkKm - wkLong;
+    const isTest = testWeeks.includes(w) && !rec;
+    qDays.forEach((d, qi) => { const q = pxQuality(goal, cls, rec ? ph + " · allégée" : ph, qi, wkKm, P, isTest && qi === 0, D, dplus, w); rest -= q.km; s.push(Object.assign({ date: dateOf(w, d) }, q)) });
+    const easy = others.filter(d => !qDays.includes(d)), eKm = easy.length ? Math.max(4, Math.round(rest / easy.length)) : 0;
+    easy.forEach(d => s.push({ date: dateOf(w, d), kind: "E", t: "Footing facile", d: `${eKm} km en endurance (${eZ}).${ph === "Base" && d === easy[0] ? " Termine par 4 à 6 lignes droites de 15 à 20 s, relâché." : ""}`, km: eKm, min: Math.round(eKm * (P ? P.E[0] / 60 : 7)) }));
+    const last = ph === "Affûtage" && w === weeks - 1;
+    if(last){
+      const rd = race, dl = days.filter(d => dateOf(w, d) < rd);
+      const sl = s.filter(x => x.date < rd && x.date >= today); out.weeks.push({ n: out.weeks.length + 1, ph, km: Math.round(sl.reduce((a, x) => a + (x.km || 0), 0) + D), s: sl.sort((a, b) => a.date.localeCompare(b.date)).concat([{ date: rd, kind: "R", t: "Course : " + out.name, d: (P && D ? `Allure cible autour de ${pxPace((out.tgt && out.tgt * 60 / D > pxRaceTime(out.vdot, D * 1000) * 60 / D ? out.tgt * 60 / D : pxRaceTime(out.vdot, D * 1000) * 60 / D))}. ` : "") + "Pars prudemment, échauffe-toi 10 à 15 min (sauf marathon : 5 min de trot suffisent). Bonne course.", km: D, min: P && D ? Math.round(pxRaceTime(out.vdot, D * 1000)) : 0 }]) });
+      continue;
+    }
+    const mSeg = (cls === "marathon" || goal === "semi") && ph === "Spécifique" && !rec ? Math.round(wkLong * (goal === "semi" ? .4 : .35)) : 0;
+    s.push({ date: dateOf(w, longDow), kind: "L", t: goal === "trail" ? "Sortie longue en nature" : "Sortie longue", d: `${wkLong} km en endurance (${eZ})${mSeg ? `, dont ${mSeg} km à allure ${goal === "semi" ? "semi" : "marathon"} (${pz(goal === "semi" ? "semi" : "M")}) dans la seconde moitié` : ""}.${goal === "trail" ? ` Sur terrain vallonné, avec du dénivelé (vise ${Math.round(Math.min(dplus || 600, wkLong * 40))} m D+). Marche dans les montées raides, entraîne-toi à descendre.` : ""}${wkLong >= 18 ? " Emporte de quoi boire et t'alimenter." : ""}`, km: wkLong, min: Math.round(wkLong * (P ? P.E[0] / 60 : 7) * (goal === "trail" ? 1.25 : 1)) });
+    const sk = s.filter(x => x.date >= today); if(!sk.length) continue;
+    out.weeks.push({ n: out.weeks.length + 1, ph: rec ? ph + " · semaine allégée" : ph, km: Math.round(sk.reduce((a, x) => a + (x.km || 0), 0)), s: sk.sort((a, b) => a.date.localeCompare(b.date)) });
+  }
+  return out;
+}
+function pxQuality(goal, cls, ph, qi, wkKm, P, test, D, dplus, w){
+  const wu = "15 min de footing d'échauffement", cd = "10 min de retour au calme";
+  if(test) return { kind: "X", t: "Test 5 km", d: `${wu} + gammes, puis 5 km le plus vite possible sur plat, ${cd}. Saisis ensuite ton chrono dans le plan pour recalculer tes allures.`, km: 9, min: 55 };
+  const pz = k => P ? pxPace(P[k]) : "allure à définir";
+  if(ph === "Base" || ph.includes("allégée")) return goal === "trail" || qi ? { kind: "Q", t: "Côtes courtes", d: `${wu}, puis 8 × 10 à 15 s en côte, vif, retour en marchant. ${cd}.`, km: 7, min: 45 }
+    : { kind: "Q", t: "Footing + lignes droites", d: `40 à 45 min facile puis 6 lignes droites de 20 s, rapides mais relâchées (environ ${pz("R")}), récupération 1 min.`, km: 7, min: 45 };
+  if(ph === "Affûtage") return { kind: "Q", t: "Rappel d'allure", d: `${wu}, puis ${goal === "5k" || goal === "10k" ? "4 × 1 km à allure " + (goal === "5k" ? "5 km (" + pz("k5") + ")" : "10 km (" + pz("k10") + ")") + ", récup 1 min 30" : goal === "semi" ? "2 × 3 km à allure semi (" + pz("semi") + "), récup 2 min" : "5 à 8 km à allure marathon (" + pz("M") + ")"}. ${cd}.`, km: 10, min: 55 };
+  const tMin = Math.max(15, Math.min(40, Math.round(wkKm * .1 * (P ? P.T / 60 : 5.5)))), iKm = Math.max(2.4, Math.min(8, wkKm * .08));
+  const ivReps = (len) => Math.max(3, Math.round(iKm * 1000 / len));
+  if(ph === "Développement"){
+    if(qi === 0){ const r = tMin <= 20 ? [2, Math.round(tMin / 2)] : [Math.round(tMin / 8), 8]; return { kind: "T", t: "Seuil", d: `${wu}, puis ${r[0]} × ${r[1]} min à allure seuil (${pz("T")}), récup 2 min en trottinant. ${cd}.`, km: Math.round(5 + r[0] * r[1] / (P ? P.T / 60 : 5)), min: 25 + r[0] * (r[1] + 2) } }
+    if(goal === "trail") return { kind: "I", t: "Côtes longues", d: `${wu}, puis ${Math.max(4, Math.round(iKm * 1.5))} × 2 à 3 min en côte, effort soutenu, retour en trottinant. ${cd}.`, km: Math.round(6 + iKm), min: 60 };
+    const n = ivReps(800); return { kind: "I", t: "Fractionné", d: `${wu}, puis ${n} × 800 m à allure I (${pz("I")}), récup 2 min en trottinant. ${cd}.`, km: Math.round(5 + n * .8 + n * .3), min: 30 + Math.round(n * (P ? P.I * .8 / 60 + 2 : 6)) };
+  }
+  // spécifique
+  if(qi === 1){ const r = [Math.max(2, Math.round(tMin / 10)), 10]; return { kind: "T", t: "Seuil long", d: `${wu}, puis ${r[0]} × ${r[1]} min à allure seuil (${pz("T")}), récup 2 min. ${cd}.`, km: Math.round(5 + r[0] * r[1] / (P ? P.T / 60 : 5)), min: 25 + r[0] * 12 } }
+  if(goal === "5k"){ const n = ivReps(400); return { kind: "I", t: "Fractionné court", d: `${wu}, puis ${n} × 400 m à allure 5 km ou un peu plus vite (${pz("I")}), récup 1 min 30. ${cd}.`, km: Math.round(5 + n * .6), min: 30 + n * 3 } }
+  if(goal === "10k"){ const n = Math.max(4, Math.min(8, Math.round(iKm * 1.2))); return { kind: "I", t: "Allure 10 km", d: `${wu}, puis ${n} × 1 km à allure 10 km (${pz("k10")}), récup 1 min 30. ${cd}.`, km: Math.round(5 + n * 1.3), min: 30 + n * 6 } }
+  if(goal === "semi"){ const n = Math.max(2, Math.min(4, Math.round(wkKm / 12))); return { kind: "M", t: "Allure semi", d: `${wu}, puis ${n} × 3 km à allure semi (${pz("semi")}), récup 2 min. ${cd}.`, km: 5 + n * 3, min: 30 + n * 16 } }
+  if(goal === "trail") return { kind: "I", t: "Côtes et descentes", d: `${wu}, puis ${Math.max(5, Math.round(iKm * 1.5))} × 3 min en côte à effort soutenu, redescente en trottinant en soignant la technique. ${cd}.`, km: Math.round(7 + iKm), min: 65 };
+  return { kind: "M", t: "Allure marathon", d: `${wu}, puis ${Math.max(6, Math.min(16, Math.round(wkKm * .2)))} km à allure marathon (${pz("M")}). ${cd}.`, km: Math.round(6 + Math.max(6, Math.min(16, wkKm * .2))), min: 30 + Math.round(Math.max(6, Math.min(16, wkKm * .2)) * (P ? P.M / 60 : 6)) };
+}
+function pxActivePlan(){ return Object.entries(state.plans || {}).filter(([, p]) => p && p.active).sort((a, b) => String(b[1].created).localeCompare(a[1].created))[0] || null }
+function pxDoneOn(k){ return (actsOf(k) || []).some(a => a.cat === "cardio" && a.done && /run|walk/.test(cdef(a).g || "")) }
+function pxPlanToday(p, k){ const out = []; (p.weeks || []).forEach(w => w.s.forEach(s => { if(s.date === k) out.push(s) })); return out }
+function pxKindLbl(k){ return { E: "Facile", L: "Longue", Q: "Qualité", T: "Seuil", I: "Fractionné", M: "Allure spécifique", X: "Test", R: "Course" }[k] || "" }
+function pxMissed(p){ const t = todayKey(), lo = addDays(t, -7); let n = 0; (p.weeks || []).forEach(w => w.s.forEach(s => { if(s.date >= lo && s.date < t && s.date >= (p.created || "") && s.kind !== "R" && !pxDoneOn(s.date)) n++ })); return n }
+function viewPlans(){
+  if(PXP.f) return pxPlanFormHTML();
+  const all = Object.entries(state.plans || {}).sort((a, b) => String(b[1].created).localeCompare(a[1].created));
+  const act = all.find(([, p]) => p.active);
+  return `${statusNotice()}${PXP.flash ? `<section class="card"><span class="notice ok">${esc(PXP.flash)}</span></section>` : ""}
+  ${act ? pxPlanHTML(act[0], act[1]) : `<section class="card"><h2>Plans d'objectif</h2><p style="margin:0">Prépare un 5 km, un 10 km, un semi, un marathon ou un trail, ou débute la course. L'appli te pose quelques questions, calcule tes allures à partir d'un test et construit le plan semaine par semaine.</p></section>`}
+  <section class="card"><button class="btn ${act ? "ghost" : "wodgo"} wide" data-pxpnew="1">${act ? "Créer un autre plan" : "Créer mon plan"}</button>
+    ${all.filter(([, p]) => !p.active).length ? `<details><summary>Anciens plans</summary>${all.filter(([, p]) => !p.active).map(([id, p]) => `<div class="pxarch"><span>${esc(p.name)} · ${p.race ? fmtShort.format(parseKey(p.race)) : ""}</span><button class="linkbtn" data-pxpreact="${id}">Réactiver</button></div>`).join("")}</details>` : ""}
+    <span class="meta">Repères utilisés : plans de 16 à 20 semaines pour un premier marathon (12 à 16 si tu cours déjà régulièrement), hausse du volume d'environ 10 % par semaine au maximum, environ 80 % du temps en endurance facile, fractionné limité à environ 8 % du kilométrage de la semaine. Seuls la course à pied et le trail sont couverts pour l'instant.</span></section>`;
+}
+function pxPlanHTML(id, p){
+  const t = todayKey(), wi = Math.max(0, (p.weeks || []).findIndex(w => w.s.some(s => s.date >= t)));
+  const open = PXP.wk >= 0 ? PXP.wk : wi, missed = pxMissed(p), P = p.paces;
+  const done = (p.weeks || []).reduce((a, w) => a + w.s.filter(s => s.date < t && pxDoneOn(s.date)).length, 0), past = (p.weeks || []).reduce((a, w) => a + w.s.filter(s => s.date < t).length, 0);
+  return `<section class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">${esc(p.name)}</h2><span class="meta">${p.race ? "Course le " + fmtLong.format(parseKey(p.race)) + " · " : ""}${p.weeks.length} semaines · ${past ? done + "/" + past + " séances faites" : "commence le " + fmtShort.format(parseKey(p.weeks[0].s[0] ? p.weeks[0].s[0].date : t))}</span></div></div>
+    ${(p.warn || []).map(w => `<span class="notice">${esc(w)}</span>`).join("")}
+    ${missed >= 2 ? `<div class="alertcard pxalert"><b>${missed} séances manquées cette semaine</b><span class="meta">Ne les rattrape pas en les empilant. Proposition : alléger la semaine prochaine de 20 % pour reprendre en douceur.</span><button class="btn ghost" data-pxplight="${id}">Alléger la semaine prochaine</button></div>` : ""}
+    ${P ? `<span class="lbl">Tes allures (test : ${fmt(p.test.km, p.test.km % 1 ? 1 : 0)} km en ${pxHMS(p.test.min)}, VDOT ${fmt(p.vdot, 1)})</span>
+      <div class="pxpaces"><span><b>Facile</b>${pxPace(P.E[0])} à ${pxPace(P.E[1])}</span><span><b>Marathon</b>${pxPace(P.M)}</span><span><b>Seuil</b>${pxPace(P.T)}</span><span><b>Fractionné</b>${pxPace(P.I)}</span><span><b>Vitesse</b>${pxPace(P.R)}</span></div>
+      ${p.pred ? `<span class="meta">Temps estimé sur ${esc(p.name.toLowerCase())} : entre ${pxHMS(p.pred.lo)} et ${pxHMS(p.pred.hi)}. Estimation : les formules de prédiction sont fiables jusqu'au semi mais sous-estiment souvent le temps d'un marathon chez les coureurs amateurs.</span>` : ""}`
+      : `<span class="notice">Pas encore de test : fais le test prévu, puis entre ton chrono pour calculer tes allures.</span>`}
+    ${PXP.recalc ? `<div class="fgrid"><div class="field"><label for="pxp-rkm">Distance du test (km)</label><input type="text" id="pxp-rkm" inputmode="decimal" value="5"></div><div class="field"><label for="pxp-rt">Temps (min:s)</label><input type="text" id="pxp-rt" placeholder="26:30"></div></div><div class="row"><button class="btn" data-pxprecalcok="${id}">Recalculer les allures</button><button class="btn ghost" data-pxprecalc="0">Annuler</button></div>`
+      : `<button class="linkbtn" data-pxprecalc="1">J'ai fait un nouveau test : mettre à jour mes allures</button>`}</section>
+  <section class="card"><h2>Semaine par semaine</h2>
+    <div class="pxweeks">${p.weeks.map((w, i) => `<details class="pxwk ${i === wi ? "cur" : ""}" ${i === open ? "open" : ""}><summary><b>S${w.n}</b> · ${esc(w.ph)}${w.km ? ` · ${w.km} km` : ""}<span class="meta">${fmtShort.format(parseKey(w.s[0] ? w.s[0].date : t))}</span></summary>
+      ${w.s.map(s => { const dn = s.date < t ? pxDoneOn(s.date) : null; return `<div class="pxsess k${s.kind} ${dn === true ? "done" : dn === false ? "miss" : ""} ${s.date === t ? "today" : ""}"><span class="pxsd">${PX_DOW[parseKey(s.date).getDay()]} ${parseKey(s.date).getDate()}</span><div><b>${esc(s.t)}</b> <span class="pill">${pxKindLbl(s.kind)}</span>${dn === true ? ` <span class="pill ok">fait</span>` : dn === false ? ` <span class="pill">manqué</span>` : ""}<span class="meta">${esc(s.d)}</span></div></div>` }).join("")}
+      ${w.ph !== "Affûtage" ? `<span class="meta">Ajoute 1 séance de renforcement (gainage, fessiers, mollets) dans la semaine, idéalement après un footing facile.</span>` : ""}</details>`).join("")}</div></section>
+  <section class="card"><h2>Calendrier</h2><span class="meta">Télécharge toutes les séances à venir dans un fichier .ics, puis ouvre-le : Calendrier (iPhone, Mac) propose de tout ajouter d'un coup. Sur Android, importe-le dans Google Agenda depuis calendar.google.com. Si le plan change, réimporte le fichier.</span>
+    <div class="row"><button class="btn" data-pxpics="${id}">Télécharger le fichier calendrier</button><button class="btn ghost" data-pxpstop="${id}">Arrêter ce plan</button></div></section>`;
+}
+function pxICS(p){
+  const ev = [], now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""), [hh, mm] = (p.hour || "18:30").split(":").map(n => +n || 0);
+  const e = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const fold = l => { const out = []; let s = l; while(s.length > 72){ out.push(s.slice(0, 72)); s = " " + s.slice(72) } out.push(s); return out.join("\r\n") };
+  let i = 0; const t = todayKey();
+  (p.weeks || []).forEach(w => w.s.forEach(s => { if(s.date < t) return; i++;
+    const d = s.date.replace(/-/g, ""), st = d + "T" + String(hh).padStart(2, "0") + String(mm).padStart(2, "0") + "00";
+    ev.push(["BEGIN:VEVENT", "UID:" + p.id + "-" + i + "@sport-app", "DTSTAMP:" + now, s.kind === "R" ? "DTSTART;VALUE=DATE:" + d : "DTSTART:" + st, s.kind === "R" ? "" : "DURATION:PT" + Math.max(20, s.min || 45) + "M", "SUMMARY:" + e(s.t + (s.km ? " · " + s.km + " km" : "")), "DESCRIPTION:" + e(s.d + "\n\nSemaine " + w.n + " · " + w.ph + " · " + p.name), "CATEGORIES:Entraînement",
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + e(s.t), "TRIGGER:-PT30M", "END:VALARM", "END:VEVENT"].filter(Boolean).map(fold).join("\r\n")) }));
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Appli sport//Plan d'entraînement//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + e("Plan " + p.name)].join("\r\n") + "\r\n" + ev.join("\r\n") + "\r\nEND:VCALENDAR\r\n";
+}
+async function pxPlanSave(p){ state.plans[p.id] = p; await putDoc("plans", p.id, p) }
+function pxPlanCardHTML(){
+  const a = pxActivePlan(); if(!a) return ""; const [, p] = a, k = state.sel, list = pxPlanToday(p, k); if(!list.length) return "";
+  return `<section class="card hcard pxtoday"><span class="lbl">Plan ${esc(p.name)} · ${k === todayKey() ? "aujourd'hui" : fmtLong.format(parseKey(k))}</span>${list.map(s => `<div class="hmid">${esc(s.t)}${s.km ? ` · ${s.km} km` : ""}</div><span class="meta">${esc(s.d)}</span>`).join("")}
+    <div class="row">${pxDoneOn(k) ? `<span class="pill ok">Fait</span>` : `<button class="btn" data-pxprun="${list[0].kind}">Enregistrer cette sortie</button>`}<button class="btn ghost" data-goto="plans">Voir le plan</button></div></section>`;
+}
+
+/* ---------- NUTRITION : aliments par catégorie, plan de repas, liste de courses ---------- */
+const PXN = { g1: "", g2: "", plan: null, diet: "omni", excl: "", meals: 4, msg: "", day: 0 };
+/* catégories CIQUAL dans le panneau d'ajout de repas */
+if(!FB_MODES.some(m => m[0] === "cat")) FB_MODES.splice(2, 0, ["cat", "Catégories"]);
+function pxCatHTML(){
+  if(!food.cq) return `<p class="meta">${food.err ? esc(food.err) : "Chargement de la base alimentaire…"}</p>`;
+  const G = food.cq.grp || {}, foods = food.cq.foods;
+  if(!PXN.g1){ const tops = Object.keys(G).filter(k => k.length === 2 && k !== "00" && G[k]);
+    return `<div class="pxcats">${tops.map(k => `<button class="crow" data-pxng1="${k}"><b>${esc(G[k].charAt(0).toUpperCase() + G[k].slice(1))}</b><span class="meta">${foods.filter(f => String(f[2]).startsWith(k)).length} aliments</span></button>`).join("")}</div>` }
+  const subs = Object.keys(G).filter(k => k.length === 4 && k.startsWith(PXN.g1) && G[k] && G[k] !== "-");
+  const g = PXN.g2 || "", list = foods.filter(f => String(f[2]).startsWith(g || PXN.g1) && f[4] != null).sort((a, b) => a[1].localeCompare(b[1], "fr"));
+  return `<button class="linkbtn" data-pxng1="">‹ Toutes les catégories</button><span class="lbl">${esc(G[PXN.g1])}</span>
+    ${subs.length > 1 ? `<div class="chips">${subs.map(k => `<button class="chip ${PXN.g2 === k ? "on" : ""}" data-pxng2="${k}">${esc(G[k])}</button>`).join("")}</div>` : ""}
+    <div class="fblist">${list.slice(0, 150).map(f => `<button class="fbrow" data-fbpick="c:${f[0]}"><span class="fn">${esc(f[1])}</span><span class="fm"><span class="meta num">${fmt(f[4], 0)} kcal · ${!isNaN(+(f[8] ?? f[9])) && (f[8] ?? f[9]) != null ? fmt(+(f[8] ?? f[9]), 1) : "?"} g prot. /100 g</span></span></button>`).join("")}</div>
+    ${list.length > 150 ? `<span class="meta">${list.length - 150} autres aliments : affine avec une sous-catégorie ou la recherche.</span>` : ""}`;
+}
+const _pxFbPanel = fbPanelHTML;
+fbPanelHTML = function(quickHTML, aiHTML){
+  if(fb.mode !== "cat" || fb.create || fb.sel) return _pxFbPanel(quickHTML, aiHTML);
+  fb.mode = "mes"; let h; try{ h = _pxFbPanel(quickHTML, aiHTML) } finally { fb.mode = "cat" }
+  const mine = fbMineHTML(); const i = h.indexOf(mine); if(i >= 0) h = h.slice(0, i) + pxCatHTML() + h.slice(i + mine.length);
+  return h.replace(/class="on" data-fbmode="mes" role="tab" aria-selected="true"/, 'class="" data-fbmode="mes" role="tab" aria-selected="false"').replace(/class="" data-fbmode="cat" role="tab" aria-selected="false"/, 'class="on" data-fbmode="cat" role="tab" aria-selected="true"');
+};
+/* ---- bibliothèque de repas (codes CIQUAL, grammes pour une portion de base) ---- */
+const PX_TAG = { meat: [36018, 6251, 36308, 28203], pork: [28203], fish: [26230, 26025, 26039, 10007, 26136], egg: [22000, 22010], dairy: [19041, 19644, 19646, 19860, 19593, 12118, 16400], gluten: [32140, 32004, 7110, 9811, 7815, 9691], honey: [31008] };
+const PX_MEALS = [
+  ["b", "Porridge banane amandes", [[32140, 60], [19041, 250], [13005, 100], [15000, 15]]],
+  ["b", "Fromage blanc, muesli et fraises", [[19644, 250], [32004, 40], [13014, 120], [31008, 10]]],
+  ["b", "Tartines œuf dur et avocat", [[7110, 80], [22010, 110], [13004, 50], [20276, 80]]],
+  ["b", "Porridge au soja et beurre de cacahuète", [[18900, 250], [32140, 60], [15202, 20], [13005, 100]]],
+  ["b", "Yaourt grec, kiwi, noix et flocons", [[19860, 150], [13021, 100], [15005, 15], [32140, 30]]],
+  ["b", "Fromage blanc, myrtilles et galettes de riz", [[19646, 200], [13028, 100], [7352, 30], [15000, 15]]],
+  ["m", "Poulet, riz et brocoli", [[36018, 150], [9104, 200], [20304, 200], [17270, 10]]],
+  ["m", "Saumon, patate douce et haricots verts", [[26230, 130], [4102, 250], [20030, 200], [17270, 5]]],
+  ["m", "Pâtes bolognaise maison", [[6251, 125], [9811, 220], [11107, 120], [12118, 15], [25604, 50]]],
+  ["m", "Dinde, quinoa et légumes", [[36308, 150], [9341, 200], [20021, 200], [20087, 80], [17270, 10]]],
+  ["m", "Cabillaud, pommes de terre et épinards", [[26025, 180], [4003, 300], [20027, 200], [16400, 10]]],
+  ["m", "Dahl de lentilles et riz complet", [[20587, 250], [9103, 150], [20276, 100], [20035, 50], [17270, 10]]],
+  ["m", "Chili sin carne", [[20503, 200], [9104, 200], [20066, 60], [20087, 80], [11107, 100], [17270, 5]]],
+  ["m", "Tofu sauté, riz complet et légumes", [[20904, 200], [9103, 180], [20304, 150], [20087, 80], [17270, 10]]],
+  ["m", "Omelette, pommes de terre et salade", [[22000, 180], [4026, 250], [25604, 60], [20276, 100], [17270, 10]]],
+  ["m", "Salade de pâtes au thon", [[26039, 120], [9811, 200], [20172, 100], [20019, 100], [20066, 50], [17270, 10]]],
+  ["m", "Wraps au poulet", [[7815, 120], [36018, 120], [25604, 40], [20276, 80], [19646, 60]]],
+  ["m", "Filet mignon, purée et haricots verts", [[28203, 150], [4003, 250], [20030, 200], [16400, 10]]],
+  ["m", "Pois chiches, boulgour et houmous", [[20507, 200], [9691, 180], [20019, 100], [20276, 100], [25621, 40], [17270, 5]]],
+  ["m", "Crevettes, riz et petits pois", [[10007, 150], [9104, 200], [20037, 100], [20087, 80], [17270, 10]]],
+  ["m", "Sardines, pain complet et salade", [[26136, 120], [7110, 80], [25604, 60], [20276, 100], [17270, 5]]],
+  ["m", "Tempeh, quinoa et courgettes", [[20917, 150], [9341, 200], [20021, 200], [17270, 10]]],
+  ["s", "Fromage blanc et banane", [[19644, 200], [13005, 100]]],
+  ["s", "Pomme et amandes", [[13039, 150], [15000, 25]]],
+  ["s", "Yaourt, noix et miel", [[19593, 125], [15005, 15], [31008, 10]]],
+  ["s", "Houmous et carottes", [[25621, 50], [20009, 150], [7110, 30]]],
+  ["s", "Tartine beurre de cacahuète et banane", [[7110, 60], [15202, 20], [13005, 100]]],
+  ["s", "Œufs durs et clémentines", [[22010, 110], [13024, 150]]]];
+const PX_DIETS = { omni: ["Omnivore", []], sanspork: ["Sans porc", ["pork"]], pesce: ["Pescétarien", ["meat"]], vege: ["Végétarien", ["meat", "fish"]], vegan: ["Végan", ["meat", "fish", "egg", "dairy", "honey"]], sanslac: ["Sans lactose", ["dairy"]], sansglu: ["Sans gluten", ["gluten"]] };
+function pxRow100(code){ const r = food.cqMap && food.cqMap.get(code); if(!r) return null; const n = i => { const v = r[i]; return v == null || v === "" || isNaN(+v) ? 0 : +v };
+  return { n: r[1], kcal: n(4), prot: n(8) || n(9), gl: n(10), li: n(11), grp: String(r[2]) } }
+function pxMealOK(m, excl, words){ const bad = new Set(excl.flatMap(t => PX_TAG[t] || [])); if(m[2].some(([c]) => bad.has(c))) return false;
+  if(words.length){ const txt = PX_NORM(m[1] + " " + m[2].map(([c]) => (pxRow100(c) || {}).n || "").join(" ")); if(words.some(w => txt.includes(w))) return false } return true }
+function pxMealCalc(items){ return items.reduce((a, [c, g]) => { const r = pxRow100(c); if(r){ a.kcal += r.kcal * g / 100; a.prot += r.prot * g / 100; a.gl += r.gl * g / 100; a.li += r.li * g / 100 } return a }, { kcal: 0, prot: 0, gl: 0, li: 0 }) }
+function pxGenNutri(){
+  const target = (T.kcalMin + T.kcalMax) / 2, protT = T.prot, excl = PX_DIETS[PXN.diet][1], words = PX_NORM(PXN.excl).split(/[,;\n]+/).map(s => s.trim()).filter(s => s.length > 2);
+  const pool = t => PX_MEALS.filter(m => m[0] === t && pxMealOK(m, excl, words));
+  const dens = m => { const c = pxMealCalc(m[2]); return c.kcal ? c.prot / c.kcal : 0 };
+  const rich = (arr, keep) => arr.slice().sort((a, b) => dens(b) - dens(a)).slice(0, Math.max(keep, Math.ceil(arr.length * .6)));
+  const hiP = protT / target > .055;
+  const B = hiP ? rich(pool("b"), 3) : pool("b"), M = hiP ? rich(pool("m"), 4) : pool("m"), S = hiP ? rich(pool("s"), 3) : pool("s");
+  if(!B.length || M.length < 2 || (PXN.meals === 4 && !S.length)) return { err: "Pas assez de repas compatibles avec ces exclusions : retire une exclusion ou choisis un autre régime." };
+  const share = PXN.meals === 4 ? { b: .25, l: .35, s: .1, d: .3 } : { b: .3, l: .4, d: .3 };
+  let seed = Date.now() % 997; const pick = (arr, i, avoid) => { let k = (i * 7 + seed) % arr.length; for(let t = 0; t < arr.length && avoid && avoid.includes(arr[k]); t++) k = (k + 1) % arr.length; return arr[k] };
+  const scale = (m, kc) => { const base = pxMealCalc(m[2]).kcal || 1; const f = Math.max(.6, Math.min(1.8, kc / base)); return m[2].map(([c, g]) => [c, Math.max(5, Math.round(g * f / 5) * 5)]) };
+  const days = []; const used = [];
+  for(let i = 0; i < 7; i++){
+    const l = pick(M, i * 2, used.slice(-3)); used.push(l); const d = pick(M, i * 2 + 1, used.slice(-3).concat([l])); used.push(d);
+    const meals = [["Petit-déjeuner", pick(B, i), share.b], ["Déjeuner", l, share.l]].concat(PXN.meals === 4 ? [["Collation", pick(S, i), share.s]] : []).concat([["Dîner", d, share.d]]);
+    const out = meals.map(([lab, m, sh]) => { const items = scale(m, target * sh); return { lab, n: m[1], items, c: pxMealCalc(items) } });
+    const tot = out.reduce((a, m) => ({ kcal: a.kcal + m.c.kcal, prot: a.prot + m.c.prot, gl: a.gl + m.c.gl, li: a.li + m.c.li }), { kcal: 0, prot: 0, gl: 0, li: 0 });
+    days.push({ meals: out, tot });
+  }
+  return { days, target, protT, diet: PXN.diet, made: Date.now() };
+}
+function viewNutriPlan(){
+  if(!food.cq && !food.loading && !food.err) loadCiqual();
+  const P = PXN.plan;
+  const form = `<section class="card"><h2>Plan de repas</h2><span class="meta">7 jours de menus simples calculés pour tes cibles : ${T.kcalMin}–${T.kcalMax} kcal et ${T.prot} g de protéines par jour (estimations modifiables dans Profil → Réglages). Valeurs nutritionnelles : table CIQUAL de l'Anses.</span>
+    <div class="field"><label>Régime</label><div class="chips">${Object.entries(PX_DIETS).map(([k, [l]]) => `<button class="chip ${PXN.diet === k ? "on" : ""}" data-pxndiet="${k}">${l}</button>`).join("")}</div></div>
+    <div class="field"><label>Repas par jour</label><div class="chips">${[3, 4].map(n => `<button class="chip ${PXN.meals === n ? "on" : ""}" data-pxnmeals="${n}">${n} repas${n === 4 ? " (avec collation)" : ""}</button>`).join("")}</div></div>
+    <div class="field"><label for="px-nexcl">Aliments à éviter (séparés par des virgules)</label><input type="text" id="px-nexcl" value="${pxEsc(PXN.excl)}" placeholder="ex. saumon, champignons"></div>
+    ${PXN.msg ? `<span class="notice">${esc(PXN.msg)}</span>` : ""}
+    <button class="btn wodgo" data-pxngen="1" ${food.cq ? "" : "disabled"}>${food.cq ? (P ? "Générer un nouveau plan" : "Générer mon plan") : "Chargement de la base…"}</button>
+    <span class="meta">Ce n'est pas un avis médical. En cas de pathologie, de grossesse ou de trouble alimentaire, demande l'avis d'un professionnel de santé.</span></section>`;
+  if(!P) return statusNotice() + form;
+  const d = P.days[PXN.day], low = d.tot.prot < P.protT * .9;
+  return `${statusNotice()}<section class="card"><div class="chips pxdaysel">${P.days.map((x, i) => `<button class="chip ${PXN.day === i ? "on" : ""}" data-pxnday="${i}">Jour ${i + 1}</button>`).join("")}</div>
+    <div class="pxntot"><b>${Math.round(d.tot.kcal)} kcal</b><span>${Math.round(d.tot.prot)} g prot.</span><span>${Math.round(d.tot.gl)} g gluc.</span><span>${Math.round(d.tot.li)} g lip.</span></div>
+    ${low ? `<span class="notice">Protéines un peu sous ta cible ce jour-là : ajoute un laitage, des œufs ou une portion de légumineuses.</span>` : ""}
+    ${d.meals.map((m, mi) => `<div class="pxmeal"><div class="row" style="justify-content:space-between"><b>${esc(m.lab)} · ${esc(m.n)}</b><span class="meta num">${Math.round(m.c.kcal)} kcal · ${Math.round(m.c.prot)} g</span></div>
+      <span class="meta">${m.items.map(([c, g]) => `${g} g ${esc(((pxRow100(c) || {}).n || "").split(",")[0].toLowerCase())}`).join(" · ")}</span>
+      <button class="linkbtn" data-pxnadd="${PXN.day}|${mi}">Ajouter ce repas à aujourd'hui</button></div>`).join("")}
+    <span class="meta">Portions ajustées pour approcher ta cible (estimation : la cuisson et les marques changent les valeurs).</span></section>
+  <section class="card"><details><summary><b>Liste de courses pour la semaine</b></summary>${pxShopHTML(P)}</details></section>${form}`;
+}
+function pxShopHTML(P){
+  const tot = {}; P.days.forEach(d => d.meals.forEach(m => m.items.forEach(([c, g]) => tot[c] = (tot[c] || 0) + g)));
+  const G = (food.cq && food.cq.grp) || {}, by = {};
+  Object.entries(tot).forEach(([c, g]) => { const r = pxRow100(+c); if(!r) return; const k = r.grp.slice(0, 2); (by[k] = by[k] || []).push([r.n, g]) });
+  return Object.entries(by).sort().map(([k, list]) => `<span class="lbl">${esc(G[k] || "Autres")}</span><ul class="pxshop">${list.sort((a, b) => a[0].localeCompare(b[0], "fr")).map(([n, g]) => `<li><span>${esc(n)}</span><span class="num">${g >= 1000 ? fmt(g / 1000, 1) + " kg" : Math.round(g) + " g"}</span></li>`).join("")}</ul>`).join("")
+    + `<span class="meta">Quantités cuites pour les féculents et légumineuses : compte environ un tiers du poids en sec pour les pâtes, le riz et les lentilles.</span>`;
+}
+function pxNutriAdd(di, mi){
+  const m = PXN.plan && PXN.plan.days[di] && PXN.plan.days[di].meals[mi]; if(!m) return;
+  m.items.forEach(([c, g]) => { const f = getFood("c:" + c); if(f) fb.cart.push(itemFromFood(f, g)) });
+  fb.label = m.lab; fb.open = true; fb.mode = "base"; state.sel = todayKey(); state.tab = "jour"; render();
+  setTimeout(() => { const el = document.querySelector(".fbcart"); if(el) el.scrollIntoView({ block: "center", behavior: "smooth" }) }, 60);
+}
+
+/* ---------- PROFIL SPORTIF : sports, objectifs, modules affichés ---------- */
+const PX_WHY = [["noter", "Juste noter mes séances"], ["forme", "Garder la forme"], ["gras", "Perdre du gras"], ["muscle", "Prendre du muscle"], ["force", "Gagner en force"], ["course", "Préparer une course"], ["sport", "Progresser dans mon sport"], ["sante", "Santé et bien-être"], ["aucun", "Pas d'objectif particulier"]];
+const PX_MODS = [["muscu", "Musculation"], ["cardio", "Cardio et sports"], ["nutrition", "Nutrition"], ["poids", "Poids"], ["plans", "Plans d'objectif"]];
+const PXF = { d: null, msg: "" };
+function pxMods(){ const m = (state.profile && state.profile.sp && state.profile.sp.mods) || {}; const o = {}; PX_MODS.forEach(([k]) => o[k] = m[k] !== false); return o }
+function viewSportProfile(){
+  const sp = PXF.d || (PXF.d = JSON.parse(JSON.stringify(Object.assign({ why: [], sports: [], mods: {} }, (state.profile || {}).sp || {}))));
+  const mods = Object.assign({}, pxMods(), sp.mods);
+  return `<section class="card"><h2>Mon profil sportif</h2><span class="meta">Ces réponses adaptent l'appli : sports proposés en premier, modules affichés sur l'accueil. Tout reste modifiable ici.</span>
+    <div class="field"><label>Pourquoi tu utilises l'appli (plusieurs choix)</label><div class="chips">${PX_WHY.map(([k, l]) => `<button class="chip ${sp.why.includes(k) ? "on" : ""}" data-pxfwhy="${k}">${l}</button>`).join("")}</div></div>
+    <div class="field"><label>Mes sports</label><input type="search" id="px-fsq" placeholder="Chercher un sport" value="${pxEsc(PXF.q || "")}" autocomplete="off">
+      <div class="chips">${Object.entries(SPORTS).filter(([k, d]) => k !== "autre" && (!PXF.q || PX_NORM(d.n).includes(PX_NORM(PXF.q)) || sp.sports.includes(k))).map(([k, d]) => `<button class="chip ${sp.sports.includes(k) ? "on" : ""}" data-pxfsport="${k}">${esc(d.n)}</button>`).join("")}</div></div>
+    <div class="field"><label>Ce que je veux voir</label>${PX_MODS.map(([k, l]) => `<label class="cchk"><input type="checkbox" data-pxfmod="${k}" ${mods[k] ? "checked" : ""}> ${l}</label>`).join("")}<span class="meta">Un module masqué garde toutes ses données et revient dès que tu le réactives.</span></div>
+    ${PXF.msg ? `<span class="notice ok">${esc(PXF.msg)}</span>` : ""}
+    <button class="btn" data-pxfsave="1">Enregistrer</button></section>`;
+}
+async function pxSaveSportProfile(){
+  const P = Object.assign({}, state.profile || {}); P.sp = { why: PXF.d.why, sports: PXF.d.sports, mods: Object.assign({}, pxMods(), PXF.d.mods) };
+  state.profile = P; try{ await saveProfile() }catch(e){} PXF.msg = "Profil sportif enregistré."; pxApplyMods(); render();
+}
+function pxApplyMods(){ const m = pxMods(); PX_MODS.forEach(([k]) => document.documentElement.classList.toggle("nomod-" + k, !m[k])) }
+
+/* ---------- navigation : nouveaux écrans ---------- */
+Object.assign(NAV_GROUP, { exos: "seance", messeances: "seance", plans: "seance", routines: "seance", nutriplan: "jour" });
+trainHead = function(cur){ return segHTML([["seance", "Séance"], ["messeances", "Mes séances"], ["exos", "Exercices"], ["plans", "Plans"], ["routines", "Échauffements"], ["atlas", "Muscles"], ["trainhist", "Historique"], ["records", "Records"]], cur).replace('class="useg"', 'class="useg wide"') };
+suiviHead = function(cur){ return segHTML([["jour", "Aujourd'hui"], ["journee", "Bilan"], ["nutriplan", "Plan repas"], ["suivihist", "Historique"]], cur).replace('class="useg"', 'class="useg wide"') };
+const PX_VIEWS = { exos: () => trainHead("exos") + viewExLib(false), messeances: () => trainHead("messeances") + viewMesSeances(), plans: () => trainHead("plans") + viewPlans(), routines: () => trainHead("routines") + viewRoutines(), nutriplan: () => suiviHead("nutriplan") + viewNutriPlan() };
+const _pxRender = render;
+render = function(){
+  pxApplyMods();
+  const T_ = state.tab, act0 = document.activeElement, aid0 = act0 && act0.id, pos0 = act0 && act0.selectionStart;
+  if(!PX_VIEWS[T_]){ _pxRender(); pxAfter(); if(aid0 && /^px-/.test(aid0)){ const el = document.getElementById(aid0); if(el && el !== document.activeElement){ el.focus(); try{ if(pos0 != null) el.setSelectionRange(pos0, pos0) }catch(e){} } } return }
+  try{ registerCustoms() }catch(e){}
+  const k = state.sel;
+  document.getElementById("dateLabel").textContent = fmtLong.format(parseKey(k));
+  document.getElementById("goToday").hidden = k === todayKey();
+  document.getElementById("daynav").hidden = true;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.tab === navGroupOf(T_) ? "page" : "false"));
+  try{ updateBell() }catch(e){}
+  app.classList.remove("home");
+  const y = (document.getElementById("scroller") || {}).scrollTop, act = document.activeElement, aid = act && act.id, pos = act && act.selectionStart;
+  app.innerHTML = pxSafe(PX_VIEWS[T_]);
+  if(aid){ const el = document.getElementById(aid); if(el && /^(px-|pxp-|pxf-|pxs-)/.test(aid)){ el.focus(); try{ if(pos != null) el.setSelectionRange(pos, pos) }catch(e){} } }
+  pxAfter();
+  if(T_ === "routines") pxRoutTick();
+};
+function pxAfter(){ try{ pxFillPhotos() }catch(e){} const on = document.querySelector(".useg.wide button.on"); if(on && on.scrollIntoView){ const p = on.parentElement; p.scrollLeft = on.offsetLeft - p.clientWidth / 2 + on.clientWidth / 2 } }
+const _pxViewAccueil = viewAccueil;
+viewAccueil = function(){ let h = _pxViewAccueil(); try{ const c = pxModOK("plans") ? pxPlanCardHTML() : ""; if(c){ const i = h.indexOf('<section class="card hcard sesscard"'); h = i >= 0 ? h.slice(0, i) + c + h.slice(i) : c + h } }catch(e){ console.warn(e) } return h };
+function pxModOK(k){ return pxMods()[k] }
+const _pxViewProfil = viewProfil;
+viewProfil = function(){
+  const back = `<button class="back" data-psub="">‹ Profil</button>`;
+  if(state.psub === "sportstats") return back + pxSafe(viewSportStats);
+  if(state.psub === "sportprof") return back + pxSafe(viewSportProfile);
+  let h = _pxViewProfil();
+  if(!state.psub){ h = h.replace('<span class="lbl">Analyses</span><div class="pmenu">', `<span class="lbl">Analyses</span><div class="pmenu"><button class="prow" data-psub="sportstats"><img src="icons/i-trophy.webp" alt=""><span><b>Sports : statistiques</b><span class="meta">Heures par sport, matchs, victoires, volume d'activité</span></span><span class="chev">›</span></button>`);
+    h = h.replace('<span class="lbl">Programme et réglages</span><div class="pmenu">', `<span class="lbl">Programme et réglages</span><div class="pmenu"><button class="prow" data-psub="sportprof"><img src="icons/i-muscle.webp" alt=""><span><b>Mon profil sportif</b><span class="meta">Mes sports, mes objectifs, modules affichés</span></span><span class="chev">›</span></button>`) }
+  return h;
+};
+
+/* ---------- événements ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-pxopen],[data-pxclose],[data-pxzone],[data-pxreset],[data-pxmore],[data-pxpick],[data-pxpickdone],[data-pxpickcancel],[data-pxpickopen],[data-pxaddto],[data-pxaddnew],[data-pxaddcust],[data-pxtr],"
+    + "[data-pxednew],[data-pxedit],[data-pxedclose],[data-pxedsave],[data-pxmv],[data-pxdup],[data-pxdel],[data-pxsets],[data-pxlink],[data-pxcolor],[data-pxstart],[data-pxdupl],[data-pxsharec],[data-pxcsv],[data-pxarch],[data-pxunarch],[data-pxcopy],[data-pxshareclose],[data-pxready],[data-pximp],[data-pximpok],[data-pximpcancel],[data-pximpfix],[data-pxtpl],"
+    + "[data-pxstat],[data-psub2],[data-pxrout],[data-pxroutgo],[data-pxroutstop],[data-pxroutnav],[data-pxroutpause],"
+    + "[data-pxpnew],[data-pxpclose],[data-pxpgoal],[data-pxpday],[data-pxplong],[data-pxpgen],[data-pxpics],[data-pxpstop],[data-pxpreact],[data-pxplight],[data-pxprecalc],[data-pxprecalcok],[data-pxprun],"
+    + "[data-pxng1],[data-pxng2],[data-pxndiet],[data-pxnmeals],[data-pxngen],[data-pxnday],[data-pxnadd],[data-pxfwhy],[data-pxfsport],[data-pxfsave]");
+  if(!t) return;
+  const d = t.dataset; e.stopImmediatePropagation(); e.preventDefault();
+  try{ pxClick(t, d) }catch(err){ console.warn(err); PXS.flash = "Action impossible : " + (err.message || err); render() }
+}, true);
+function pxClick(t, d){
+  /* bibliothèque */
+  if(d.pxopen != null){ PX.open = d.pxopen; PX.addto = ""; render(); toTop(); return }
+  if(d.pxclose){ PX.open = ""; render(); return }
+  if(d.pxzone != null){ PX.zone = PX.zone === d.pxzone ? "" : d.pxzone; PX.limit = 60; render(); return }
+  if(d.pxreset){ PX.q = ""; PX.zone = ""; PX.cat = ""; PX.eq = ""; PX.lvl = ""; render(); return }
+  if(d.pxmore){ PX.limit += 60; render(); return }
+  if(d.pxtr){ pxTranslate(d.pxtr); return }
+  if(d.pxaddto){ PX.addto = PX.addto === d.pxaddto ? "" : d.pxaddto; render(); return }
+  if(d.pxaddnew){ pxEdOpen(null, [d.pxaddnew]); render(); toTop(); return }
+  if(d.pxaddcust){ const [cid, xid] = d.pxaddcust.split("|"); pxEdOpen(cid, [xid]); render(); toTop(); return }
+  if(d.pxpickopen){ PX.pick = { sel: [] }; PX.q = ""; PX.zone = ""; PX.cat = ""; PX.eq = ""; PX.lvl = ""; PX.limit = 60; render(); toTop(); return }
+  if(d.pxpick){ const s = PX.pick.sel, i = s.indexOf(d.pxpick); if(i >= 0) s.splice(i, 1); else s.push(d.pxpick); render(); return }
+  if(d.pxpickdone){ PX.pick.sel.forEach(id => { const ex = pxNewEx(id); if(ex) PXS.ed.doc.ex.push(ex) }); PX.pick = null; render(); return }
+  if(d.pxpickcancel){ PX.pick = null; render(); return }
+  /* éditeur */
+  if(d.pxednew){ PXS.flash = ""; pxEdOpen(null, []); render(); toTop(); return }
+  if(d.pxedit){ PXS.flash = ""; pxEdOpen(d.pxedit, []); render(); toTop(); return }
+  if(d.pxedclose){ PXS.ed = null; render(); return }
+  if(d.pxedsave){ pxEdSave(d.pxedsave === "start"); return }
+  const ex = PXS.ed && PXS.ed.doc.ex;
+  if(d.pxmv){ const [i, s] = d.pxmv.split("|").map(Number), j = i + s; if(ex[j]){ [ex[i], ex[j]] = [ex[j], ex[i]]; if(ex[i].block !== ex[j].block){ const b = ex[i].block; ex[i].block = ex[j].block; ex[j].block = b } } render(); return }
+  if(d.pxdup){ const i = +d.pxdup; ex.splice(i + 1, 0, Object.assign({}, ex[i], { grp: "" })); render(); return }
+  if(d.pxdel){ ex.splice(+d.pxdel, 1); render(); return }
+  if(d.pxsets){ const [i, s] = d.pxsets.split("|").map(Number); ex[i].sets = Math.max(1, Math.min(20, (+ex[i].sets || 1) + s)); render(); return }
+  if(d.pxlink){ const i = +d.pxlink, a = ex[i], b = ex[i + 1]; if(a.grp && b.grp === a.grp){ b.grp = "" } else { const g = a.grp || ("g" + Date.now().toString(36)); a.grp = g; b.grp = g } pxRelink(PXS.ed.doc); render(); return }
+  if(d.pxcolor){ PXS.ed.doc.color = d.pxcolor; render(); return }
+  /* liste des séances */
+  if(d.pxstart){ pxStartCustom(d.pxstart); return }
+  if(d.pxdupl){ const c = state.customs[d.pxdupl]; if(!c) return; const id = uid(), doc = Object.assign(JSON.parse(JSON.stringify(c)), { name: (c.name + " (copie)").slice(0, 40), ts: Date.now() }); state.customs[id] = doc; putDoc("customs", id, doc).then(() => { registerCustoms(); PXS.flash = "Séance dupliquée."; render() }); return }
+  if(d.pxsharec){ const c = state.customs[d.pxsharec]; if(!c) return; const code = pxEncodeShare(c); PXS.share = location.protocol.startsWith("http") && window.WA_CONFIG ? location.origin + location.pathname + "?seance=" + encodeURIComponent(code) + "\n\n" + code : code; render(); toTop(); return }
+  if(d.pxshareclose){ PXS.share = ""; render(); return }
+  if(d.pxcopy){ const el = document.getElementById(d.pxcopy); if(!el) return; try{ navigator.clipboard.writeText(el.value).then(() => { t.textContent = "Copié" }, () => { el.select(); t.textContent = "Sélectionné : copie-le" }) }catch(x){ el.select() } return }
+  if(d.pxcsv){ const c = state.customs[d.pxcsv]; if(c) downloadFile(("seance-" + PX_NORM(c.name).replace(/[^a-z0-9]+/g, "-")).slice(0, 40) + ".csv", pxCSV(c)); return }
+  if(d.pxtpl){ downloadFile("modele-seance.csv", pxCSV({ ex: [{ n: "Développé couché barre", sets: 4, reps: "8", load: "60", rest: 120, mode: "reps", block: "main" }, { n: "Pompes", sets: 3, reps: "12", rest: 60, mode: "bw", block: "main" }, { n: "Planche (gainage ventral)", sets: 3, reps: "45", rest: 45, mode: "time", block: "main" }] })); return }
+  if(d.pxarch){ const c = state.customs[d.pxarch]; if(!c) return; if(!t.dataset.sure){ t.dataset.sure = "1"; t.textContent = "Confirmer l'archivage"; return } const doc = Object.assign({}, c, { archived: true }); state.customs[d.pxarch] = doc; putDoc("customs", d.pxarch, doc).then(() => { registerCustoms(); render() }); return }
+  if(d.pxunarch){ const c = state.customs[d.pxunarch]; if(!c) return; const doc = Object.assign({}, c, { archived: false }); state.customs[d.pxunarch] = doc; putDoc("customs", d.pxunarch, doc).then(() => { registerCustoms(); render() }); return }
+  if(d.pxready){ pxAddReady(d.pxready); return }
+  if(d.pximp){ const el = document.getElementById("px-imp"); pxImportText(el ? el.value : ""); return }
+  if(d.pximpok){ pxImpCommit(); return }
+  if(d.pximpcancel){ PXS.imp = null; render(); return }
+  if(d.pximpfix){ PXS.fix = +d.pximpfix; PX.pick = { sel: [], single: true }; PX.zone = ""; PX.cat = ""; PX.eq = ""; PX.lvl = ""; PX.q = PXS.imp.rows[PXS.fix].name; render(); toTop(); return }
+  /* sports */
+  if(d.pxstat){ const [id, k, v] = d.pxstat.split("|"); const a = actsOf(state.sel).find(x => x.id === id); const st = Object.assign({}, (a && a.stats) || {}); st[k] = st[k] === v ? "" : v; cUpd(id, { stats: st }); render(); return }
+  if(d.psub2){ state.tab = "profil"; state.psub = d.psub2; render(); toTop(); return }
+  /* routines */
+  if(d.pxrout){ PXR.run = { id: d.pxrout, i: 0 }; render(); toTop(); return }
+  if(d.pxroutgo){ const b = document.getElementById("px-beep"); PXR.beep = !b || b.checked; PXR.run.start = Date.now(); PXR.run.t0 = Date.now(); keepAwake(true); pxBeep(1); render(); return }
+  if(d.pxroutstop){ PXR.run = null; clearInterval(pxRTick); keepAwake(false); render(); return }
+  if(d.pxroutnav){ const R = PXR.run; R.i = Math.max(0, R.i + +d.pxroutnav); R.t0 = Date.now() - 5000; R.paused = R.paused ? Date.now() : 0; render(); return }
+  if(d.pxroutpause){ const R = PXR.run; if(R.paused){ R.t0 += Date.now() - R.paused; R.paused = 0 } else R.paused = Date.now(); render(); return }
+  /* plans */
+  if(d.pxpnew){ PXP.f = pxPlanDefaults(); PXP.msg = ""; render(); toTop(); return }
+  if(d.pxpclose){ PXP.f = null; render(); return }
+  if(d.pxpgoal){ pxReadPlanForm(); PXP.f.goal = d.pxpgoal; if(d.pxpgoal === "debut") PXP.f.date = todayKey(); else if(PXP.f.date <= todayKey()) PXP.f.date = addDays(todayKey(), 84); render(); return }
+  if(d.pxpday){ pxReadPlanForm(); const v = +d.pxpday, a = PXP.f.days, i = a.indexOf(v); if(i >= 0) a.splice(i, 1); else a.push(v); if(!a.includes(PXP.f.longDow)) PXP.f.longDow = a.slice().sort((x, y) => (x || 7) - (y || 7)).pop(); render(); return }
+  if(d.pxplong){ pxReadPlanForm(); PXP.f.longDow = +d.pxplong; render(); return }
+  if(d.pxpgen){ pxReadPlanForm(); const p = pxBuildPlan(PXP.f); if(p.err){ PXP.msg = p.err; render(); return }
+    Object.entries(state.plans || {}).forEach(([id, o]) => { if(o.active){ const doc = Object.assign({}, o, { active: false }); state.plans[id] = doc; putDoc("plans", id, doc) } });
+    pxPlanSave(p).then(() => { logChange("Plan d'objectif", "–", p.name + " · " + p.weeks.length + " semaines", "toi"); PXP.f = null; PXP.wk = -1; PXP.flash = "Plan créé : " + p.weeks.length + " semaines. Télécharge-le dans ton calendrier en bas de page."; render(); toTop() }); return }
+  if(d.pxpics){ const p = state.plans[d.pxpics]; if(p) downloadFile("plan-" + PX_NORM(p.name).replace(/[^a-z0-9]+/g, "-") + ".ics", pxICS(p)); return }
+  if(d.pxpstop){ if(!t.dataset.sure){ t.dataset.sure = "1"; t.textContent = "Confirmer l'arrêt"; return } const p = state.plans[d.pxpstop]; const doc = Object.assign({}, p, { active: false }); state.plans[d.pxpstop] = doc; putDoc("plans", d.pxpstop, doc).then(render); return }
+  if(d.pxpreact){ Object.entries(state.plans).forEach(([id, o]) => { if(o.active && id !== d.pxpreact){ const x = Object.assign({}, o, { active: false }); state.plans[id] = x; putDoc("plans", id, x) } }); const doc = Object.assign({}, state.plans[d.pxpreact], { active: true }); state.plans[d.pxpreact] = doc; putDoc("plans", d.pxpreact, doc).then(render); return }
+  if(d.pxplight){ const p = JSON.parse(JSON.stringify(state.plans[d.pxplight])), t0 = todayKey(), nx = pxMonday(addDays(t0, 7)); const w = p.weeks.find(x => x.s.some(s => s.date >= nx)); if(!w) return;
+    w.km = Math.round(w.km * .8); w.ph += " · allégée"; w.s.forEach(s => { if(s.kind !== "R" && s.km){ const k2 = Math.max(3, Math.round(s.km * .8)); s.d = s.d.replace(/^(\d+(?:[.,]\d+)?) km/, k2 + " km") + " (allégée de 20 %)"; s.km = k2 } });
+    logChange("Plan " + p.name, "semaine " + w.n + " normale", "semaine " + w.n + " allégée de 20 %", "toi"); pxPlanSave(p).then(() => { PXP.flash = "Semaine " + w.n + " allégée de 20 %."; render() }); return }
+  if(d.pxprecalc != null){ PXP.recalc = d.pxprecalc === "1"; render(); return }
+  if(d.pxprecalcok){ const km = num((document.getElementById("pxp-rkm") || {}).value) || 5, mn = pxParseTime((document.getElementById("pxp-rt") || {}).value); if(!mn || mn / km < 2.4 || mn / km > 15){ PXP.flash = "Chrono incorrect."; render(); return }
+    const p = JSON.parse(JSON.stringify(state.plans[d.pxprecalcok])), old = p.vdot; p.vdot = pxVdot(km * 1000, mn); p.paces = pxPaces(p.vdot); p.test = { km, min: mn }; p.pred = pxPredict(p.goal, p.vdot, km, mn, p.trailKm);
+    const P = p.paces; p.weeks.forEach(w => w.s.forEach(s => { if(s.date >= todayKey()) s.d = s.d.replace(/allure à définir après le test|allure à définir/g, "allure calculée : voir tes allures") }));
+    logChange("Allures du plan " + p.name, old ? "VDOT " + fmt(old, 1) : "aucun test", "VDOT " + fmt(p.vdot, 1) + " (" + km + " km en " + pxHMS(mn) + ")", "toi");
+    pxPlanSave(p).then(() => { PXP.recalc = false; PXP.flash = "Allures mises à jour : facile " + pxPace(P.E[0]) + ", seuil " + pxPace(P.T) + ", fractionné " + pxPace(P.I) + "."; render() }); return }
+  if(d.pxprun){ const ty = { E: "footing", L: "sl", Q: "footing", T: "tempo", I: "frac", M: "tempo", X: "course", R: "course" }[d.pxprun] || "footing"; const a = pxActivePlan(); state.tab = "seance"; state.sessCat = "cardio";
+    const id = uid(); cSaveActs(state.sel, acts => acts.push({ id, cat: "cardio", t: a && a[1].goal === "trail" && d.pxprun === "L" ? "trail" : ty, ts: Date.now(), plan: CARDIO[ty] && CARDIO[ty].iv ? Object.assign({}, IV_PRESETS[2]) : undefined })); cv.open = id; render(); toTop(); return }
+  /* nutrition */
+  if(d.pxng1 != null){ PXN.g1 = d.pxng1; PXN.g2 = ""; render(); return }
+  if(d.pxng2){ PXN.g2 = PXN.g2 === d.pxng2 ? "" : d.pxng2; render(); return }
+  if(d.pxndiet){ PXN.diet = d.pxndiet; render(); return }
+  if(d.pxnmeals){ PXN.meals = +d.pxnmeals; render(); return }
+  if(d.pxngen){ const el = document.getElementById("px-nexcl"); if(el) PXN.excl = el.value; const r = pxGenNutri(); if(r.err){ PXN.msg = r.err } else { PXN.plan = r; PXN.msg = ""; PXN.day = 0; try{ localStorage.setItem("wa_nplan", JSON.stringify(r)) }catch(x){} } render(); return }
+  if(d.pxnday){ PXN.day = +d.pxnday; render(); return }
+  if(d.pxnadd){ const [a, b] = d.pxnadd.split("|").map(Number); pxNutriAdd(a, b); return }
+  /* profil sportif */
+  if(d.pxfwhy){ const a = PXF.d.why, i = a.indexOf(d.pxfwhy); if(i >= 0) a.splice(i, 1); else a.push(d.pxfwhy); render(); return }
+  if(d.pxfsport){ const a = PXF.d.sports, i = a.indexOf(d.pxfsport); if(i >= 0) a.splice(i, 1); else a.push(d.pxfsport); render(); return }
+  if(d.pxfsave){ pxSaveSportProfile(); return }
+}
+/* sélection unique pour corriger un import */
+const _pxClick = pxClick;
+pxClick = function(t, d){
+  if(PX.pick && PX.pick.single && d.pxpick){ const r = PXS.imp && PXS.imp.rows[PXS.fix]; if(r) r.id = d.pxpick; PX.pick = null; state.tab = "messeances"; render(); return }
+  if(PX.pick && PX.pick.single && d.pxpickcancel){ PX.pick = null; render(); return }
+  return _pxClick(t, d);
+};
+function pxReadPlanForm(){ document.querySelectorAll("[data-pxpf]").forEach(el => { PXP.f[el.dataset.pxpf] = el.value }) }
+document.addEventListener("input", e => {
+  const el = e.target, id = el.id || "";
+  if(id === "px-q"){ PX.q = el.value; PX.limit = 60; pxRerenderKeep(el); return }
+  if(id === "px-sq"){ PX.sq = el.value; pxRerenderKeep(el); return }
+  if(id === "px-fsq"){ PXF.q = el.value; pxRerenderKeep(el); return }
+  if(id === "px-ed-name" && PXS.ed){ PXS.ed.doc.name = el.value; return }
+  if(id === "px-ed-folder" && PXS.ed){ PXS.ed.doc.folder = el.value; return }
+  if(el.dataset && el.dataset.pxf && PXS.ed){ const [i, k] = el.dataset.pxf.split("|"); const x = PXS.ed.doc.ex[+i]; if(x){ x[k] = el.value; if(el.tagName === "SELECT") render() } return }
+  if(el.dataset && el.dataset.pxstatf){ const [aid, k] = el.dataset.pxstatf.split("|"); const a = actsOf(state.sel).find(x => x.id === aid); const st = Object.assign({}, (a && a.stats) || {}); st[k] = el.value; clearTimeout(pxStatT); pxStatT = setTimeout(() => cUpd(aid, { stats: st }), 600); return }
+  if(el.dataset && el.dataset.pxpf && PXP.f){ PXP.f[el.dataset.pxpf] = el.value; return }
+}, true);
+let pxStatT = null, pxQT = null;
+function pxRerenderKeep(el){ clearTimeout(pxQT); pxQT = setTimeout(() => render(), 160) }
+document.addEventListener("change", e => {
+  const el = e.target, id = el.id || "";
+  if(id === "px-cat" || id === "px-eq" || id === "px-lvl"){ PX[id.slice(3)] = el.value; PX.limit = 60; render(); e.stopImmediatePropagation(); return }
+  if(id === "px-file"){ pxReadFile(el.files && el.files[0]); e.stopImmediatePropagation(); return }
+  if(id === "px-beep"){ PXR.beep = el.checked; return }
+  if(el.dataset && el.dataset.pxfmod && PXF.d){ PXF.d.mods = PXF.d.mods || {}; PXF.d.mods[el.dataset.pxfmod] = el.checked; return }
+  if(el.dataset && el.dataset.pxf && PXS.ed && el.tagName === "SELECT"){ const [i, k] = el.dataset.pxf.split("|"); const x = PXS.ed.doc.ex[+i]; if(x){ x[k] = el.value; render() } e.stopImmediatePropagation() }
+}, true);
+document.addEventListener("keydown", e => { const z = e.target.closest && e.target.closest("[data-pxzone]"); if(z && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); z.click() } });
+try{ const s = localStorage.getItem("wa_nplan"); if(s) PXN.plan = JSON.parse(s) }catch(e){}
+
+/* sauvegarde intégrale automatique, une seule fois, avant la première utilisation des nouveautés */
+(function(){ const R = "avant nouveautés (décembre 2026)"; let n = 0;
+  const t = setInterval(() => { n++; if(n > 120){ clearInterval(t); return }
+    if(state.status !== "ready" || !state.loaded || !state.loaded.backups) return; clearInterval(t);
+    if(Object.values(state.backups || {}).some(b => b && b.reason === R)) return;
+    if(!Object.keys(state.days || {}).length && !Object.keys(state.sessions || {}).length) return;
+    makeBackup(R) }, 1000) })();
+try{ pxApplyMods() }catch(e){}
+window.__px = { pxPlanSave, pxActivePlan, pxICS, pxBuildPlan, pxSearch, pxParseLine, pxGenNutri, pxVdot, pxPaces };
+
 /* =====================  VERSION WEB : mise en route et compte  ===================== */
 window.WA_rerender = () => safeRender();
 /* ---------- mise en route personnalisée : objectifs, cibles, programme ---------- */
@@ -4417,7 +5716,14 @@ const OB_GOALS = [
   ["muscle", "Prendre du muscle", "Prise de masse progressive"],
   ["recompo", "Recomposition", "Perdre un peu de gras et prendre du muscle, poids à peu près stable"],
   ["forme", "Garder la forme", "Maintenir le poids, rester en forme"],
-  ["endurance", "Endurance", "Courir, faire du sport, tenir plus longtemps"]];
+  ["endurance", "Endurance", "Courir, faire du sport, tenir plus longtemps"],
+  ["noter", "Pas d'objectif de poids", "Juste suivre mes séances, mes sports et ma forme"]];
+const OB_WHY = [["noter", "Noter mes séances"], ["forme", "Garder la forme"], ["gras", "Perdre du gras"], ["muscle", "Prendre du muscle"], ["force", "Gagner en force"], ["course", "Préparer une course"], ["sport", "Progresser dans mon sport"], ["sante", "Santé et bien-être"]];
+const OB_MODS = [["muscu", "Musculation"], ["cardio", "Cardio et sports"], ["nutrition", "Nutrition"], ["poids", "Poids"], ["plans", "Plans d'objectif"]];
+const OB_SPORTS = ["padel", "tennis", "foot", "basket", "volley", "hand", "rugby", "badminton", "squash", "pingpong", "boxe", "combat", "judo", "escalade", "rando", "ski", "yoga", "danse", "crossfit", "pilates", "roller", "surf", "vtt", "equitation", "golf"];
+document.addEventListener("click", e => { const t = e.target.closest("[data-obtog]"); if(!t || !onb.d) return; e.stopImmediatePropagation(); readOnb();
+  const [k, v] = t.dataset.obtog.split("|"); const a = onb.d[k] = onb.d[k] || []; const i = a.indexOf(v); if(i >= 0) a.splice(i, 1); else a.push(v); render() }, true);
+function obTog(k, v, l){ const on = (onb.d[k] || []).includes(v); return `<button class="chip ${on ? "on" : ""}" data-obtog="${k}|${v}" aria-pressed="${on}">${l}</button>` }
 const OB_DOW = [[1, "L"], [2, "M"], [3, "M"], [4, "J"], [5, "V"], [6, "S"], [0, "D"]];
 const DOW_NAME = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
 function onbNeeded(){ return state.status === "ready" && (onb.force || !(state.profile && state.profile.plan)) }
@@ -4426,6 +5732,7 @@ function obDefaults(){
   const w = lw || P.start || null;
   return { name: P.name || "", sex: P.sex || "h", age: P.age || null, height: P.height || null, weight: w, goal: P.plan ? P.goal : (P.goal && P.onboarded ? P.goal : null),
     obj: (P.plan && P.plan.obj) || (P.goal && w ? (P.goal < w - 0.5 ? "gras" : P.goal > w + 0.5 ? "muscle" : "forme") : ""), pace: (P.plan && P.plan.pace) || "modere",
+    why: (P.sp && P.sp.why) || [], sports: (P.sp && P.sp.sports) || [], mods: (P.sp && P.sp.mods) ? Object.keys(P.sp.mods).filter(k => P.sp.mods[k]) : ["muscu", "cardio", "nutrition", "poids", "plans"], prog: P.plan && P.plan.sessions && !P.plan.sessions.length ? "non" : "oui",
     act: (P.plan && P.plan.act) || "", level: (P.plan && P.plan.level) || "", days: (P.plan && P.plan.days) || [], dur: (P.plan && P.plan.dur) || 60, equip: (P.plan && P.plan.equip) || "salle" };
 }
 /* ---- cibles : Mifflin-St Jeor × niveau d'activité, puis ajustement selon l'objectif (estimations) ---- */
@@ -4486,6 +5793,7 @@ function obSession(tpl, variant, d, avoid){
   return list.sort((a, b) => ord(a) - ord(b)).map(({ comp, g, ...e }) => e);
 }
 function buildPlan(d){
+  if(d.prog === "non") return { id: Date.now().toString(36), created: todayKey(), obj: d.obj, pace: d.pace, act: d.act, level: d.level, days: d.days.slice(), dur: d.dur, equip: d.equip, sessions: [] };
   const days = d.days.slice().sort((a, b) => ((a || 7) - (b || 7))), split = obSplit(days.length, d.level), seen = {}, avoid = {};
   const sessions = split.map((tpl, i) => {
     const v = seen[tpl] = (seen[tpl] == null ? 0 : seen[tpl] + 1), letter = split.filter(x => x === tpl).length > 1 ? " " + "ABC"[v] : "";
@@ -4525,7 +5833,10 @@ function viewOnboarding(){
     ${f("ob-name", "Prénom", d.name, "", "text")}
     <div class="field"><label>Sexe (pour le calcul de la dépense)</label><div class="obgrid two">${obChoice("sex", "h", "Homme")}${obChoice("sex", "f", "Femme")}</div></div>
     <div class="fgrid">${f("ob-age", "Âge", d.age, "ans", "numeric")}${f("ob-height", "Taille (cm)", d.height, "", "numeric")}${f("ob-weight", "Poids actuel (kg)", d.weight, "")}</div>`;
-  if(st === 1) body = `<h2>Ton objectif</h2><div class="obgrid">${OB_GOALS.map(([v, l, s2]) => obChoice("obj", v, l, s2)).join("")}</div>
+  if(st === 1) body = `<h2>Ce que tu fais</h2>
+    <div class="field"><label>Pourquoi tu utilises l'appli (plusieurs choix possibles)</label><div class="chips">${OB_WHY.map(([v, l]) => obTog("why", v, l)).join("")}</div></div>
+    <div class="field"><label>Tes sports (facultatif)</label><div class="chips">${OB_SPORTS.filter(k => SPORTS[k]).map(k => obTog("sports", k, esc(SPORTS[k].n))).join("")}</div><span class="meta">Plus de 60 sports disponibles ensuite dans Entraînement et dans Profil → Mon profil sportif.</span></div>
+    <h2>Ton objectif</h2><div class="obgrid">${OB_GOALS.map(([v, l, s2]) => obChoice("obj", v, l, s2)).join("")}</div>
     ${d.obj === "gras" || d.obj === "muscle" ? `${f("ob-goal", "Poids visé (kg)", d.goal, d.obj === "gras" ? "ex. " + Math.round((d.weight || 80) - 5) : "ex. " + Math.round((d.weight || 70) + 4))}
       <div class="field"><label>Rythme</label><div class="obgrid three">${obChoice("pace", "doux", "Doux")}${obChoice("pace", "modere", "Modéré")}${obChoice("pace", "soutenu", "Soutenu")}</div>
       <span class="meta">${d.obj === "gras" ? "Doux : environ 0,25 kg par semaine. Modéré : 0,5 kg. Soutenu : 0,75 kg (jamais plus de 1 % du poids par semaine). Plus c'est lent, mieux le muscle est préservé." : "Doux : environ +0,1 kg par semaine. Modéré : +0,2 kg. Soutenu : +0,35 kg. Une prise lente limite la prise de gras."}</span></div>` : ""}`;
@@ -4536,12 +5847,15 @@ function viewOnboarding(){
     <div class="field"><label>Quels jours peux-tu t'entraîner ?</label><div class="obdays">${OB_DOW.map(([v, l]) => `<button class="${d.days.includes(v) ? "on" : ""}" data-obday="${v}" aria-label="${DOW_NAME[v]}">${l}</button>`).join("")}</div>
       <span class="meta">${d.days.length ? d.days.length + " séance" + (d.days.length > 1 ? "s" : "") + " par semaine" : "Choisis au moins un jour"}${d.days.length >= 2 ? " · " + ({ 2: "2 full body", 3: d.level === "debutant" ? "3 full body" : "Push, Pull, Jambes", 4: "Haut et bas du corps, deux fois", 5: "Push, Pull, Jambes, Haut, Bas", 6: "Push, Pull, Jambes, deux fois", 7: "Push, Pull, Jambes, deux fois" }[d.days.length]) : ""}</span></div>
     <div class="field"><label>Durée d'une séance</label><div class="obgrid four">${[30, 45, 60, 75].map(m => obChoice("dur", m, m + " min")).join("")}</div></div>
-    <div class="field"><label>Matériel</label><div class="obgrid">${obChoice("equip", "salle", "Salle de sport complète")}${obChoice("equip", "halteres", "Haltères seulement")}${obChoice("equip", "pdc", "Poids du corps")}</div></div>`;
+    <div class="field"><label>Matériel</label><div class="obgrid">${obChoice("equip", "salle", "Salle de sport complète")}${obChoice("equip", "halteres", "Haltères seulement")}${obChoice("equip", "pdc", "Poids du corps")}</div></div>
+    <div class="field"><label>Programme de musculation</label><div class="obgrid two">${obChoice("prog", "oui", "Oui, crée-le", "selon tes jours et ton matériel")}${obChoice("prog", "non", "Non merci", "je crée mes séances moi-même")}</div></div>
+    <div class="field"><label>Ce que tu veux voir dans l'appli</label><div class="chips">${OB_MODS.map(([v, l]) => obTog("mods", v, l)).join("")}</div><span class="meta">Tout reste modifiable dans Profil → Mon profil sportif.</span></div>`;
   if(st === 4){ const t = planTargets(d), pl = buildPlan(d); onb.preview = pl;
     body = `<h2>Ton plan</h2>
     <div class="wodtarget"><b>${t.kcalMin}–${t.kcalMax} kcal et ${t.prot} g de protéines par jour · ${t.steps.toLocaleString("fr-FR")} pas</b>
       <span class="meta">Dépense estimée : environ ${t.tdee.toLocaleString("fr-FR")} kcal par jour (formule de Mifflin-St Jeor et ton niveau d'activité), ${t.note}. Protéines : ${String(t.protK).replace(".", ",")} g par kg${d.weight > 25 * (d.height / 100) ** 2 ? " de ton poids de référence (IMC 25)" : ""}, dans la fourchette usuelle de 1,6 à 2,2 g/kg pour progresser en musculation.${t.floored ? " Les calories sont remontées à un plancher de sécurité : ton objectif sera atteint plus lentement." : ""}${t.weeks ? ` À ce rythme : environ ${t.weeks} semaines pour atteindre ${fmt(d.goal)} kg, si tout se passe comme prévu.` : ""}</span>
       <span class="meta">Ce sont des estimations de départ. Après 2 à 4 semaines de pesées et de repas notés, l'appli calcule ta dépense réelle et te propose un ajustement à valider (Profil → Réglages).</span></div>
+    ${pl.sessions.length ? "" : `<div class="obsess"><b>Pas de programme de musculation</b><span class="meta">Crée tes séances quand tu veux dans Entraînement → Mes séances, ou ajoute un programme prêt à l'emploi.</span></div>`}
     ${pl.sessions.map(s => `<div class="obsess"><b>${DOW_NAME[s.dow]} · ${esc(s.name)}</b><span class="meta">${s.ex.map(e => esc(e.n) + " " + e.t).join(" · ")}</span></div>`).join("")}
     <span class="meta">Chaque exercice est remplaçable pendant la séance, et tu peux créer d'autres séances à tout moment. ${d.level === "debutant" ? "Débutant : garde 2 à 3 répétitions en réserve les premières semaines et soigne la technique." : "Monte la charge quand tu atteins le haut de la fourchette de répétitions sur toutes les séries."}${d.obj === "gras" || d.obj === "endurance" ? " Ajoute du cardio dans l'onglet Activité (marche, course, vélo) : il est compté dans ta dépense." : ""}</span>`; }
   const dots = `<div class="obdots">${Array.from({ length: N }, (_, i) => `<i class="${i === st ? "on" : i < st ? "done" : ""}"></i>`).join("")}</div>`;
@@ -4574,7 +5888,7 @@ async function saveOnb(){
   if(redo) await makeBackup("avant nouveau programme");
   const goal = d.obj === "gras" || d.obj === "muscle" ? d.goal : d.weight;
   const hist = (P0.planHist || []).slice(); if(P0.plan) hist.push(P0.plan);
-  const P = Object.assign({}, P0, { onboarded: true, name: d.name, sex: d.sex, age: d.age, height: d.height, kcalMin: t.kcalMin, kcalMax: t.kcalMax, prot: t.prot, steps: t.steps, plan: pl, planHist: hist });
+  const P = Object.assign({}, P0, { onboarded: true, name: d.name, sex: d.sex, age: d.age, height: d.height, kcalMin: t.kcalMin, kcalMax: t.kcalMax, prot: t.prot, steps: t.steps, plan: pl, planHist: hist, sp: { why: d.why || [], sports: d.sports || [], mods: Object.fromEntries(OB_MODS.map(([k]) => [k, (d.mods || []).includes(k)])) } });
   if(!redo || P0.goal !== goal || !P0.start){ P.start = d.weight; P.goal = goal; P.goalStart = today }
   if(!P0.startDate) P.startDate = today;
   if(redo){ logChange("Objectif et programme", (P0.plan.sessions || []).map(s => s.name).join(", ") + " · " + P0.kcalMin + "–" + P0.kcalMax + " kcal · " + P0.prot + " g", pl.sessions.map(s => s.name).join(", ") + " · " + t.kcalMin + "–" + t.kcalMax + " kcal · " + t.prot + " g", "toi") }

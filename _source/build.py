@@ -39,13 +39,14 @@ open(OUT+"/kb.js","w").write("window.WA_KB="+json.dumps(kb,ensure_ascii=False)+"
 for d in ["vendor","data","lib","icons"]: os.makedirs(OUT+"/"+d,exist_ok=True)
 shutil.copy(ROOT+"/web/vendor/supabase-2.118.0.js",OUT+"/vendor/"); shutil.copy(ROOT+"/web/vendor/supabase-LICENSE.txt",OUT+"/vendor/")
 shutil.copy(ROOT+"/data/ciqual-2025.json",OUT+"/data/"); shutil.copy(ROOT+"/lib/zxing-0.21.3.min.js",OUT+"/lib/")
+shutil.copy(ROOT+"/data/exdb.json",OUT+"/data/exdb.json"); shutil.copytree(ROOT+"/ex",OUT+"/ex")
 for f in ["lib/three-0.149.0.min.js","lib/meshopt_decoder-0.22.0.js","lib/meshopt_decoder_ref-0.22.0.js","data/atlas-muscles.json","data/atlas-muscles-LICENSE.txt"]: shutil.copy(ROOT+"/"+f,OUT+"/"+f)
 for f in glob.glob(ROOT+"/icons/*.webp"): shutil.copy(f,OUT+"/icons/")
 # icône d'appli
 for n in (32,64,180,192,512): shutil.copy(ROOT+f"/icons/app-{n}.png",OUT+f"/icons/app-{n}.png")
 json.dump({"name":"Winter Arc","short_name":"Winter Arc","start_url":"./","scope":"./","display":"standalone","background_color":"#080D13","theme_color":"#080D13","lang":"fr",
   "icons":[{"src":"icons/app-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/app-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},open(OUT+"/manifest.webmanifest","w"),ensure_ascii=False)
-files=sorted(os.path.relpath(p,OUT) for p in glob.glob(OUT+"/**/*",recursive=True) if os.path.isfile(p))
+files=sorted(os.path.relpath(p,OUT) for p in glob.glob(OUT+"/**/*",recursive=True) if os.path.isfile(p) and not p.startswith(OUT+"/ex/"))
 h=hashlib.sha1()
 for f in files:
     if f.endswith((".html",".js",".json")): h.update(open(OUT+"/"+f,"rb").read())
