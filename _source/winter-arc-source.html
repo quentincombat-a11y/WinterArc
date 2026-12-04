@@ -5326,33 +5326,33 @@ function pxActivePlan(){ return Object.entries(state.plans || {}).filter(([, p])
 function pxDoneOn(k){ return (actsOf(k) || []).some(a => a.cat === "cardio" && a.done && /run|walk/.test(cdef(a).g || "")) }
 function pxPlanToday(p, k){ const out = []; (p.weeks || []).forEach(w => w.s.forEach(s => { if(s.date === k) out.push(s) })); return out }
 function pxKindLbl(k){ return { E: "Facile", L: "Longue", Q: "Qualité", T: "Seuil", I: "Fractionné", M: "Allure spécifique", X: "Test", R: "Course" }[k] || "" }
-function pxMissed(p){ const t = todayKey(), lo = addDays(t, -7); let n = 0; (p.weeks || []).forEach(w => w.s.forEach(s => { if(s.date >= lo && s.date < t && s.date >= (p.created || "") && s.kind !== "R" && !pxDoneOn(s.date)) n++ })); return n }
+function pxMissed(p){ const t = todayKey(), lo = addDays(t, -7); let n = 0; (p.weeks || []).forEach(w => w.s.forEach(s => { if(s.date >= lo && s.date < t && s.date >= (p.created || "") && s.kind !== "R" && !pxDoneOn(s.date, p.fam)) n++ })); return n }
 function viewPlans(){
   if(PXP.f) return pxPlanFormHTML();
   const all = Object.entries(state.plans || {}).sort((a, b) => String(b[1].created).localeCompare(a[1].created));
-  const act = all.find(([, p]) => p.active);
+  const acts = all.filter(([, p]) => p.active), act = acts[0];
   return `${statusNotice()}${PXP.flash ? `<section class="card"><span class="notice ok">${esc(PXP.flash)}</span></section>` : ""}
-  ${act ? pxPlanHTML(act[0], act[1]) : `<section class="card"><h2>Plans d'objectif</h2><p style="margin:0">Prépare un 5 km, un 10 km, un semi, un marathon ou un trail, ou débute la course. L'appli te pose quelques questions, calcule tes allures à partir d'un test et construit le plan semaine par semaine.</p></section>`}
-  <section class="card"><button class="btn ${act ? "ghost" : "wodgo"} wide" data-pxpnew="1">${act ? "Créer un autre plan" : "Créer mon plan"}</button>
+  ${act ? acts.map(([id, p]) => pxPlanHTML(id, p)).join("") : `<section class="card"><h2>Plans d'objectif</h2><p style="margin:0">Course (5 km au marathon, trail, débuter), vélo, natation ou musculation (prise de muscle, force, sèche, remise en forme). L'appli te pose quelques questions, calcule tes allures à partir d'un test et construit le plan semaine par semaine.</p></section>`}
+  <section class="card"><button class="btn ${act ? "ghost" : "wodgo"} wide" data-pxpnew="1">${act ? "Ajouter un autre plan (une autre discipline)" : "Créer mon plan"}</button>
     ${all.filter(([, p]) => !p.active).length ? `<details><summary>Anciens plans</summary>${all.filter(([, p]) => !p.active).map(([id, p]) => `<div class="pxarch"><span>${esc(p.name)} · ${p.race ? fmtShort.format(parseKey(p.race)) : ""}</span><button class="linkbtn" data-pxpreact="${id}">Réactiver</button></div>`).join("")}</details>` : ""}
-    <span class="meta">Repères utilisés : plans de 16 à 20 semaines pour un premier marathon (12 à 16 si tu cours déjà régulièrement), hausse du volume d'environ 10 % par semaine au maximum, environ 80 % du temps en endurance facile, fractionné limité à environ 8 % du kilométrage de la semaine. Seuls la course à pied et le trail sont couverts pour l'instant.</span></section>`;
+    <span class="meta">Repères utilisés : plans de 16 à 20 semaines pour un premier marathon (12 à 16 si tu cours déjà régulièrement), hausse du volume d'environ 10 % par semaine au maximum, environ 80 % du temps en endurance facile, fractionné limité à environ 8 % du kilométrage de la semaine. Plans disponibles : course et trail, vélo, natation, musculation (prise de muscle, force, sèche, remise en forme). Tu peux suivre un plan par discipline en même temps.</span></section>`;
 }
 function pxPlanHTML(id, p){
   const t = todayKey(), wi = Math.max(0, (p.weeks || []).findIndex(w => w.s.some(s => s.date >= t)));
   const open = PXP.wk >= 0 ? PXP.wk : wi, missed = pxMissed(p), P = p.paces;
-  const done = (p.weeks || []).reduce((a, w) => a + w.s.filter(s => s.date < t && pxDoneOn(s.date)).length, 0), past = (p.weeks || []).reduce((a, w) => a + w.s.filter(s => s.date < t).length, 0);
+  const done = (p.weeks || []).reduce((a, w) => a + w.s.filter(s => s.date < t && pxDoneOn(s.date, p.fam)).length, 0), past = (p.weeks || []).reduce((a, w) => a + w.s.filter(s => s.date < t).length, 0);
   return `<section class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">${esc(p.name)}</h2><span class="meta">${p.race ? "Course le " + fmtLong.format(parseKey(p.race)) + " · " : ""}${p.weeks.length} semaines · ${past ? done + "/" + past + " séances faites" : "commence le " + fmtShort.format(parseKey(p.weeks[0].s[0] ? p.weeks[0].s[0].date : t))}</span></div></div>
     ${(p.warn || []).map(w => `<span class="notice">${esc(w)}</span>`).join("")}
     ${missed >= 2 ? `<div class="alertcard pxalert"><b>${missed} séances manquées cette semaine</b><span class="meta">Ne les rattrape pas en les empilant. Proposition : alléger la semaine prochaine de 20 % pour reprendre en douceur.</span><button class="btn ghost" data-pxplight="${id}">Alléger la semaine prochaine</button></div>` : ""}
-    ${P ? `<span class="lbl">Tes allures (test : ${fmt(p.test.km, p.test.km % 1 ? 1 : 0)} km en ${pxHMS(p.test.min)}, VDOT ${fmt(p.vdot, 1)})</span>
+    ${p.fam && p.fam !== "course" ? `${p.note ? `<span class="meta">${esc(p.note)}</span>` : ""}${p.fam === "muscu" && p.cust ? `<span class="meta">Les séances du plan sont dans Entraînement → Mes séances (dossier « Plan ${esc(PX_GOALS[p.goal][0])} »).</span>` : ""}` : P ? `<span class="lbl">Tes allures (test : ${fmt(p.test.km, p.test.km % 1 ? 1 : 0)} km en ${pxHMS(p.test.min)}, VDOT ${fmt(p.vdot, 1)})</span>
       <div class="pxpaces"><span><b>Facile</b>${pxPace(P.E[0])} à ${pxPace(P.E[1])}</span><span><b>Marathon</b>${pxPace(P.M)}</span><span><b>Seuil</b>${pxPace(P.T)}</span><span><b>Fractionné</b>${pxPace(P.I)}</span><span><b>Vitesse</b>${pxPace(P.R)}</span></div>
       ${p.pred ? `<span class="meta">Temps estimé sur ${esc(p.name.toLowerCase())} : entre ${pxHMS(p.pred.lo)} et ${pxHMS(p.pred.hi)}. Estimation : les formules de prédiction sont fiables jusqu'au semi mais sous-estiment souvent le temps d'un marathon chez les coureurs amateurs.</span>` : ""}`
       : `<span class="notice">Pas encore de test : fais le test prévu, puis entre ton chrono pour calculer tes allures.</span>`}
-    ${PXP.recalc ? `<div class="fgrid"><div class="field"><label for="pxp-rkm">Distance du test (km)</label><input type="text" id="pxp-rkm" inputmode="decimal" value="5"></div><div class="field"><label for="pxp-rt">Temps (min:s)</label><input type="text" id="pxp-rt" placeholder="26:30"></div></div><div class="row"><button class="btn" data-pxprecalcok="${id}">Recalculer les allures</button><button class="btn ghost" data-pxprecalc="0">Annuler</button></div>`
+    ${p.fam && p.fam !== "course" ? "" : PXP.recalc ? `<div class="fgrid"><div class="field"><label for="pxp-rkm">Distance du test (km)</label><input type="text" id="pxp-rkm" inputmode="decimal" value="5"></div><div class="field"><label for="pxp-rt">Temps (min:s)</label><input type="text" id="pxp-rt" placeholder="26:30"></div></div><div class="row"><button class="btn" data-pxprecalcok="${id}">Recalculer les allures</button><button class="btn ghost" data-pxprecalc="0">Annuler</button></div>`
       : `<button class="linkbtn" data-pxprecalc="1">J'ai fait un nouveau test : mettre à jour mes allures</button>`}</section>
   <section class="card"><h2>Semaine par semaine</h2>
-    <div class="pxweeks">${p.weeks.map((w, i) => `<details class="pxwk ${i === wi ? "cur" : ""}" ${i === open ? "open" : ""}><summary><b>S${w.n}</b> · ${esc(w.ph)}${w.km ? ` · ${w.km} km` : ""}<span class="meta">${fmtShort.format(parseKey(w.s[0] ? w.s[0].date : t))}</span></summary>
-      ${w.s.map(s => { const dn = s.date < t ? pxDoneOn(s.date) : null; return `<div class="pxsess k${s.kind} ${dn === true ? "done" : dn === false ? "miss" : ""} ${s.date === t ? "today" : ""}"><span class="pxsd">${PX_DOW[parseKey(s.date).getDay()]} ${parseKey(s.date).getDate()}</span><div><b>${esc(s.t)}</b> <span class="pill">${pxKindLbl(s.kind)}</span>${dn === true ? ` <span class="pill ok">fait</span>` : dn === false ? ` <span class="pill">manqué</span>` : ""}<span class="meta">${esc(s.d)}</span></div></div>` }).join("")}
+    <div class="pxweeks">${p.weeks.map((w, i) => `<details class="pxwk ${i === wi ? "cur" : ""}" ${i === open ? "open" : ""}><summary><b>S${w.n}</b> · ${esc(w.ph)}${w.km ? ` · ${w.km} ${w.unit || "km"}` : ""}<span class="meta">${fmtShort.format(parseKey(w.s[0] ? w.s[0].date : t))}</span></summary>
+      ${w.s.map(s => { const dn = s.date < t ? pxDoneOn(s.date, p.fam) : null; return `<div class="pxsess k${s.kind} ${dn === true ? "done" : dn === false ? "miss" : ""} ${s.date === t ? "today" : ""}"><span class="pxsd">${PX_DOW[parseKey(s.date).getDay()]} ${parseKey(s.date).getDate()}</span><div><b>${esc(s.t)}</b> <span class="pill">${pxKindLbl(s.kind)}</span>${dn === true ? ` <span class="pill ok">fait</span>` : dn === false ? ` <span class="pill">manqué</span>` : ""}<span class="meta">${esc(s.d)}</span></div></div>` }).join("")}
       ${w.ph !== "Affûtage" ? `<span class="meta">Ajoute 1 séance de renforcement (gainage, fessiers, mollets) dans la semaine, idéalement après un footing facile.</span>` : ""}</details>`).join("")}</div></section>
   <section class="card"><h2>Calendrier</h2><span class="meta">Télécharge toutes les séances à venir dans un fichier .ics, puis ouvre-le : Calendrier (iPhone, Mac) propose de tout ajouter d'un coup. Sur Android, importe-le dans Google Agenda depuis calendar.google.com. Si le plan change, réimporte le fichier.</span>
     <div class="row"><button class="btn" data-pxpics="${id}">Télécharger le fichier calendrier</button><button class="btn ghost" data-pxpstop="${id}">Arrêter ce plan</button></div></section>`;
@@ -5370,10 +5370,161 @@ function pxICS(p){
 }
 async function pxPlanSave(p){ state.plans[p.id] = p; await putDoc("plans", p.id, p) }
 function pxPlanCardHTML(){
-  const a = pxActivePlan(); if(!a) return ""; const [, p] = a, k = state.sel, list = pxPlanToday(p, k); if(!list.length) return "";
-  return `<section class="card hcard pxtoday"><span class="lbl">Plan ${esc(p.name)} · ${k === todayKey() ? "aujourd'hui" : fmtLong.format(parseKey(k))}</span>${list.map(s => `<div class="hmid">${esc(s.t)}${s.km ? ` · ${s.km} km` : ""}</div><span class="meta">${esc(s.d)}</span>`).join("")}
-    <div class="row">${pxDoneOn(k) ? `<span class="pill ok">Fait</span>` : `<button class="btn" data-pxprun="${list[0].kind}">Enregistrer cette sortie</button>`}<button class="btn ghost" data-goto="plans">Voir le plan</button></div></section>`;
+  const k = state.sel; return Object.entries(state.plans || {}).filter(([, p]) => p && p.active).map(([id, p]) => { const list = pxPlanToday(p, k); if(!list.length) return "";
+    const done = pxDoneOn(k, p.fam), s0 = list[0], btn = p.fam === "muscu" ? (p.cust && p.cust[s0.tk] ? `<button class="btn" data-pxstart="${p.cust[s0.tk]}">Démarrer la séance</button>` : "") : `<button class="btn" data-pxprun="${s0.kind}|${p.fam || "course"}">Enregistrer cette séance</button>`;
+    return `<section class="card hcard pxtoday"><span class="lbl">Plan ${esc(p.name)} · ${k === todayKey() ? "aujourd'hui" : fmtLong.format(parseKey(k))}</span>${list.map(s => `<div class="hmid">${esc(s.t)}${s.km && p.fam !== "muscu" ? ` · ${s.km} km` : ""}</div><span class="meta">${esc(s.d)}</span>`).join("")}
+    <div class="row">${done ? `<span class="pill ok">Fait</span>` : btn}<button class="btn ghost" data-goto="plans">Voir le plan</button></div></section>` }).join("");
 }
+
+/* ---------- PLANS : vélo, natation, musculation ---------- */
+Object.assign(PX_GOALS, { velo: ["Vélo (sortie ou cyclosportive)", 0], natation: ["Natation", 0], masse: ["Prise de muscle", 0], force: ["Force", 0], seche: ["Sèche (perdre du gras, garder le muscle)", 0], forme: ["Remise en forme", 0] });
+const PX_PFAM = { course: ["Course et trail", ["debut", "5k", "10k", "semi", "marathon", "trail"]], velo: ["Vélo", ["velo"]], natation: ["Natation", ["natation"]], muscu: ["Musculation", ["masse", "force", "seche", "forme"]] };
+const pxFamOf = g => Object.keys(PX_PFAM).find(k => PX_PFAM[k][1].includes(g)) || "course";
+const _pxPlanDefaults = pxPlanDefaults;
+pxPlanDefaults = function(){ return Object.assign(_pxPlanDefaults(), { veloKm: "100", veloH: "", veloLong: "", veloSpeed: "25", swimGoal: "1500", swimCap: "", swim400: "", mDays: 4, mDur: 60, mEq: "salle", mLvl: "inter", mWeeks: "12" }) };
+const _pxPlanForm = pxPlanFormHTML;
+pxPlanFormHTML = function(){
+  const f = PXP.f, fam = pxFamOf(f.goal);
+  const famChips = `<section class="card"><h2>Nouveau plan</h2><div class="field"><label>Discipline</label><div class="chips">${Object.entries(PX_PFAM).map(([k, [l, gs]]) => `<button class="chip ${fam === k ? "on" : ""}" data-pxpgoal="${gs[gs.length > 1 && k === "course" ? 2 : 0]}">${l}</button>`).join("")}</div></div></section>`;
+  if(fam === "course") return _pxPlanForm().replace('<section class="card"><h2>Nouveau plan</h2>', famChips + '<section class="card"><h2>Course et trail</h2>');
+  const inp = (id, l, v, ph, mode) => `<div class="field"><label for="pxp-${id}">${l}</label><input type="text" id="pxp-${id}" data-pxpf="${id}" inputmode="${mode || "decimal"}" value="${pxEsc(v)}" placeholder="${ph || ""}"></div>`;
+  const dateF = `<div class="field"><label for="pxp-date">Date de l'objectif</label><input type="date" id="pxp-date" data-pxpf="date" value="${esc(f.date)}" min="${todayKey()}"></div>`;
+  const days = `<div class="field"><label>Jours disponibles</label><div class="obdays pxdays">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button class="${f.days.includes(d) ? "on" : ""}" data-pxpday="${d}">${PX_DOW[d]}</button>`).join("")}</div><span class="meta">${f.days.length} séance${f.days.length > 1 ? "s" : ""} par semaine</span></div>`;
+  let body = "";
+  if(fam === "velo") body = `<section class="card"><h2>Vélo</h2><div class="fgrid">${dateF}${inp("veloKm", "Distance visée (km)", f.veloKm, "ex. 100")}</div>
+      <div class="fgrid">${inp("veloH", "Heures de vélo par semaine en ce moment", f.veloH, "0 si tu débutes")}${inp("veloLong", "Plus longue sortie récente (km)", f.veloLong, "")}${inp("veloSpeed", "Vitesse moyenne habituelle (km/h)", f.veloSpeed, "25")}</div></section>
+    <section class="card"><h2>Ta semaine</h2>${days}<div class="field"><label>Jour de la sortie longue</label><div class="chips">${f.days.slice().sort((a, b) => (a || 7) - (b || 7)).map(d => `<button class="chip ${f.longDow === d ? "on" : ""}" data-pxplong="${d}">${PX_DOW[d]}</button>`).join("")}</div></div>${inp("hour", "Heure habituelle", f.hour, "18:30", "text")}</section>`;
+  if(fam === "natation") body = `<section class="card"><h2>Natation</h2>
+      <div class="field"><label>Objectif</label><div class="chips">${[["1000", "Nager 1 km sans m'arrêter"], ["750", "750 m (triathlon S)"], ["1500", "1 500 m (triathlon M)"], ["1900", "1 900 m (half)"], ["3800", "3 800 m (Ironman)"], ["5000", "5 km en eau libre"]].map(([v, l]) => `<button class="chip ${f.swimGoal === v ? "on" : ""}" data-pxpswim="${v}">${l}</button>`).join("")}</div></div>
+      <div class="fgrid">${dateF}${inp("swimCap", "Distance nagée sans t'arrêter aujourd'hui (m)", f.swimCap, "ex. 200", "numeric")}${inp("swim400", "Temps sur 400 m (min:s), facultatif", f.swim400, "ex. 8:30", "text")}</div></section>
+    <section class="card"><h2>Ta semaine</h2>${days}${inp("hour", "Heure habituelle", f.hour, "12:30", "text")}</section>`;
+  if(fam === "muscu") body = `<section class="card"><h2>Musculation</h2>
+      <div class="field"><label>Objectif</label><div class="chips">${PX_PFAM.muscu[1].map(g => `<button class="chip ${f.goal === g ? "on" : ""}" data-pxpgoal="${g}">${PX_GOALS[g][0]}</button>`).join("")}</div></div>
+      <div class="field"><label>Séances par semaine</label><div class="chips">${[2, 3, 4, 5, 6].map(n => `<button class="chip ${+f.mDays === n ? "on" : ""}" data-pxpm="mDays|${n}">${n} séances</button>`).join("")}</div><span class="meta">${({ 2: "2 full body", 3: f.mLvl === "debutant" ? "3 full body" : "Push, Pull, Jambes", 4: "Haut / Bas, deux fois", 5: "Haut, Bas, Push, Pull, Jambes", 6: "Push, Pull, Jambes, deux fois" })[+f.mDays]}</span></div>
+      <div class="field"><label>Niveau</label><div class="chips">${[["debutant", "Débutant (moins de 6 mois)"], ["inter", "Intermédiaire"], ["confirme", "Confirmé (2 ans et plus)"]].map(([v, l]) => `<button class="chip ${f.mLvl === v ? "on" : ""}" data-pxpm="mLvl|${v}">${l}</button>`).join("")}</div></div>
+      <div class="field"><label>Matériel</label><div class="chips">${[["salle", "Salle complète"], ["halteres", "Haltères"], ["pdc", "Poids du corps"]].map(([v, l]) => `<button class="chip ${f.mEq === v ? "on" : ""}" data-pxpm="mEq|${v}">${l}</button>`).join("")}</div></div>
+      <div class="field"><label>Durée du plan</label><div class="chips">${["8", "12", "16"].map(v => `<button class="chip ${f.mWeeks === v ? "on" : ""}" data-pxpm="mWeeks|${v}">${v} semaines</button>`).join("")}</div></div>
+      ${days.replace("Jours disponibles", "Jours d'entraînement (facultatif, pour le calendrier)")}${inp("hour", "Heure habituelle", f.hour, "18:30", "text")}</section>`;
+  return `<button class="back" data-pxpclose="1">‹ Plans</button>${famChips}${body}
+  ${PXP.msg ? `<section class="card"><span class="notice">${esc(PXP.msg)}</span></section>` : ""}
+  <section class="card"><button class="btn wodgo" data-pxpgen="1">Calculer mon plan</button><span class="meta">${fam === "muscu" ? "Repères ACSM : 2 à 3 séances par semaine pour débuter, 3 à 4 en intermédiaire, 4 à 5 en confirmé ; 8 à 12 répétitions pour l'hypertrophie, charges lourdes (1 à 6 répétitions) pour la force. Les séances sont ajoutées à « Mes séances »." : "Plan calculé par règles : progression d'environ 10 % par semaine au maximum, une semaine allégée toutes les 4 semaines, la majorité du volume à intensité facile. Les intensités sont données en ressenti (RPE) : ce sont des repères, pas des mesures."}</span></section>`;
+};
+const _pxBuild = pxBuildPlan;
+pxBuildPlan = function(f){ const fam = pxFamOf(f.goal); return fam === "velo" ? pxBuildBike(f) : fam === "natation" ? pxBuildSwim(f) : fam === "muscu" ? pxBuildMuscu(f) : _pxBuild(f) };
+function pxEndSchedule(f, minW, longName){
+  const today = todayKey(); if(!f.days.length) return { err: "Choisis au moins un jour." };
+  if(!f.date || f.date <= today) return { err: "Choisis une date dans le futur." };
+  const start = pxMonday(today); let weeks = Math.min(24, Math.floor((parseKey(f.date) - parseKey(start)) / 864e5 / 7) + 1);
+  const first = addDays(pxMonday(f.date), -(weeks - 1) * 7), days = f.days.slice().sort((a, b) => (a || 7) - (b || 7));
+  return { today, weeks, first, days, longDow: days.includes(f.longDow) ? f.longDow : days[days.length - 1], dateOf: (w, d) => addDays(addDays(first, w * 7), (d + 6) % 7) };
+}
+const pxH = m => { m = Math.round(m / 5) * 5; return m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : "") : m + " min" };
+function pxBuildBike(f){
+  const D = num(f.veloKm) || 0, H = num(f.veloH) || 0, lk = num(f.veloLong) || 0, sp = Math.max(12, Math.min(40, num(f.veloSpeed) || 25));
+  if(!D) return { err: "Indique la distance visée." };
+  const S = pxEndSchedule(f); if(S.err) return S; const { today, weeks, days, longDow, dateOf } = S;
+  const beg = H < 3 || lk < D * .4, minW = (D <= 60 ? 6 : D <= 110 ? 10 : 14) + (beg ? 4 : 0), warn = [], eventMin = D / sp * 60;
+  if(weeks < minW){ if(beg && D > 110 && weeks < minW - 4) return { err: `Il reste ${weeks} semaines : pour ${D} km avec ton volume actuel, compte au moins ${minW} semaines. Choisis une distance plus courte ou une date plus lointaine.` };
+    warn.push(`Délai court : ${weeks} semaines au lieu des ${minW} conseillées. Vise de finir à ton rythme.`) }
+  const taper = D > 110 ? 2 : 1, build = Math.max(1, weeks - taper), peakH = D <= 60 ? 4 : D <= 110 ? 6 : 8, peakLong = Math.min(eventMin * .85, 330);
+  let h = Math.max(H, days.length * .75), lg = Math.max(lk / sp * 60, 45);
+  const out = { id: uid(), goal: "velo", fam: "velo", name: `Vélo ${D} km`, created: today, race: f.date, weeks: [], hour: f.hour || "09:00", warn, active: true, note: `Durée estimée de l'objectif : environ ${pxH(eventMin)} à ${fmt(sp, 0)} km/h (estimation).` };
+  for(let w = 0; w < weeks; w++){
+    const ph = w < build * .35 ? "Base" : w < build * .75 ? "Développement" : w < build ? "Spécifique" : "Affûtage", rec = ph !== "Affûtage" && w > 0 && (w + 1) % 4 === 0;
+    let wh = h, wl = lg;
+    if(ph === "Affûtage"){ wh = h * (w === weeks - 1 ? .5 : .7); wl = lg * .6 } else if(rec){ wh = h * .7; wl = lg * .75 } else if(w > 0){ h = Math.min(peakH, h * 1.1); lg = Math.min(peakLong, lg * 1.12); wh = h; wl = lg }
+    const s = [], others = days.filter(d => d !== longDow), nQ = ph === "Base" || rec ? Math.min(1, others.length) : ph === "Affûtage" ? 1 : Math.min(2, others.length - (others.length > 2 ? 1 : 0));
+    let rest = wh * 60 - wl;
+    others.forEach((d, i) => { let x;
+      if(i < nQ){ const st = ph === "Base" || rec ? { t: "Cadence et vélocité", d: "Endurance facile avec 6 × 1 min en tournant les jambes vite (cadence élevée), braquet léger.", m: 60 }
+          : i === 0 ? { t: "Seuil (sweet spot)", d: `Échauffement 15 min, puis ${w < build * .6 ? "3 × 10" : "2 × 20"} min à effort soutenu (RPE 7 sur 10, respiration forte mais régulière), récup 5 min facile. Retour au calme 10 min.`, m: 75 }
+          : { t: "Intervalles courts", d: "Échauffement 15 min, puis 5 × 3 min très dur (RPE 8 à 9), récup 3 min facile. Retour au calme 10 min.", m: 65 };
+        x = Object.assign({ kind: i === 0 ? "T" : "I" }, st) }
+      else x = { kind: "E", t: "Endurance", d: "Sortie facile (RPE 3 à 4 : tu peux parler), terrain plat ou vallonné.", m: Math.max(45, rest / Math.max(1, others.length - nQ)) };
+      if(x.kind !== "E") rest -= x.m;
+      s.push({ date: dateOf(w, d), kind: x.kind, t: x.t, d: x.d + (x.kind === "E" ? ` Durée : ${pxH(x.m)}.` : ""), km: 0, min: Math.round(x.m) }) });
+    const last = ph === "Affûtage" && w === weeks - 1;
+    if(last) s.push({ date: f.date, kind: "R", t: `Objectif : ${D} km`, d: "Pars facile la première heure, bois toutes les 15 à 20 min et mange dès la première heure sur les longues distances.", km: D, min: Math.round(eventMin) });
+    else s.push({ date: dateOf(w, longDow), kind: "L", t: "Sortie longue", d: `${pxH(wl)} en endurance (environ ${Math.round(wl / 60 * sp * .95)} km), allure régulière. Entraîne-toi à boire et manger sur le vélo.`, km: Math.round(wl / 60 * sp * .95), min: Math.round(wl) });
+    const sk = s.filter(x => x.date >= today && (!last || x.date <= f.date)).sort((a, b) => a.date.localeCompare(b.date)); if(!sk.length) continue;
+    out.weeks.push({ n: out.weeks.length + 1, ph: rec ? ph + " · semaine allégée" : ph, km: Math.round(sk.reduce((a, x) => a + (x.min || 0), 0) / 60 * 10) / 10, unit: "h", s: sk });
+  }
+  return out;
+}
+function pxBuildSwim(f){
+  const G = +f.swimGoal || 1500, cap = num(f.swimCap) || 0, t4 = pxParseTime(f.swim400);
+  const S = pxEndSchedule(f); if(S.err) return S; const { today, weeks, days, dateOf } = S;
+  if(t4 && (t4 < 3.5 || t4 > 20)) return { err: "Le temps sur 400 m semble incorrect." };
+  const beg = cap < 400, minW = G <= 1000 ? 8 : G <= 1900 ? (beg ? 12 : 8) : (beg ? 20 : 14), warn = [];
+  if(weeks < minW){ if(G >= 3800 && beg) return { err: `Il reste ${weeks} semaines : pour ${G} m en partant de ${cap || 0} m sans arrêt, compte au moins ${minW} semaines. Choisis une distance plus courte ou une date plus lointaine.` }; warn.push(`Délai court : ${weeks} semaines au lieu des ${minW} conseillées.`) }
+  const ref = t4 ? t4 * 60 / 4 : null, p = d => ref ? Math.floor((ref + d) / 60) + ":" + String(Math.round((ref + d) % 60)).padStart(2, "0") + "/100 m" : "allure à sentir";
+  const peak = Math.min(4000, Math.max(1800, G * (G >= 3800 ? .9 : 1.3))), taper = G >= 1900 ? 2 : 1, build = Math.max(1, weeks - taper);
+  let vol = Math.max(800, Math.min(1500, cap * 3 || 800)), cont = Math.max(cap, 100);
+  const out = { id: uid(), goal: "natation", fam: "natation", name: G === 1000 ? "Nager 1 km sans s'arrêter" : `Natation ${G} m`, created: today, race: f.date, weeks: [], hour: f.hour || "12:30", warn, active: true,
+    note: ref ? `Allure de référence (ton 400 m) : ${p(0)}. Facile : ${p(12)}. Seuil : ${p(3)}.` : "Fais un 400 m chronométré pendant la première semaine pour obtenir tes allures." };
+  for(let w = 0; w < weeks; w++){
+    const ph = w < build * .35 ? "Base" : w < build * .75 ? "Développement" : w < build ? "Spécifique" : "Affûtage", rec = ph !== "Affûtage" && w > 0 && (w + 1) % 4 === 0;
+    if(w > 0 && !rec && ph !== "Affûtage"){ vol = Math.min(peak, vol * 1.1); cont = Math.min(G, cont * 1.2 + 50) }
+    const sv = Math.round((ph === "Affûtage" ? vol * .6 : rec ? vol * .75 : vol) / 50) * 50, s = [];
+    days.forEach((d, i) => { const main = sv - 400 - 200 - 200; let x;
+      if(i === days.length - 1 && !rec && ph !== "Affûtage"){ const c = Math.round(Math.min(G, cont) / 50) * 50; x = { kind: "L", t: "Nage continue", d: `Échauffement 200 m, éducatifs 4 × 50 m, puis ${c} m sans t'arrêter (${p(12)}), retour au calme 100 m.`, m: c + 400 } }
+      else if(i === 0 && ph !== "Base"){ const n = Math.max(4, Math.round(main / 100)); x = { kind: "T", t: "Seuil", d: `Échauffement 400 m varié, éducatifs 4 × 50 m, puis ${n} × 100 m allure seuil (${p(3)}), récup 15 à 20 s. Retour au calme 200 m.`, m: 600 + n * 100 } }
+      else { const n = Math.max(2, Math.round(main / 200)); x = { kind: "E", t: ph === "Base" ? "Technique et endurance" : "Endurance", d: `Échauffement 400 m, éducatifs (rattrapé, poings fermés, battements) 4 × 50 m, puis ${n} × 200 m facile (${p(12)}) récup 20 s, retour au calme 200 m.`, m: 800 + n * 200 } }
+      s.push({ date: dateOf(w, d), kind: x.kind, t: x.t, d: x.d + ` Total ≈ ${x.m} m.`, km: Math.round(x.m / 100) / 10, min: Math.round(x.m / 100 * (ref ? (ref + 12) / 60 : 2.5)) }) });
+    const last = ph === "Affûtage" && w === weeks - 1;
+    if(last && G !== 1000) s.push({ date: f.date, kind: "R", t: `Objectif : ${G} m`, d: "Échauffe-toi 10 min, pars sur une allure facile et accélère seulement dans le dernier quart.", km: G / 1000, min: Math.round(G / 100 * (ref ? (ref + 6) / 60 : 2.3)) });
+    const sk = s.filter(x => x.date >= today && x.date <= f.date).sort((a, b) => a.date.localeCompare(b.date)); if(!sk.length) continue;
+    out.weeks.push({ n: out.weeks.length + 1, ph: rec ? ph + " · semaine allégée" : ph, km: Math.round(sk.reduce((a, x) => a + x.km, 0) * 10) / 10, s: sk });
+  }
+  return out;
+}
+/* ---- musculation ---- */
+const PX_SLOTS = {
+  salle: { squat: "squat-barre", hinge: "sdt-roumain", pushH: "dc-barre", pushI: "incline-halt", pushV: "dev-epaules", pullV: "tirage", pullV2: "tractions-dos", pullH: "rowing-barre", pullH2: "rowing-poulie", lunge: "bulgare-halt", legp: "presse", ham: "leg-curl", quadI: "leg-ext", calf: "mollets", bi: "curl-ez", bi2: "marteau", tri: "triceps-poulie", tri2: "extension-corde-nuque", lat: "elev-lat", rear: "face-pull", core: "gainage", core2: "releve-jambes", glute: "hip-thrust" },
+  halteres: { squat: "squat-goblet", hinge: "sdt-roumain-halt", pushH: "dc-halt", pushI: "incline-halt", pushV: "dev-epaules", pullV: "tractions-elastique", pullV2: "rowing-halt", pullH: "rowing-halt", pullH2: "oiseau", lunge: "bulgare-halt", legp: "fentes-marchees", ham: "sdt-roumain-halt", quadI: "step-up", calf: "mollets-uni", bi: "curl", bi2: "marteau", tri: "extension-nuque", tri2: "kickback", lat: "elev-lat", rear: "oiseau", core: "gainage", core2: "dead-bug", glute: "h-pont-fessier-pdc" },
+  pdc: { squat: "bulgare", hinge: "h-pont-fessier-pdc", pushH: "pompes", pushI: "pompes-declinees", pushV: "pompes-pike", pullV: "tractions", pullV2: "chin-up", pullH: "rows-aus", pullH2: "h-rowing-table", lunge: "h-fentes-avant-alt", legp: "h-cossack", ham: "nordic", quadI: "sissy", calf: "mollets-uni", bi: "chin-up", bi2: "h-rowing-table", tri: "pompes-diamant", tri2: "dips-banc", lat: "h-superman-yt", rear: "h-superman-yt", core: "gainage", core2: "hollow", glute: "h-pont-fessier-pdc" } };
+const PX_MTPL = {
+  fb: ["Full body", ["squat:c", "pushH:c", "pullH:c", "hinge:c", "pushV:a", "core:a"]], fb2: ["Full body B", ["legp:c", "pullV:c", "pushI:c", "glute:a", "lat:a", "core2:a"]],
+  up: ["Haut du corps", ["pushH:c", "pullV:c", "pushV:c", "pullH2:a", "bi:a", "tri:a"]], lo: ["Bas du corps", ["squat:c", "hinge:c", "lunge:a", "ham:a", "calf:a", "core:a"]],
+  up2: ["Haut du corps B", ["pushI:c", "pullH:c", "pullV2:c", "lat:a", "bi2:a", "tri2:a"]], lo2: ["Bas du corps B", ["legp:c", "glute:c", "quadI:a", "ham:a", "calf:a", "core2:a"]],
+  push: ["Push (poussée)", ["pushH:c", "pushV:c", "pushI:a", "lat:a", "tri:a", "tri2:a"]], pull: ["Pull (tirage)", ["pullV:c", "pullH:c", "pullH2:a", "rear:a", "bi:a", "bi2:a"]], legs: ["Jambes", ["squat:c", "hinge:c", "legp:a", "ham:a", "calf:a", "core:a"]] };
+const PX_MSPLIT = { 2: ["fb", "fb2"], 3: ["push", "pull", "legs"], "3b": ["fb", "fb2", "fb"], 4: ["up", "lo", "up2", "lo2"], 5: ["up", "lo", "push", "pull", "legs"], 6: ["push", "pull", "legs", "push", "pull", "legs"] };
+const PX_MDOSE = { masse: { c: [4, "6-10", 150], a: [3, "10-15", 75] }, force: { c: [5, "3-5", 180], a: [3, "8-12", 90] }, seche: { c: [3, "8-12", 120], a: [3, "12-15", 60] }, forme: { c: [3, "10-12", 90], a: [2, "12-15", 60] } };
+function pxBuildMuscu(f){
+  const n = +f.mDays || 4, today = todayKey(), weeks = +f.mWeeks || 12, eq = PX_SLOTS[f.mEq] || PX_SLOTS.salle, dose = PX_MDOSE[f.goal];
+  const keys = n === 3 && f.mLvl === "debutant" ? PX_MSPLIT["3b"] : PX_MSPLIT[n], warn = [];
+  if(f.mLvl === "debutant" && n >= 5) warn.push("Pour débuter, 2 à 3 séances par semaine suffisent (repère ACSM) : 5 ou 6 séances augmentent le risque de fatigue sans gain démontré au début.");
+  const tpl = {}; [...new Set(keys)].forEach(k => { const [nm, slots] = PX_MTPL[k];
+    tpl[k] = { name: nm, ex: slots.map(sl => { const [slot, ty] = sl.split(":"), id = eq[slot], L = LIB[id] || PX_DB.map[id]; if(!L) return null; pxRegister(PX_DB.map[id]);
+      const [sets, reps, rest] = dose[ty], time = LIB[id] && LIB[id].time; const e = { id, n: L.n, mode: time ? "time" : LIB[id] && LIB[id].bw ? "bw" : "reps", sets: f.mLvl === "debutant" ? Math.min(sets, 3) : sets, reps: time ? "40" : reps, load: "", rest, block: "main", grp: "", note: "" }; e.t = pxT(e); return e }).filter(Boolean) } });
+  const days = f.days.slice().sort((a, b) => (a || 7) - (b || 7)), useDays = days.length >= n ? days.slice(0, n) : null;
+  const first = pxMonday(today), dow0 = [1, 2, 4, 5, 6, 3, 0];
+  const sched = useDays || dow0.slice(0, n).sort((a, b) => (a || 7) - (b || 7));
+  const out = { id: uid(), goal: f.goal, fam: "muscu", name: `${PX_GOALS[f.goal][0]} · ${n} séances/semaine`, created: today, race: addDays(first, weeks * 7 - 1), weeks: [], hour: f.hour || "18:30", warn, active: true, tpl, keys,
+    note: { masse: "Double progression : quand tu fais le haut de la fourchette sur toutes les séries, augmente la charge de 2 à 10 %. Mange en léger surplus avec 1,6 à 2,2 g de protéines par kg.", force: "Sur les mouvements principaux, ajoute 2,5 kg (haut du corps) à 5 kg (bas du corps) quand toutes les séries de 5 passent. Repos longs (3 min).", seche: "Garde des charges lourdes pour préserver le muscle, déficit modéré, protéines élevées, environ 8 000 à 10 000 pas par jour.", forme: "Technique d'abord, garde 2 à 3 répétitions en réserve. Ajoute 2 à 3 sorties de cardio facile par semaine si tu peux." }[f.goal] };
+  for(let w = 0; w < weeks; w++){
+    const rec = (w + 1) % 4 === 0, ph = rec ? "Semaine allégée" : w < weeks / 3 ? "Adaptation" : w < weeks * 2 / 3 ? "Progression" : "Intensification";
+    const rir = rec ? "Une série de moins par exercice, charges à environ 90 %." : ph === "Adaptation" ? "Garde 2 à 3 répétitions en réserve (RIR 2-3)." : ph === "Progression" ? "RIR 1 à 2 : augmente les charges dès que la fourchette est atteinte." : "RIR 0 à 1 sur la dernière série des exercices principaux.";
+    const s = sched.map((d, i) => { const k = keys[i % keys.length]; return { date: addDays(addDays(first, w * 7), (d + 6) % 7), kind: "S", t: tpl[k].name, d: rir + " " + tpl[k].ex.map(e => e.n + " " + e.t).join(" · "), km: 0, min: Math.round(pxEstMin(tpl[k]) * 1.1), tk: k } }).filter(x => x.date >= today);
+    if(s.length) out.weeks.push({ n: out.weeks.length + 1, ph, km: 0, s });
+  }
+  return out;
+}
+/* séances de musculation du plan -> « Mes séances » */
+const _pxPlanSave = pxPlanSave;
+pxPlanSave = async function(p){
+  if(p.fam === "muscu" && p.tpl && !p.cust){ p.cust = {}; let i = 0;
+    for(const [k, t] of Object.entries(p.tpl)){ const id = uid() + i++, doc = { name: t.name + " · " + PX_GOALS[p.goal][0], folder: "Plan " + PX_GOALS[p.goal][0], color: PX_COLORS[i % PX_COLORS.length], v: 2, muscles: [], dur: pxEstMin(t), ex: t.ex, ts: Date.now() + i, plan: p.id };
+      state.customs[id] = doc; await putDoc("customs", id, doc); p.cust[k] = id }
+    registerCustoms() }
+  return _pxPlanSave(p);
+};
+const _pxDoneOn = pxDoneOn;
+pxDoneOn = function(k, fam){ const a = actsOf(k) || [];
+  if(fam === "muscu"){ const s = sess(k); return !!(s && (s.done || Object.values(s.ex || {}).some(e => (e.sets || []).some(x => num(x.r) != null)))) }
+  if(fam === "velo") return a.some(x => x.done && (x.cat === "cardio" && /bike|lvl/.test(cdef(x).g || "") && /velo|hometrainer/.test(x.t) || x.cat === "sport" && x.t === "vtt"));
+  if(fam === "natation") return a.some(x => x.done && x.cat === "cardio" && x.t === "natation");
+  return _pxDoneOn(k) };
 
 /* ---------- NUTRITION : aliments par catégorie, plan de repas, liste de courses ---------- */
 const PXN = { g1: "", g2: "", plan: null, diet: "omni", excl: "", meals: 4, msg: "", day: 0 };
@@ -5557,7 +5708,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-pxopen],[data-pxclose],[data-pxzone],[data-pxreset],[data-pxmore],[data-pxpick],[data-pxpickdone],[data-pxpickcancel],[data-pxpickopen],[data-pxaddto],[data-pxaddnew],[data-pxaddcust],[data-pxtr],"
     + "[data-pxednew],[data-pxedit],[data-pxedclose],[data-pxedsave],[data-pxmv],[data-pxdup],[data-pxdel],[data-pxsets],[data-pxlink],[data-pxcolor],[data-pxstart],[data-pxdupl],[data-pxsharec],[data-pxcsv],[data-pxarch],[data-pxunarch],[data-pxcopy],[data-pxshareclose],[data-pxready],[data-pximp],[data-pximpok],[data-pximpcancel],[data-pximpfix],[data-pxtpl],"
     + "[data-pxstat],[data-psub2],[data-pxrout],[data-pxroutgo],[data-pxroutstop],[data-pxroutnav],[data-pxroutpause],"
-    + "[data-pxpnew],[data-pxpclose],[data-pxpgoal],[data-pxpday],[data-pxplong],[data-pxpgen],[data-pxpics],[data-pxpstop],[data-pxpreact],[data-pxplight],[data-pxprecalc],[data-pxprecalcok],[data-pxprun],"
+    + "[data-pxpswim],[data-pxpm],[data-pxpnew],[data-pxpclose],[data-pxpgoal],[data-pxpday],[data-pxplong],[data-pxpgen],[data-pxpics],[data-pxpstop],[data-pxpreact],[data-pxplight],[data-pxprecalc],[data-pxprecalcok],[data-pxprun],"
     + "[data-pxng1],[data-pxng2],[data-pxndiet],[data-pxnmeals],[data-pxngen],[data-pxnday],[data-pxnadd],[data-pxfwhy],[data-pxfsport],[data-pxfsave]");
   if(!t) return;
   const d = t.dataset; e.stopImmediatePropagation(); e.preventDefault();
@@ -5617,15 +5768,17 @@ function pxClick(t, d){
   /* plans */
   if(d.pxpnew){ PXP.f = pxPlanDefaults(); PXP.msg = ""; render(); toTop(); return }
   if(d.pxpclose){ PXP.f = null; render(); return }
-  if(d.pxpgoal){ pxReadPlanForm(); PXP.f.goal = d.pxpgoal; if(d.pxpgoal === "debut") PXP.f.date = todayKey(); else if(PXP.f.date <= todayKey()) PXP.f.date = addDays(todayKey(), 84); render(); return }
+  if(d.pxpgoal){ pxReadPlanForm(); PXP.f.goal = d.pxpgoal; PXP.msg = ""; if(d.pxpgoal === "debut") PXP.f.date = todayKey(); else if(PXP.f.date <= todayKey()) PXP.f.date = addDays(todayKey(), 84); render(); return }
   if(d.pxpday){ pxReadPlanForm(); const v = +d.pxpday, a = PXP.f.days, i = a.indexOf(v); if(i >= 0) a.splice(i, 1); else a.push(v); if(!a.includes(PXP.f.longDow)) PXP.f.longDow = a.slice().sort((x, y) => (x || 7) - (y || 7)).pop(); render(); return }
+  if(d.pxpswim){ pxReadPlanForm(); PXP.f.swimGoal = d.pxpswim; render(); return }
+  if(d.pxpm){ pxReadPlanForm(); const [k, v] = d.pxpm.split("|"); PXP.f[k] = k === "mDays" ? +v : v; render(); return }
   if(d.pxplong){ pxReadPlanForm(); PXP.f.longDow = +d.pxplong; render(); return }
   if(d.pxpgen){ pxReadPlanForm(); const p = pxBuildPlan(PXP.f); if(p.err){ PXP.msg = p.err; render(); return }
-    Object.entries(state.plans || {}).forEach(([id, o]) => { if(o.active){ const doc = Object.assign({}, o, { active: false }); state.plans[id] = doc; putDoc("plans", id, doc) } });
+    Object.entries(state.plans || {}).forEach(([id, o]) => { if(o.active && pxFamOf(o.goal) === pxFamOf(p.goal)){ const doc = Object.assign({}, o, { active: false }); state.plans[id] = doc; putDoc("plans", id, doc) } });
     pxPlanSave(p).then(() => { logChange("Plan d'objectif", "–", p.name + " · " + p.weeks.length + " semaines", "toi"); PXP.f = null; PXP.wk = -1; PXP.flash = "Plan créé : " + p.weeks.length + " semaines. Télécharge-le dans ton calendrier en bas de page."; render(); toTop() }); return }
   if(d.pxpics){ const p = state.plans[d.pxpics]; if(p) downloadFile("plan-" + PX_NORM(p.name).replace(/[^a-z0-9]+/g, "-") + ".ics", pxICS(p)); return }
   if(d.pxpstop){ if(!t.dataset.sure){ t.dataset.sure = "1"; t.textContent = "Confirmer l'arrêt"; return } const p = state.plans[d.pxpstop]; const doc = Object.assign({}, p, { active: false }); state.plans[d.pxpstop] = doc; putDoc("plans", d.pxpstop, doc).then(render); return }
-  if(d.pxpreact){ Object.entries(state.plans).forEach(([id, o]) => { if(o.active && id !== d.pxpreact){ const x = Object.assign({}, o, { active: false }); state.plans[id] = x; putDoc("plans", id, x) } }); const doc = Object.assign({}, state.plans[d.pxpreact], { active: true }); state.plans[d.pxpreact] = doc; putDoc("plans", d.pxpreact, doc).then(render); return }
+  if(d.pxpreact){ const g0 = pxFamOf(state.plans[d.pxpreact].goal); Object.entries(state.plans).forEach(([id, o]) => { if(o.active && id !== d.pxpreact && pxFamOf(o.goal) === g0){ const x = Object.assign({}, o, { active: false }); state.plans[id] = x; putDoc("plans", id, x) } }); const doc = Object.assign({}, state.plans[d.pxpreact], { active: true }); state.plans[d.pxpreact] = doc; putDoc("plans", d.pxpreact, doc).then(render); return }
   if(d.pxplight){ const p = JSON.parse(JSON.stringify(state.plans[d.pxplight])), t0 = todayKey(), nx = pxMonday(addDays(t0, 7)); const w = p.weeks.find(x => x.s.some(s => s.date >= nx)); if(!w) return;
     w.km = Math.round(w.km * .8); w.ph += " · allégée"; w.s.forEach(s => { if(s.kind !== "R" && s.km){ const k2 = Math.max(3, Math.round(s.km * .8)); s.d = s.d.replace(/^(\d+(?:[.,]\d+)?) km/, k2 + " km") + " (allégée de 20 %)"; s.km = k2 } });
     logChange("Plan " + p.name, "semaine " + w.n + " normale", "semaine " + w.n + " allégée de 20 %", "toi"); pxPlanSave(p).then(() => { PXP.flash = "Semaine " + w.n + " allégée de 20 %."; render() }); return }
@@ -5635,7 +5788,9 @@ function pxClick(t, d){
     const P = p.paces; p.weeks.forEach(w => w.s.forEach(s => { if(s.date >= todayKey()) s.d = s.d.replace(/allure à définir après le test|allure à définir/g, "allure calculée : voir tes allures") }));
     logChange("Allures du plan " + p.name, old ? "VDOT " + fmt(old, 1) : "aucun test", "VDOT " + fmt(p.vdot, 1) + " (" + km + " km en " + pxHMS(mn) + ")", "toi");
     pxPlanSave(p).then(() => { PXP.recalc = false; PXP.flash = "Allures mises à jour : facile " + pxPace(P.E[0]) + ", seuil " + pxPace(P.T) + ", fractionné " + pxPace(P.I) + "."; render() }); return }
-  if(d.pxprun){ const ty = { E: "footing", L: "sl", Q: "footing", T: "tempo", I: "frac", M: "tempo", X: "course", R: "course" }[d.pxprun] || "footing"; const a = pxActivePlan(); state.tab = "seance"; state.sessCat = "cardio";
+  if(d.pxprun){ const [kd, fam] = d.pxprun.split("|"); d.pxprun = kd;
+    if(fam === "velo" || fam === "natation"){ state.tab = "seance"; state.sessCat = "cardio"; const id = uid(), ty = fam === "velo" ? "velo" : "natation"; cSaveActs(state.sel, acts => acts.push({ id, cat: "cardio", t: ty, ts: Date.now() })); cv.open = id; render(); toTop(); return }
+    const ty = { E: "footing", L: "sl", Q: "footing", T: "tempo", I: "frac", M: "tempo", X: "course", R: "course" }[d.pxprun] || "footing"; const a = pxActivePlan(); state.tab = "seance"; state.sessCat = "cardio";
     const id = uid(); cSaveActs(state.sel, acts => acts.push({ id, cat: "cardio", t: a && a[1].goal === "trail" && d.pxprun === "L" ? "trail" : ty, ts: Date.now(), plan: CARDIO[ty] && CARDIO[ty].iv ? Object.assign({}, IV_PRESETS[2]) : undefined })); cv.open = id; render(); toTop(); return }
   /* nutrition */
   if(d.pxng1 != null){ PXN.g1 = d.pxng1; PXN.g2 = ""; render(); return }

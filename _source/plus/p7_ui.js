@@ -64,7 +64,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-pxopen],[data-pxclose],[data-pxzone],[data-pxreset],[data-pxmore],[data-pxpick],[data-pxpickdone],[data-pxpickcancel],[data-pxpickopen],[data-pxaddto],[data-pxaddnew],[data-pxaddcust],[data-pxtr],"
     + "[data-pxednew],[data-pxedit],[data-pxedclose],[data-pxedsave],[data-pxmv],[data-pxdup],[data-pxdel],[data-pxsets],[data-pxlink],[data-pxcolor],[data-pxstart],[data-pxdupl],[data-pxsharec],[data-pxcsv],[data-pxarch],[data-pxunarch],[data-pxcopy],[data-pxshareclose],[data-pxready],[data-pximp],[data-pximpok],[data-pximpcancel],[data-pximpfix],[data-pxtpl],"
     + "[data-pxstat],[data-psub2],[data-pxrout],[data-pxroutgo],[data-pxroutstop],[data-pxroutnav],[data-pxroutpause],"
-    + "[data-pxpnew],[data-pxpclose],[data-pxpgoal],[data-pxpday],[data-pxplong],[data-pxpgen],[data-pxpics],[data-pxpstop],[data-pxpreact],[data-pxplight],[data-pxprecalc],[data-pxprecalcok],[data-pxprun],"
+    + "[data-pxpswim],[data-pxpm],[data-pxpnew],[data-pxpclose],[data-pxpgoal],[data-pxpday],[data-pxplong],[data-pxpgen],[data-pxpics],[data-pxpstop],[data-pxpreact],[data-pxplight],[data-pxprecalc],[data-pxprecalcok],[data-pxprun],"
     + "[data-pxng1],[data-pxng2],[data-pxndiet],[data-pxnmeals],[data-pxngen],[data-pxnday],[data-pxnadd],[data-pxfwhy],[data-pxfsport],[data-pxfsave]");
   if(!t) return;
   const d = t.dataset; e.stopImmediatePropagation(); e.preventDefault();
@@ -124,15 +124,17 @@ function pxClick(t, d){
   /* plans */
   if(d.pxpnew){ PXP.f = pxPlanDefaults(); PXP.msg = ""; render(); toTop(); return }
   if(d.pxpclose){ PXP.f = null; render(); return }
-  if(d.pxpgoal){ pxReadPlanForm(); PXP.f.goal = d.pxpgoal; if(d.pxpgoal === "debut") PXP.f.date = todayKey(); else if(PXP.f.date <= todayKey()) PXP.f.date = addDays(todayKey(), 84); render(); return }
+  if(d.pxpgoal){ pxReadPlanForm(); PXP.f.goal = d.pxpgoal; PXP.msg = ""; if(d.pxpgoal === "debut") PXP.f.date = todayKey(); else if(PXP.f.date <= todayKey()) PXP.f.date = addDays(todayKey(), 84); render(); return }
   if(d.pxpday){ pxReadPlanForm(); const v = +d.pxpday, a = PXP.f.days, i = a.indexOf(v); if(i >= 0) a.splice(i, 1); else a.push(v); if(!a.includes(PXP.f.longDow)) PXP.f.longDow = a.slice().sort((x, y) => (x || 7) - (y || 7)).pop(); render(); return }
+  if(d.pxpswim){ pxReadPlanForm(); PXP.f.swimGoal = d.pxpswim; render(); return }
+  if(d.pxpm){ pxReadPlanForm(); const [k, v] = d.pxpm.split("|"); PXP.f[k] = k === "mDays" ? +v : v; render(); return }
   if(d.pxplong){ pxReadPlanForm(); PXP.f.longDow = +d.pxplong; render(); return }
   if(d.pxpgen){ pxReadPlanForm(); const p = pxBuildPlan(PXP.f); if(p.err){ PXP.msg = p.err; render(); return }
-    Object.entries(state.plans || {}).forEach(([id, o]) => { if(o.active){ const doc = Object.assign({}, o, { active: false }); state.plans[id] = doc; putDoc("plans", id, doc) } });
+    Object.entries(state.plans || {}).forEach(([id, o]) => { if(o.active && pxFamOf(o.goal) === pxFamOf(p.goal)){ const doc = Object.assign({}, o, { active: false }); state.plans[id] = doc; putDoc("plans", id, doc) } });
     pxPlanSave(p).then(() => { logChange("Plan d'objectif", "–", p.name + " · " + p.weeks.length + " semaines", "toi"); PXP.f = null; PXP.wk = -1; PXP.flash = "Plan créé : " + p.weeks.length + " semaines. Télécharge-le dans ton calendrier en bas de page."; render(); toTop() }); return }
   if(d.pxpics){ const p = state.plans[d.pxpics]; if(p) downloadFile("plan-" + PX_NORM(p.name).replace(/[^a-z0-9]+/g, "-") + ".ics", pxICS(p)); return }
   if(d.pxpstop){ if(!t.dataset.sure){ t.dataset.sure = "1"; t.textContent = "Confirmer l'arrêt"; return } const p = state.plans[d.pxpstop]; const doc = Object.assign({}, p, { active: false }); state.plans[d.pxpstop] = doc; putDoc("plans", d.pxpstop, doc).then(render); return }
-  if(d.pxpreact){ Object.entries(state.plans).forEach(([id, o]) => { if(o.active && id !== d.pxpreact){ const x = Object.assign({}, o, { active: false }); state.plans[id] = x; putDoc("plans", id, x) } }); const doc = Object.assign({}, state.plans[d.pxpreact], { active: true }); state.plans[d.pxpreact] = doc; putDoc("plans", d.pxpreact, doc).then(render); return }
+  if(d.pxpreact){ const g0 = pxFamOf(state.plans[d.pxpreact].goal); Object.entries(state.plans).forEach(([id, o]) => { if(o.active && id !== d.pxpreact && pxFamOf(o.goal) === g0){ const x = Object.assign({}, o, { active: false }); state.plans[id] = x; putDoc("plans", id, x) } }); const doc = Object.assign({}, state.plans[d.pxpreact], { active: true }); state.plans[d.pxpreact] = doc; putDoc("plans", d.pxpreact, doc).then(render); return }
   if(d.pxplight){ const p = JSON.parse(JSON.stringify(state.plans[d.pxplight])), t0 = todayKey(), nx = pxMonday(addDays(t0, 7)); const w = p.weeks.find(x => x.s.some(s => s.date >= nx)); if(!w) return;
     w.km = Math.round(w.km * .8); w.ph += " · allégée"; w.s.forEach(s => { if(s.kind !== "R" && s.km){ const k2 = Math.max(3, Math.round(s.km * .8)); s.d = s.d.replace(/^(\d+(?:[.,]\d+)?) km/, k2 + " km") + " (allégée de 20 %)"; s.km = k2 } });
     logChange("Plan " + p.name, "semaine " + w.n + " normale", "semaine " + w.n + " allégée de 20 %", "toi"); pxPlanSave(p).then(() => { PXP.flash = "Semaine " + w.n + " allégée de 20 %."; render() }); return }
@@ -142,7 +144,9 @@ function pxClick(t, d){
     const P = p.paces; p.weeks.forEach(w => w.s.forEach(s => { if(s.date >= todayKey()) s.d = s.d.replace(/allure à définir après le test|allure à définir/g, "allure calculée : voir tes allures") }));
     logChange("Allures du plan " + p.name, old ? "VDOT " + fmt(old, 1) : "aucun test", "VDOT " + fmt(p.vdot, 1) + " (" + km + " km en " + pxHMS(mn) + ")", "toi");
     pxPlanSave(p).then(() => { PXP.recalc = false; PXP.flash = "Allures mises à jour : facile " + pxPace(P.E[0]) + ", seuil " + pxPace(P.T) + ", fractionné " + pxPace(P.I) + "."; render() }); return }
-  if(d.pxprun){ const ty = { E: "footing", L: "sl", Q: "footing", T: "tempo", I: "frac", M: "tempo", X: "course", R: "course" }[d.pxprun] || "footing"; const a = pxActivePlan(); state.tab = "seance"; state.sessCat = "cardio";
+  if(d.pxprun){ const [kd, fam] = d.pxprun.split("|"); d.pxprun = kd;
+    if(fam === "velo" || fam === "natation"){ state.tab = "seance"; state.sessCat = "cardio"; const id = uid(), ty = fam === "velo" ? "velo" : "natation"; cSaveActs(state.sel, acts => acts.push({ id, cat: "cardio", t: ty, ts: Date.now() })); cv.open = id; render(); toTop(); return }
+    const ty = { E: "footing", L: "sl", Q: "footing", T: "tempo", I: "frac", M: "tempo", X: "course", R: "course" }[d.pxprun] || "footing"; const a = pxActivePlan(); state.tab = "seance"; state.sessCat = "cardio";
     const id = uid(); cSaveActs(state.sel, acts => acts.push({ id, cat: "cardio", t: a && a[1].goal === "trail" && d.pxprun === "L" ? "trail" : ty, ts: Date.now(), plan: CARDIO[ty] && CARDIO[ty].iv ? Object.assign({}, IV_PRESETS[2]) : undefined })); cv.open = id; render(); toTop(); return }
   /* nutrition */
   if(d.pxng1 != null){ PXN.g1 = d.pxng1; PXN.g2 = ""; render(); return }
