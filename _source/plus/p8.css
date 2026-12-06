@@ -127,3 +127,12 @@
 .pxd-b span{font-size:.65rem;color:var(--muted)}
 @media(max-width:380px){.pxd-kpi{grid-template-columns:1fr}}
 .pxd .chip{padding:6px 10px;font-size:.8rem}
+.pxd .chip.on{background:var(--accent);color:var(--on-accent,#06291D);border-color:var(--accent)}
+.pxd-qty{background:var(--sunk);border-radius:12px;padding:10px;margin:4px 0 10px;display:flex;flex-direction:column;gap:6px}
+.pxd-qrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+.pxd-qrow input{font-size:16px;min-height:44px;width:100%}
+.pxd-qrow .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pxd-qrow .seg button{min-width:42px;min-height:42px;background:transparent;color:var(--fg);border:0}
+.pxd-qrow .seg button.on{background:var(--accent);color:var(--on-accent,#06291D)}
+.pxquick .pxq-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.pxquick .pxq-btns .btn{padding-inline:6px}
