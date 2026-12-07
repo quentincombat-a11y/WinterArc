@@ -759,6 +759,10 @@ nav.tabs .in{gap:4px}
 .pxl-exr>span:first-child{min-width:0}.pxl-exr .meta{text-align:right}
 .pxlcombo .lbl{display:block;margin-top:8px}
 .pxl-steprow input,.pxd-qrow input{background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.mchip.ask{border:1px dashed var(--accent);color:var(--accent);background:transparent;cursor:pointer}
+.pxm-ov{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.pxm-box{width:min(560px,100%);max-height:85vh;overflow:auto;margin:0}
+body.pxm-open nav.tabs{display:none}
 
 /* ===== 3D2Y — couche d'identité visuelle (couleurs, typographies, logo, lancement). Aucune règle fonctionnelle. ===== */
 @font-face{font-family:"Anton";src:url("fonts/Anton-Regular.woff2") format("woff2");font-weight:400 900;font-display:swap}
@@ -6616,6 +6620,74 @@ document.addEventListener("click", e => { const t = e.target.closest && e.target
 })();
 window.__pxl = PXL;
 window.__pxlT = { sel: k => { state.sel = k; render() }, circuit: async () => { const b = sessionBody(); b.type = "cindy"; await save("sessions", state.sel, b); state.tab = "seance"; render() }, ev: f => eval(f) };
+
+/* ===== Suspension à la barre (dead hang) + muscles des exercices personnalisés ===== */
+/* Suspension passive : surtout les fléchisseurs des avant-bras (la prise) ; dos, épaules et gainage en stabilisation légère. */
+LIB["suspension"] = { id: "suspension", n: "Suspension à la barre", pat: "", mus: "avant-bras", eq: "barre de traction", rest: 90, time: true, bw: true, icon: "" };
+AT_EX["suspension"] = "fa_flex:1 lats:.25 teres_maj:.25 trap_inf:.25 rhomb:.25 rectus:.25";
+const PXM = { id: "" };
+function pxhBest(){
+  let best = 0, when = "";
+  Object.entries(state.sessions || {}).forEach(([k, s]) => { Object.entries((s && s.ex) || {}).forEach(([id, cur]) => {
+    if (!cur || (id !== "suspension" && cur.alt !== "suspension")) return;
+    (cur.sets || []).forEach(x => { const v = num(x && x.r); if (v && v > best) { best = v; when = k } });
+  }) });
+  return { best, when };
+}
+async function pxhAddHang(){
+  const b = sessionBody(); b.extra = (b.extra || []).slice();
+  const already = Object.values(b.ex || {}).some(c => c && c.alt === "suspension") || (b.ex && b.ex.suspension);
+  if (already) { PXL.msg = "La suspension est déjà dans la séance."; render(); return }
+  if (!b.type) b.type = plannedType(state.sel) || "";
+  const P = PROGRAM[b.type], last = b.extra.length ? b.extra[b.extra.length - 1].id : (P && P.ex && P.ex.length ? P.ex[P.ex.length - 1].id : "");
+  const id = "e-" + Date.now().toString(36);
+  b.extra.push({ id, after: last, t: "1×max" });
+  b.ex[id] = { alt: "suspension", sets: [], n: 1 };
+  await save("sessions", state.sel, b); PXL.sessOpen = true; render();
+  setTimeout(() => { const el = document.querySelector(`[data-exopen="${id}"]`) || [...document.querySelectorAll(".ex-name")].find(e => e.textContent.indexOf("Suspension") >= 0); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }) }, 80);
+}
+function pxhBtnHTML(){
+  const r = pxhBest();
+  return `<button class="btn ghost" data-pxhang="1">+ Suspension à la barre${r.best ? ` · record ${r.best} s` : ""}</button>`;
+}
+/* bouton dans « Ajouter à cette séance » et dans le résumé */
+(function(){
+  const _c = pxsComboHTML;
+  pxsComboHTML = function(body, k, s){ return _c(body, k, s).replace('<button class="btn ghost" data-sesscat="cardio">+ Cardio</button>', pxhBtnHTML() + '<button class="btn ghost" data-sesscat="cardio">+ Cardio</button>') };
+  const _s = pxlSessSummaryHTML;
+  pxlSessSummaryHTML = function(){ return _s().replace('<div class="row pxl-more">', '<div class="row pxl-more">' + pxhBtnHTML()) };
+})();
+/* exercice sans muscles connus : bouton pour les indiquer */
+(function(){
+  const _e = exChipsHTML;
+  exChipsHTML = function(id){
+    const h = _e(id); if (h) return h;
+    return `<span class="mchips"><span class="mchip ask" role="button" tabindex="0" data-pxmus="${esc(id)}">+ indiquer les muscles travaillés</span></span>`;
+  };
+})();
+function pxmOverlayHTML(){
+  if (!PXM.id || atl.edit !== PXM.id) { PXM.id = ""; return "" }
+  return `<div class="pxm-ov" role="dialog" aria-modal="true" aria-label="Muscles travaillés"><div class="pxm-box card"><h2>Muscles travaillés</h2>
+    <p class="meta" style="margin:0 0 6px">Ajoute chaque muscle avec son niveau : principal (le muscle qui travaille le plus), secondaire ou stabilisateur. L'atlas, la récupération et le volume par muscle en tiendront compte.</p>
+    ${atEditorHTML(PXM.id)}</div></div>`;
+}
+(function(){
+  const _r = render;
+  render = function(){
+    const out = _r.apply(this, arguments);
+    const old = document.querySelector(".pxm-ov"); if (old) old.remove();
+    const h = pxmOverlayHTML(); if (h) (document.getElementById("app") || document.body).insertAdjacentHTML("beforeend", h); document.body.classList.toggle("pxm-open", !!h);
+    return out;
+  };
+})();
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-pxmus],[data-pxhang],.pxm-ov"); if (!t) return;
+  if (t.classList.contains("pxm-ov")) { if (e.target === t) { atl.edit = ""; PXM.id = ""; render() } return }
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (t.dataset.pxmus) { PXM.id = t.dataset.pxmus; atl.edit = PXM.id; atl.draft = null; render(); return }
+  if (t.dataset.pxhang) { pxhAddHang(); return }
+}, true);
+window.__pxh = { best: pxhBest, add: pxhAddHang };
 
 /* =====================  VERSION WEB : mise en route et compte  ===================== */
 window.WA_rerender = () => safeRender();
