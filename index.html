@@ -6243,6 +6243,7 @@ const PXD_SRC = {
   efsa: "EFSA 2015, avis scientifique sur la sécurité de la caféine (valeurs approximatives)",
   monster: "Monster Energy, fiche produit France (500 ml)",
   coca: "Coca-Cola France (étiquette et FAQ caféine)",
+  nocco: "NOCCO, fiche produit France (330 ml : 180 mg de caféine, 12 kcal, 3 000 mg de BCAA)",
   est: "estimation moyenne, à corriger selon l'étiquette"
 };
 /* valeurs pour 100 ml ; q = quantité proposée par défaut (cl) ; abv = degré d'alcool */
@@ -6256,6 +6257,7 @@ const PXD_PRESETS = [
   { k: "monster0", n: "Monster sans sucre", caf: 32, kcal: 2, sug: 0, q: 50, src: "monster" },
   { k: "redbull", n: "Red Bull", caf: 32, kcal: 46, sug: 11, q: 25, src: "efsa" },
   { k: "redbull0", n: "Red Bull sans sucre", caf: 32, kcal: 3, sug: 0, q: 25, src: "efsa" },
+  { k: "nocco", n: "NOCCO BCAA", caf: 180 / 3.3, kcal: 12 / 3.3, prot: 3 / 3.3, sug: 0, q: 33, src: "nocco" },
   { k: "coca", n: "Coca-Cola", caf: 10, kcal: 42, sug: 10.6, q: 33, src: "coca" },
   { k: "coca0", n: "Coca zéro", caf: 10, kcal: 0.3, sug: 0, q: 33, src: "est" },
   { k: "soda", n: "Autre soda sucré", kcal: 40, sug: 10, q: 33, src: "est" },
@@ -6326,7 +6328,7 @@ function drinksCardHTML(k){
   const cafCol = s.caf > 400 ? "bad" : s.caf > 300 ? "warn" : "fg";
   const chips = PXD_PRESETS.map(p => `<button class="chip${PXD.pick === p.k ? " on" : ""}" data-pxdpick="${p.k}">${esc(p.n)}</button>`).join("");
   const pk = PXD_PRESETS.find(p => p.k === PXD.pick);
-  const qty = pk ? `<div class="pxd-qty"><b>${esc(pk.n)}</b><div class="pxd-qrow"><input id="pxd-q" type="text" inputmode="decimal" value="${PXD.unit === "L" ? fmt(pk.q / 100, 2) : pk.q}" aria-label="Quantité bue"><div class="seg"><button class="${PXD.unit === "cl" ? "on" : ""}" data-pxdunit="cl">cl</button><button class="${PXD.unit === "L" ? "on" : ""}" data-pxdunit="L">L</button></div><button class="btn" data-pxdok="1">Ajouter</button></div><span class="meta">${pk.kind === "alc" ? pk.abv + " % vol. · compté dans ton suivi d'alcool" : pk.kind === "eau" ? "Ajoute les verres au compteur d'eau" : [pk.caf ? pk.caf + " mg de caféine" : "sans caféine", pk.kcal != null ? pk.kcal + " kcal" : "", pk.sug != null ? pk.sug + " g de sucres" : ""].filter(Boolean).join(" · ") + " pour 100 ml"}</span></div>` : "";
+  const qty = pk ? `<div class="pxd-qty"><b>${esc(pk.n)}</b><div class="pxd-qrow"><input id="pxd-q" type="text" inputmode="decimal" value="${PXD.unit === "L" ? fmt(pk.q / 100, 2) : pk.q}" aria-label="Quantité bue"><div class="seg"><button class="${PXD.unit === "cl" ? "on" : ""}" data-pxdunit="cl">cl</button><button class="${PXD.unit === "L" ? "on" : ""}" data-pxdunit="L">L</button></div><button class="btn" data-pxdok="1">Ajouter</button></div><span class="meta">${pk.kind === "alc" ? pk.abv + " % vol. · compté dans ton suivi d'alcool" : pk.kind === "eau" ? "Ajoute les verres au compteur d'eau" : [pk.caf ? fmt(pk.caf, pk.caf % 1 ? 1 : 0) + " mg de caféine" : "sans caféine", pk.kcal != null ? fmt(pk.kcal, pk.kcal % 1 ? 1 : 0) + " kcal" : "", pk.sug != null ? pk.sug + " g de sucres" : ""].filter(Boolean).join(" · ") + " pour 100 ml"}</span></div>` : "";
   const list = L.length ? `<div class="pxd-list">${L.map(x => `<div class="pxd-it"><span class="num meta">${x.t || "—"}</span><span><b>${esc(x.n)}</b><span class="meta"> ${fmt(pxdNum(x.ml) / 10, pxdNum(x.ml) % 10 ? 1 : 0)} cl${x.caf ? " · " + Math.round(x.caf) + " mg caféine" : ""}${x.kind === "bois" && x.kcal ? " · " + Math.round(x.kcal) + " kcal" : ""}${x.kind === "alc" ? " · " + fmt(x.u, x.u % 1 ? 1 : 0) + " verre" + (x.u > 1 ? "s" : "") + " standard d'alcool" : ""}</span></span><button class="linkbtn" data-pxddel="${x.id}" aria-label="Supprimer ${esc(x.n)}">×</button></div>`).join("")}</div>` : `<p class="meta">Aucune boisson enregistrée ce jour.</p>`;
   const bars = W.S.map(x => { const h = Math.min(100, x.s.caf / 500 * 100); return `<div class="pxd-b" title="${x.k} : ${Math.round(x.s.caf)} mg"><i style="height:${h}%;background:var(--${x.s.caf > 400 ? "bad" : "accent"})"></i><span>${parseKey(x.k).toLocaleDateString("fr-FR", { weekday: "narrow" })}</span></div>` }).join("");
   const notes = [];
