@@ -6199,7 +6199,7 @@ function pxtPayload(){
 function pxtExport(){ downloadFile("3d2y-transfert-" + todayKey() + ".json", JSON.stringify(pxtPayload())) }
 const PXT = { busy: false, msg: "" };
 function pxTransferHTML(){
-  const canImport = !!window.WA_CONFIG; // version publique uniquement
+  const canImport = !!window.WA_CONFIG || !!window.PXT_ALLOW_IMPORT; // version publique, ou copie de travail
   return `<div class="row"><button class="btn ghost" data-pxtexport="1">Exporter pour transfert (tout)</button>${canImport ? `<label class="btn ghost" style="cursor:pointer">Importer un transfert<input type="file" id="pxt-file" accept=".json,application/json" hidden></label>` : ""}</div>
   <span class="meta">${PXT.msg ? esc(PXT.msg) : (canImport ? "Importe ici le fichier « 3d2y-transfert » exporté depuis l'autre version : journées, séances, planning, séances perso, plans, aliments, recettes, mesures et historique. Les photos ne sont pas transférées." : "Crée un fichier avec toutes tes données pour les importer dans la version publique.")}</span>`;
 }
