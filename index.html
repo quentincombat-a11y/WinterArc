@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#080D0B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="3D2Y">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/app-180.png"><link rel="icon" href="icons/app-192.png">
@@ -763,6 +763,8 @@ nav.tabs .in{gap:4px}
 .pxm-ov{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .pxm-box{width:min(560px,100%);max-height:85vh;overflow:auto;margin:0}
 body.pxm-open nav.tabs{display:none}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 
 /* ===== 3D2Y — couche d'identité visuelle (couleurs, typographies, logo, lancement). Aucune règle fonctionnelle. ===== */
 @font-face{font-family:"Anton";src:url("fonts/Anton-Regular.woff2") format("woff2");font-weight:400 900;font-display:swap}
@@ -6688,6 +6690,26 @@ document.addEventListener("click", e => {
   if (t.dataset.pxhang) { pxhAddHang(); return }
 }, true);
 window.__pxh = { best: pxhBest, add: pxhAddHang };
+
+/* ===== Pas de zoom + nouveaux exercices (V-squat, curl inversé poulie basse) ===== */
+(function(){
+  // 1) iOS zoome automatiquement sur un champ dont le texte fait moins de 16 px : tous les champs passent à 16 px (voir CSS).
+  // 2) Pincement et double-tap : bloqués.
+  try {
+    let m = document.querySelector('meta[name="viewport"]');
+    if (!m) { m = document.createElement("meta"); m.name = "viewport"; document.head.appendChild(m) }
+    m.setAttribute("content", "width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover");
+  } catch (e) {}
+  ["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+  document.addEventListener("touchmove", e => { if (e.touches && e.touches.length > 1) e.preventDefault() }, { passive: false });
+  let last = 0;
+  document.addEventListener("touchend", e => { const n = Date.now(); if (n - last < 300 && !(e.target.closest && e.target.closest("input,textarea,select"))) e.preventDefault(); last = n }, { passive: false });
+})();
+function pxAddLib(id, n, pat, mus, eq, rest, kind, icon){ if (!LIB[id]) LIB[id] = { id, n, pat, mus, eq, rest, time: kind === "time", bw: kind === "bw", icon } }
+pxAddLib("v-squat", "V-squat (machine)", "quad", "jambes", "machine", 120, "", "hack");
+pxAddLib("curl-inverse-poulie", "Curl inversé à la poulie basse", "bi_n", "biceps", "poulie", 75, "", (LIB["curl-poulie"] || {}).icon || "curl");
+// ton « V squat » déjà saisi comme exercice personnalisé compte désormais pour les bons muscles
+if (!AT_EX["x-v-squat"]) AT_EX["x-v-squat"] = AT_PAT.quad;
 
 /* =====================  VERSION WEB : mise en route et compte  ===================== */
 window.WA_rerender = () => safeRender();

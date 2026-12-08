@@ -24,7 +24,7 @@ rep("</style>",""".obgrid{display:grid;gap:8px}.obgrid.two{grid-template-columns
 .obsess{display:grid;gap:3px;padding:10px 12px;border-radius:12px;background:var(--sunk)}
 """+".coachrow,section:has(>.pmenu>.coachrow){display:none}\n</style>")
 head='''<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#080D0B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="3D2Y">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/app-180.png"><link rel="icon" href="icons/app-192.png">
