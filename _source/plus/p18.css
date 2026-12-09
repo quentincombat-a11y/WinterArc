@@ -142,3 +142,7 @@ nav.tabs{background:var(--glass)!important;-webkit-backdrop-filter:blur(20px) sa
 .rf-kpis b{overflow-wrap:anywhere}
 .card .rf-kpis:has(> div:nth-child(5)) b{font-size:.98rem}
 .obprog{height:6px;border-radius:4px;background:var(--sunk);overflow:hidden;margin-bottom:4px}.obprog i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
+.rf-hwater .water{margin:6px 0 4px}
+.rf-dhead{margin:10px 0 2px}.rf-dhead h3{font-size:.9rem;margin:0}
+.rf-dchips{margin-top:8px}.rf-dchips .chip{padding:6px 10px;font-size:.8rem}
+.rf-dchips .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}

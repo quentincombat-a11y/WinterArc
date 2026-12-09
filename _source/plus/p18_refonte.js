@@ -122,10 +122,25 @@ function rfWeightHTML(){
     <div><span class="lbl">Moy. 7 j</span><b class="num">${a7 != null ? fmt(a7) : "–"}</b><span class="meta">${ev != null ? (ev > 0 ? "+" : "") + fmt(ev, 1) + " kg / 7 j" : ""}</span></div>
     <div><span class="lbl">Objectif</span><b class="num">${fmt(GOAL, GOAL % 1 ? 1 : 0)} kg</b><span class="meta">${a7 != null ? (a7 - GOAL > 0 ? "encore " + fmt(a7 - GOAL, 1) + " kg" : "atteint") : ""}</span></div></div></section>`;
 }
+/* Eau et boissons sur l'accueil, juste sous les anneaux */
+function rfHomeWaterHTML(){
+  const k = state.sel, d = day(k), g = num(d.glasses) || 0, gt = glassTarget(k), slots = Math.max(gt, g) + (g >= gt ? 1 : 0);
+  const s = rfSafe(() => pxdDay(k), { hydra: g * 250, caf: 0 }), L = (d.drinks || []).filter(x => x.kind !== "eau");
+  const glasses = [...Array(slots)].map((_, i) => `<button class="gl ${i < g ? "" : "empty"} ${i >= gt && i >= g ? "extra" : ""}" data-glass="${i + 1}" aria-label="${i + 1} verre${i ? "s" : ""}"><img src="icons/i-glass-${i < g ? "full" : "empty"}.webp" alt=""></button>`).join("");
+  const pk = PXD_PRESETS.find(p => p.k === PXD.pick);
+  const chips = PXD.open ? `<div class="chips rf-dchips">${PXD_PRESETS.filter(p => p.k !== "eau").map(p => `<button class="chip${PXD.pick === p.k ? " on" : ""}" data-pxdpick="${p.k}">${esc(p.n)}</button>`).join("")}</div>
+    ${pk ? `<div class="pxd-qty"><b>${esc(pk.n)}</b><div class="pxd-qrow"><input id="pxd-q" type="text" inputmode="decimal" value="${PXD.unit === "L" ? fmt(pk.q / 100, 2) : pk.q}" aria-label="Quantité bue"><div class="seg"><button class="${PXD.unit === "cl" ? "on" : ""}" data-pxdunit="cl">cl</button><button class="${PXD.unit === "L" ? "on" : ""}" data-pxdunit="L">L</button></div><button class="btn" data-pxdok="1">Ajouter</button></div></div>` : ""}` : "";
+  return `<section class="card rf-hwater"><div class="rf-h"><h2>Eau</h2><span class="meta num"><b class="big" style="color:var(--c-h2o)">${g}</b> / ${gt} verres · ${fmt(s.hydra / 1000, 2)} L bus</span></div>
+    <div class="water" role="group" aria-label="Verres d'eau bus">${glasses}</div>
+    <div class="rf-h rf-dhead"><h3>Boissons</h3><span class="meta num">${Math.round(s.caf || 0)} mg de caféine</span></div>
+    ${L.length ? `<div class="pxd-list">${L.map(x => `<div class="pxd-it"><span class="num meta">${x.t || "—"}</span><span><b>${esc(x.n)}</b><span class="meta"> ${fmt(num(x.ml) / 10, num(x.ml) % 10 ? 1 : 0)} cl${x.caf ? " · " + Math.round(x.caf) + " mg" : ""}${x.kind === "bois" && x.kcal ? " · " + Math.round(x.kcal) + " kcal" : ""}</span></span><button class="linkbtn" data-pxddel="${x.id}" aria-label="Supprimer ${esc(x.n)}">×</button></div>`).join("")}</div>` : `<p class="meta" style="margin:4px 0">Aucune autre boisson aujourd'hui.</p>`}
+    <div class="row"><button class="btn ghost" data-step="glasses" data-d="1">+ 1 verre d'eau</button><button class="btn ghost" data-rfdrinks="1">${PXD.open ? "Fermer" : "+ Boisson"}</button></div>
+    ${chips}${PXD.msg && PXD.open ? `<p class="meta">${esc(PXD.msg)}</p>` : ""}</section>`;
+}
 function rfHomeRank(el){
   const c = el.classList, h = el.outerHTML;
   if (c.contains("notice") || (el.querySelector && el.querySelector(".notice") && !c.contains("card"))) return 0;
-  if (c.contains("rf-rings")) return 1; if (c.contains("rf-act")) return 2; if (c.contains("rf-meals")) return 3;
+  if (c.contains("rf-rings")) return 1; if (c.contains("rf-hwater")) return 1.5; if (c.contains("rf-act")) return 2; if (c.contains("rf-meals")) return 3;
   if (c.contains("sesscard")) return 4; if (c.contains("pxtoday")) return 5; if (c.contains("rf-weight")) return 6;
   if (c.contains("pxlcoachday")) return 8; if (c.contains("pxchome")) return 9; return 7;
 }
@@ -134,7 +149,7 @@ function rfHomeRank(el){
   viewAccueil = function(){
     const h = _va();
     try {
-      const tp = document.createElement("template"); tp.innerHTML = rfRingsHTML() + rfActivityHTML() + rfMealsHTML() + rfWeightHTML() + h;
+      const tp = document.createElement("template"); tp.innerHTML = rfRingsHTML() + rfHomeWaterHTML() + rfActivityHTML() + rfMealsHTML() + rfWeightHTML() + h;
       const drop = el => { const c = el.classList, x = el.outerHTML;
         if (c.contains("pxquick") || c.contains("pxlsteps") || c.contains("tiles")) return true;          // remplacés par anneaux, activité, raccourcis
         if (x.indexOf("Poids · moyenne") >= 0) return true;                                                // remplacé par « Poids et objectif »
@@ -393,11 +408,12 @@ function rfPersoHTML(){
    ÉVÉNEMENTS
    ===================================================================== */
 document.addEventListener("click", async e => {
-  const t = e.target.closest && e.target.closest("[data-rfring],[data-rfgo],[data-rfwater],[data-rfwatercustom],[data-rfsc],[data-rfscedit],[data-rfscdone],[data-rfmeal],[data-rfcat],[data-rfqedit],[data-rfqok],[data-rfmeas],[data-rfmdel],[data-rfmqsave],[data-rfwsave],[data-rfcper],[data-rfsper],[data-rfsapply],[data-rfmtog],[data-rfmup],[data-rfmdown],[data-rfmrm],[data-rfmadd],[data-rfmaddid],[data-rfgocat],[data-rfday],[data-rfsnote],[data-rftheme],[data-rftpause],[data-rftreset],[data-rftstop]");
+  const t = e.target.closest && e.target.closest("[data-rfring],[data-rfgo],[data-rfwater],[data-rfwatercustom],[data-rfsc],[data-rfscedit],[data-rfscdone],[data-rfmeal],[data-rfcat],[data-rfqedit],[data-rfqok],[data-rfmeas],[data-rfmdel],[data-rfmqsave],[data-rfwsave],[data-rfcper],[data-rfsper],[data-rfsapply],[data-rfmtog],[data-rfmup],[data-rfmdown],[data-rfmrm],[data-rfmadd],[data-rfmaddid],[data-rfgocat],[data-rfday],[data-rfsnote],[data-rftheme],[data-rftpause],[data-rftreset],[data-rftstop],[data-rfdrinks]");
   if (!t) return; const d = t.dataset;
   if (d.rfsc && !RF.scEdit && !t.closest(".card.rf-meals") && state.tab !== "profil") return;
   e.preventDefault(); e.stopImmediatePropagation();
   const go = tab => { state.tab = tab; render(); toTop() };
+  if (d.rfdrinks) { PXD.open = !PXD.open; PXD.pick = null; PXD.msg = ""; render(); return }
   if (d.rfring) { RF.ring = RF.ring === d.rfring ? "" : d.rfring; render(); return }
   if (d.rfgo) { if (d.rfgo === "seance") PXL.wantSum = true; go(d.rfgo); return }
   if (d.rfwater) { await pxdAdd(pxdFromPreset(PXD_PRESETS.find(p => p.k === "eau"), +d.rfwater)); return }
