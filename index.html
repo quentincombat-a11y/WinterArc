@@ -799,6 +799,151 @@ html{font-synthesis-weight:none}
 @keyframes b3cut{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes b3fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#b3-splash *{animation:none!important;opacity:1!important;clip-path:none!important;transform:none}}
+
+/* ===================== 3D2Y — design system de la refonte ===================== */
+:root{
+  --bg:#080D0B; --surface:#0F1713; --sunk:#142019; --line:#1E2B24; --fg:#F1F4F1; --muted:#97A39C;
+  --accent:#35D995; --accent-soft:#0E3324; --on-accent:#05140D;
+  --c-kcal:#35D995; --c-prot:#55B9EA; --c-act:#E8B34E; --c-h2o:#B18AEF; --c-carb:#D9C37A; --c-fat:#E58A7B;
+  --good:#35D995; --glass:rgba(15,23,19,.72); --glass-line:rgba(255,255,255,.08);
+  --r-card:16px; --r-ctl:12px; --sp:14px;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Zen Kaku Gothic New",system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#F2F5F3; --surface:#FFFFFF; --sunk:#E9EFEB; --line:#D6DFD9; --fg:#0C1611; --muted:#55625A;
+  --accent:#0B7F51; --accent-soft:#D3F0E2; --on-accent:#FFFFFF;
+  --c-kcal:#0B8F5A; --c-prot:#1F78A8; --c-act:#A86A00; --c-h2o:#7448C8; --c-carb:#8A7420; --c-fat:#B44C3B;
+  --good:#0B7F51; --glass:rgba(255,255,255,.78); --glass-line:rgba(0,0,0,.08);
+}
+body{font-family:var(--body);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hmid,.hbig{font-family:var(--display);letter-spacing:-.01em}
+.card{border-radius:var(--r-card);padding:var(--sp);background:var(--surface);border:1px solid var(--line);box-shadow:none}
+.card h2{font-size:1rem;font-weight:650;margin:0}
+.lbl{font-size:.72rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
+.btn{border-radius:var(--r-ctl);font-weight:600;transition:transform .12s ease,opacity .12s}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:.82rem}
+.linkbtn.danger{color:var(--bad)}
+.num{font-variant-numeric:tabular-nums}
+/* navigation : verre */
+nav.tabs{background:var(--glass)!important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--glass-line)!important}
+.brand h1{font-family:"Anton",var(--display)!important}
+/* en-têtes communs */
+.rf-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.rf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:6px 0}
+.rf-kpis>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rf-kpis b{font-size:1.15rem;font-weight:650}
+.rf-kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rf-empty{padding:6px 0}
+.rf-big{font-size:1.6rem}
+.rf-seg{overflow-x:auto;scrollbar-width:none}.rf-seg::-webkit-scrollbar{display:none}
+.rf-seg button{white-space:nowrap}
+/* anneaux */
+.rf-rwrap{display:grid;grid-template-columns:136px minmax(0,1fr);gap:14px;align-items:center}
+.rf-rsvg{width:136px;height:136px}
+.rf-ring .trk{fill:none;opacity:.16}
+.rf-ring .val{fill:none;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.rf-ring .ovr{fill:none;stroke:var(--fg);opacity:.35;stroke-linecap:round}
+.rf-ring{cursor:pointer;transition:opacity .2s}.rf-ring.dim{opacity:.35}.rf-ring.big .val,.rf-ring.big .trk{stroke-width:12px}
+.rf-cv{font:700 17px var(--display);fill:var(--fg)}.rf-cu{font:500 9px var(--body);fill:var(--muted)}
+.rf-legend{display:flex;flex-direction:column;gap:2px}
+.rf-leg{display:grid;grid-template-columns:10px minmax(0,1fr) auto;grid-template-areas:"i n p" "i v v";column-gap:8px;align-items:center;background:none;border:0;border-radius:10px;padding:5px 6px;color:inherit;text-align:left;cursor:pointer}
+.rf-leg.on{background:var(--sunk)}
+.rf-leg i{grid-area:i;width:10px;height:10px;border-radius:50%}
+.rf-leg .n{grid-area:n;font-size:.78rem;color:var(--muted)}
+.rf-leg .v{grid-area:v;font-weight:650;font-size:.95rem;white-space:nowrap}.rf-leg .g{color:var(--muted);font-weight:500;font-size:.78rem}
+.rf-leg .p{grid-area:p;font-size:.75rem;color:var(--muted)}
+.rf-ringgo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.rf-daynote{display:block;margin-top:6px}
+@media(max-width:360px){.rf-rwrap{grid-template-columns:110px minmax(0,1fr)}.rf-rsvg{width:110px;height:110px}}
+/* repas et raccourcis */
+.rf-mrow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.rf-mrow .n{font-weight:600}.rf-mrow .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rf-mrow .v{font-size:.82rem;white-space:nowrap}
+.rf-sc{margin-top:10px}.ghostchip{opacity:.7}
+.rf-steprow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:10px}
+.rf-steprow input{font-size:16px;min-height:42px;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:var(--r-ctl);padding:0 12px;width:100%}
+.rf-weight{cursor:pointer}
+/* nutrition */
+.rf-macros{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:.85rem}
+.rf-macros i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.rf-cat{border-top:1px solid var(--line)}
+.rf-cathead{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:8px;width:100%;padding:11px 0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.rf-cathead .n{font-weight:600}
+.rf-meal{background:var(--sunk);border-radius:12px;padding:10px;margin:0 0 10px}
+.rf-mtitle{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rf-mtitle select{margin-left:auto;font-size:16px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.rf-t{width:100%;border-collapse:collapse;font-size:.84rem}.rf-t th{font-weight:500;color:var(--muted);text-align:right;padding:4px}.rf-t th:first-child,.rf-t td:first-child{text-align:left}
+.rf-t td{padding:6px 4px;border-top:1px solid var(--line);text-align:right;vertical-align:top}.rf-t tfoot td{border-top:2px solid var(--line)}
+.rf-qedit{display:flex;gap:6px;align-items:center;margin-top:4px}.rf-qedit input{width:80px;font-size:16px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.rf-more{padding:0;overflow:hidden}.rf-more>summary{padding:var(--sp);cursor:pointer;font-weight:600;color:var(--accent)}
+.rf-more[open]>summary{border-bottom:1px solid var(--line)}
+.rf-more>*:not(summary){margin:10px}
+/* corps */
+.rf-meas .rf-mrow{grid-template-columns:minmax(0,1fr) auto auto}
+.rf-mdet{padding:6px 0 10px}
+.rf-min{width:80px;font-size:16px;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 8px;text-align:right}
+.rf-mquick summary{list-style:none;display:inline-flex;margin:4px 0 8px}
+.rf-mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.rf-mgrid label{display:flex;flex-direction:column;font-size:.75rem;color:var(--muted);gap:3px}
+.rf-mgrid input{font-size:16px;min-height:40px;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.rf-per{margin:6px 0}
+/* graphiques */
+.rf-chart svg{width:100%;height:120px;display:block;overflow:visible}
+.rf-axis{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;margin-top:4px}
+.rf-tip{text-align:center;flex:1}.rf-tip.on{color:var(--fg);font-weight:600}
+.rf-split{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:6px 0}
+.rf-hbar{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:.82rem;margin:3px 0}
+.rf-mod .rf-h{align-items:flex-start}.rf-mtog{background:none;border:0;color:inherit;text-align:left;padding:0;cursor:pointer}
+.rf-mctl{display:flex;gap:2px}.rf-mctl .ib{width:32px;height:32px;font-size:.85rem}
+.rf-mod.closed{padding-bottom:6px}
+/* eau */
+.rf-wwrap{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center}
+.rf-wring{width:130px;height:130px}.rf-wring .trk{fill:none;stroke-width:12;opacity:.16}.rf-wring .val{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.rf-wbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rf-wbtns .rf-steprow{grid-column:1/-1;margin-top:0;grid-template-columns:minmax(0,1fr) auto}
+/* séance en direct */
+.rf-live .rf-el{font-size:1.5rem;color:var(--accent)}
+.rf-rec{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.rf-note{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--muted);margin-top:8px}
+.rf-note textarea{font-size:16px;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.rf-tctl{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.rf-tctl button,.rf-pbox button{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--glass-line);background:var(--glass);color:var(--fg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font:600 .82rem var(--body)}
+.rf-paused{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:60}
+.rf-pbox{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+/* profil */
+.rf-dot{font-size:.75rem;padding:3px 8px;border-radius:999px;background:var(--sunk)}.rf-dot.ok{color:var(--good)}.rf-dot.ko{color:var(--warn)}
+.rf-sync .meta{display:block;margin:4px 0}
+/* fenêtres flottantes en verre */
+.pxm-box{background:var(--glass)!important;-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--glass-line)}
+@media (prefers-reduced-motion:reduce){.rf-ring .val,.rf-wring .val,.btn{transition:none!important}}
+
+/* ===================== iPad et Mac : barre latérale + colonnes ===================== */
+@media (min-width:900px){
+  nav.tabs{position:fixed!important;left:16px!important;top:16px!important;bottom:16px!important;right:auto!important;width:200px!important;height:auto!important;transform:none!important;border-radius:20px!important;display:flex!important;flex-direction:column}
+  nav.tabs .in{display:flex!important;flex-direction:column!important;gap:4px;padding:72px 10px 10px!important;height:100%;width:100%;align-items:stretch!important;justify-content:flex-start!important}
+  nav.tabs .tab{flex-direction:row!important;justify-content:flex-start!important;gap:10px;padding:10px 12px!important;border-radius:12px!important;width:100%!important;max-width:none!important;font-size:.92rem!important}
+  nav.tabs .tab img{width:22px!important;height:22px!important;margin:0!important}
+  nav.tabs::before{content:"3D2Y";position:absolute;top:24px;left:24px;font:400 1.5rem "Anton",var(--display);letter-spacing:.04em;color:var(--fg)}
+  #scroller{padding-left:232px!important}
+  #scroller .wrap{max-width:1180px!important}
+  .rf-paused{left:calc(50% + 116px);bottom:24px}
+}
+@media (min-width:1100px){
+  #app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  #app>*{grid-column:1/-1;margin:0!important}
+  #app>section.card{grid-column:auto}
+  #app>.rf-rings,#app>.rf-live,#app>.rf-more,#app>.rf-mcats,#app>.useg,#app>.rf-statbar,#app>.pxlsess,#app>.notice{grid-column:1/-1}
+  .rf-chart svg{height:160px}
+}
+.card h2{text-transform:none!important;letter-spacing:-.01em!important;color:var(--fg)!important;font-size:1rem!important}
+.rf-act .rf-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.rf-act .rf-kpis b{font-size:1rem;white-space:nowrap}
+.rf-mrow{grid-template-columns:118px minmax(0,1fr) auto}.rf-mrow .n{font-size:.92rem}
+.rf-mtitle select{width:auto;min-width:0}
+.pxcmini{display:flex;flex-direction:column;gap:2px;margin:6px 0}
+@media (min-width:900px){.brand h1{visibility:hidden}}
+.rf-seg button{padding-left:10px!important;padding-right:10px!important;font-size:.86rem!important}
+.rf-kpis b{overflow-wrap:anywhere}
+.card .rf-kpis:has(> div:nth-child(5)) b{font-size:.98rem}
+.obprog{height:6px;border-radius:4px;background:var(--sunk);overflow:hidden;margin-bottom:4px}.obprog i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
 .obgrid{display:grid;gap:8px}.obgrid.two{grid-template-columns:1fr 1fr}.obgrid.three{grid-template-columns:repeat(3,1fr)}.obgrid.four{grid-template-columns:repeat(4,1fr)}
 .obopt{display:grid;gap:2px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);font:inherit}
 .obgrid.two .obopt,.obgrid.three .obopt,.obgrid.four .obopt{text-align:center}
@@ -813,7 +958,7 @@ html{font-synthesis-weight:none}
 <nav class="tabs" aria-label="Sections"><div class="in">
   <button class="tab" data-tab="accueil"><img src="icons/i-home.webp" alt="">Accueil</button>
   <button class="tab" data-tab="jour"><img src="icons/i-notes.webp" alt="">Suivi</button>
-  <button class="tab" data-tab="seance"><img src="icons/i-dumbbell.webp" alt="">Entraînement</button>
+  <button class="tab" data-tab="seance"><img src="icons/i-dumbbell.webp" alt="">Sport</button>
   <button class="tab" data-tab="profil"><img src="icons/i-muscle.webp" alt="">Profil</button>
 </div></nav>
 <div id="scroller"><div class="wrap">
@@ -6711,6 +6856,447 @@ pxAddLib("curl-inverse-poulie", "Curl inversé à la poulie basse", "bi_n", "bic
 // ton « V squat » déjà saisi comme exercice personnalisé compte désormais pour les bons muscles
 if (!AT_EX["x-v-squat"]) AT_EX["x-v-squat"] = AT_PAT.quad;
 
+/* =====================================================================
+   3D2Y — REFONTE (décembre 2026)
+   Couche d'interface au-dessus de l'existant : aucune donnée migrée,
+   aucun calcul modifié, toutes les vues existantes restent accessibles.
+   Nouveau stockage additif : collection "prefs" (préférences d'affichage).
+   ===================================================================== */
+if (!EXTRA_COLLS.includes("prefs")) EXTRA_COLLS.push("prefs");
+const RF = { ring: "", mealOpen: {}, editItem: "", measOpen: "", statPer: "30", statFrom: "", statTo: "", statAdd: false, scEdit: false, tip: {}, rest: null, noteOpen: false };
+const rfSafe = (f, d = "") => { try { return f() } catch (e) { console.warn("3D2Y", e); return d } };
+function rfPrefs(){ return (state.prefs && state.prefs.ui) || {} }
+async function rfSetPref(patch){ const p = Object.assign({}, rfPrefs(), patch, { updated: Date.now() }); if (!state.prefs) state.prefs = {}; await putDoc("prefs", "ui", p); render() }
+const RF_COL = { kcal: "var(--c-kcal)", prot: "var(--c-prot)", act: "var(--c-act)", h2o: "var(--c-h2o)" };
+
+/* ---------- export complet : ajoute toutes les collections à l'export et aux sauvegardes ---------- */
+(function(){ const _ad = allData; allData = function(){ const o = _ad(); EXTRA_COLLS.filter(c => !["offcache", "backups", "photos"].includes(c)).forEach(c => { if (!(("coll_" + c) in o)) o["coll_" + c] = state[c] || {} }); o.coll_settings = state.settings || {}; return o } })();
+/* ---------- sauvegarde intégrale unique avant la refonte ---------- */
+(function(){ const R = "avant refonte complète (décembre 2026)"; let n = 0;
+  const t = setInterval(() => { n++; if (n > 180) { clearInterval(t); return }
+    if (state.status !== "ready" || !state.loaded || !state.loaded.backups) return; clearInterval(t);
+    if (Object.values(state.backups || {}).some(b => b && b.reason === R)) return;
+    if (!Object.keys(state.days || {}).length && !Object.keys(state.sessions || {}).length) return;
+    makeBackup(R) }, 1000) })();
+
+/* ---------- thème : sombre par défaut, clair au choix ---------- */
+function rfApplyTheme(){ const t = rfPrefs().theme || "dark"; const r = document.documentElement;
+  if (t === "auto") { r.removeAttribute("data-theme") } else r.setAttribute("data-theme", t) }
+setInterval(() => rfSafe(rfApplyTheme), 1500); rfApplyTheme();
+
+/* ---------- graphiques : courbe et barres, valeur + date au toucher ---------- */
+function rfFmtDate(k){ return rfSafe(() => fmtShort.format(parseKey(k)), k) }
+function rfChart(pts, o = {}){
+  pts = (pts || []).filter(p => p && p.v != null && !isNaN(p.v));
+  if (!pts.length) return `<p class="meta rf-empty">${esc(o.empty || "Pas encore de données sur cette période.")}</p>`;
+  const id = "c" + Math.random().toString(36).slice(2, 8), W = 320, H = o.h || 120, pad = 6;
+  const vals = pts.map(p => p.v).concat(o.goal != null ? [o.goal] : []);
+  let mn = o.zero ? 0 : Math.min(...vals), mx = Math.max(...vals); if (mx === mn) { mx += 1; mn -= o.zero ? 0 : 1 }
+  const y = v => H - pad - (v - mn) / (mx - mn) * (H - pad * 2), u = o.unit || "", f = v => fmt(v, o.dec != null ? o.dec : (Math.abs(v) < 20 ? 1 : 0));
+  const col = o.color || "var(--accent)";
+  let body = "";
+  if (o.type === "bar") { const bw = W / pts.length;
+    body = pts.map((p, i) => `<rect x="${(i * bw + bw * .15).toFixed(1)}" y="${y(Math.max(p.v, mn)).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${Math.max(1, H - pad - y(Math.max(p.v, mn))).toFixed(1)}" rx="2" fill="${col}" data-tip="${esc(rfFmtDate(p.k) + " · " + f(p.v) + " " + u)}" data-tipc="${id}"/>`).join("");
+  } else { const step = pts.length > 1 ? W / (pts.length - 1) : 0, X = i => pts.length > 1 ? i * step : W / 2;
+    body = `<polyline points="${pts.map((p, i) => X(i).toFixed(1) + "," + y(p.v).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` +
+      pts.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${pts.length > 40 ? 2 : 3.2}" fill="${col}"/><rect x="${(X(i) - Math.max(step, 8) / 2).toFixed(1)}" y="0" width="${Math.max(step, 8).toFixed(1)}" height="${H}" fill="transparent" data-tip="${esc(rfFmtDate(p.k) + " · " + f(p.v) + " " + u)}" data-tipc="${id}"/>`).join("");
+  }
+  const goal = o.goal != null ? `<line x1="0" x2="${W}" y1="${y(o.goal).toFixed(1)}" y2="${y(o.goal).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1" vector-effect="non-scaling-stroke"/>` : "";
+  const last = pts[pts.length - 1];
+  return `<div class="rf-chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.aria || "Graphique")}">${goal}${body}</svg>
+    <div class="rf-axis meta"><span>${rfFmtDate(pts[0].k)}</span><span class="rf-tip" id="${id}">${o.goal != null ? "Objectif " + f(o.goal) + " " + u + " · " : ""}Touchez un point</span><span>${rfFmtDate(last.k)}</span></div></div>`;
+}
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-tip]"); if (!t) return; const el = document.getElementById(t.getAttribute("data-tipc")); if (el) { el.textContent = t.getAttribute("data-tip"); el.classList.add("on") } }, true);
+function rfDays(n, end){ end = end || todayKey(); const out = []; for (let i = n - 1; i >= 0; i--) out.push(addDays(end, -i)); return out }
+function rfPeriodDays(per){
+  if (per === "custom" && RF.statFrom && RF.statTo && RF.statFrom <= RF.statTo) { const out = []; let k = RF.statFrom; while (k <= RF.statTo && out.length < 800) { out.push(k); k = addDays(k, 1) } return out }
+  const n = per === "7" ? 7 : per === "90" ? 90 : per === "365" ? 365 : per === "all" ? Math.max(7, Math.round((parseKey(todayKey()) - parseKey(START)) / 864e5) + 1) : 30;
+  return rfDays(n);
+}
+
+/* =====================================================================
+   ACCUEIL
+   ===================================================================== */
+function rfHydra(k){ return rfSafe(() => pxdDay(k).hydra, (num(day(k).glasses) || 0) * 250) }
+function rfRingData(k){
+  const d = day(k), E = rfSafe(() => energy(k), {}), eaten = E.eaten, prot = num(d.prot), st = num(d.steps), ml = rfHydra(k), gt = glassTarget(k) * 250;
+  return [
+    { id: "kcal", n: "Calories", v: eaten, goal: T.kcalMax, unit: "kcal", txt: eaten != null ? Math.round(eaten).toLocaleString("fr-FR") : "–", gtxt: T.kcalMax.toLocaleString("fr-FR"), go: "jour" },
+    { id: "prot", n: "Protéines", v: prot, goal: T.prot, unit: "g", txt: prot != null ? fmt(prot, 0) : "–", gtxt: T.prot, go: "jour" },
+    { id: "act", n: "Activité", v: st, goal: T.steps, unit: "pas", txt: st != null ? st.toLocaleString("fr-FR") : "–", gtxt: T.steps.toLocaleString("fr-FR"), go: "activite" },
+    { id: "h2o", n: "Hydratation", v: ml ? ml / 1000 : null, goal: gt / 1000, unit: "L", txt: ml ? fmt(ml / 1000, 1) : "–", gtxt: fmt(gt / 1000, 1), go: "eau" }
+  ];
+}
+function rfRingsHTML(){
+  const k = state.sel, R = rfRingData(k), t = todayKey(), future = k > t, sel = RF.ring;
+  const C = 140, cx = C / 2, rs = [62, 50, 38, 26], sw = 9;
+  const rings = R.map((r, i) => { const rad = rs[i], L = 2 * Math.PI * rad, p = r.v != null && r.goal ? r.v / r.goal : 0, pc = Math.min(1, p), over = p > 1 ? Math.min(1, p - 1) : 0;
+    const dim = sel && sel !== r.id ? " dim" : "", big = sel === r.id ? " big" : "";
+    return `<g class="rf-ring${dim}${big}" data-rfring="${r.id}"><circle cx="${cx}" cy="${cx}" r="${rad}" class="trk" style="stroke:${RF_COL[r.id]}" stroke-width="${sw}"/>
+      <circle cx="${cx}" cy="${cx}" r="${rad}" class="val" style="stroke:${RF_COL[r.id]};stroke-dasharray:${L.toFixed(1)};stroke-dashoffset:${(L * (1 - pc)).toFixed(1)}" stroke-width="${sw}" transform="rotate(-90 ${cx} ${cx})"/>
+      ${over ? `<circle cx="${cx}" cy="${cx}" r="${rad}" class="ovr" style="stroke-dasharray:${L.toFixed(1)};stroke-dashoffset:${(L * (1 - over)).toFixed(1)}" stroke-width="${sw}" transform="rotate(-90 ${cx} ${cx})"/>` : ""}</g>` }).join("");
+  const S = R.find(r => r.id === sel);
+  const center = S ? `<text x="${cx}" y="${cx - 2}" text-anchor="middle" class="rf-cv">${esc(String(S.txt))}</text><text x="${cx}" y="${cx + 12}" text-anchor="middle" class="rf-cu">${esc(S.unit)}</text>` : "";
+  const legend = R.map(r => { const p = r.v != null && r.goal ? Math.round(r.v / r.goal * 100) : null, st = r.v == null ? "" : p >= 100 ? (p > 110 && r.id === "kcal" ? " · dépassé" : " ✓") : "";
+    return `<button class="rf-leg${sel === r.id ? " on" : ""}" data-rfring="${r.id}"><i style="background:${RF_COL[r.id]}"></i><span class="n">${r.n}</span><span class="v num">${esc(String(r.txt))}<span class="g"> / ${esc(String(r.gtxt))} ${r.unit}</span></span><span class="p num">${p != null ? p + " %" : "–"}${st}</span></button>` }).join("");
+  const note = future ? "Journée à venir" : k < t ? "Journée passée · " + rfFmtDate(k) : "";
+  return `<section class="card rf-rings"><div class="rf-rwrap"><svg viewBox="0 0 ${C} ${C}" class="rf-rsvg" role="img" aria-label="Anneaux du jour : calories, protéines, activité, hydratation">${rings}${center}</svg><div class="rf-legend">${legend}</div></div>
+    ${S ? `<div class="rf-ringgo"><span class="meta">${esc(S.n)} : ${S.v == null ? "aucune donnée saisie" : esc(String(S.txt)) + " / " + esc(String(S.gtxt)) + " " + S.unit}</span><button class="btn ghost sm" data-rfgo="${S.go}">Ouvrir ›</button></div>` : ""}
+    ${note ? `<span class="meta rf-daynote">${note}</span>` : ""}</section>`;
+}
+function rfActivityHTML(){
+  const k = state.sel, d = day(k), st = num(d.steps), E = rfSafe(() => energy(k), { lines: [] });
+  const sa = rfSafe(() => actsOf(k), []), da = d.acts || [];
+  let dist = 0, min = 0; const names = [];
+  sa.forEach(a => { const g = rfSafe(() => cdef(a).g, ""); if (["run", "walk", "bike"].includes(g) && num(a.dist)) dist += num(a.dist); if (a.dur) min += a.dur / 60; names.push(rfSafe(() => cname(a), a.t)) });
+  da.forEach(a => { min += num(a.min) || 0; names.push(a.n) });
+  const s = sess(k); if (s && s.done && s.type) { const m = rfSafe(() => sessionMinutes(k, s.type), 0); if (m) min += m; names.unshift("Séance " + (PROGRAM[s.type] ? PROGRAM[s.type].name : "")) }
+  const act = (E.sport || 0) + (E.stepsIn != null ? E.neat : 0);
+  return `<section class="card rf-act"><div class="rf-h"><h2>Activité</h2><button class="linkbtn" data-rfgo="activite">Détail ›</button></div>
+    <div class="rf-kpis"><div><span class="lbl">Pas</span><b class="num" style="color:var(--c-act)">${st != null ? st.toLocaleString("fr-FR") : "–"}</b></div>
+      <div><span class="lbl">Distance</span><b class="num">${dist ? fmt(dist, 1) + " km" : "–"}</b></div>
+      <div><span class="lbl">Actives · estim.</span><b class="num">${act ? Math.round(act) + " kcal" : "–"}</b></div>
+      <div><span class="lbl">Durée</span><b class="num">${min ? Math.round(min) + " min" : "–"}</b></div></div>
+    ${names.length ? `<span class="meta">${names.map(esc).join(" · ")}</span>` : `<span class="meta">Aucune activité enregistrée.</span>`}
+    <div class="rf-steprow"><input id="pxl-steps" type="number" inputmode="numeric" min="0" step="100" placeholder="Saisir les pas" value="${st != null ? st : ""}" aria-label="Nombre de pas"><button class="btn ghost" data-pxlsteps="1">OK</button></div></section>`;
+}
+const RF_MEALS = [["pdj", "Petit-déjeuner"], ["dej", "Déjeuner"], ["col", "Collation"], ["din", "Dîner"]];
+function rfMealCat(m){ if (m.cat && RF_MEALS.some(x => x[0] === m.cat)) return m.cat; const t = m.t || ""; if (!t) return "col"; if (t < "10:30") return "pdj"; if (t < "15:00") return "dej"; if (t < "18:30") return "col"; return "din" }
+const RF_SC = { meal: ["+ Repas", 'data-quickmeal="1"'], water: ["+ 25 cl d'eau", 'data-rfwater="250"'], drink: ["+ Boisson", 'data-pxhdrink="1"'], weight: ["Poids", 'data-rfgo="corps"'], activity: ["+ Activité", 'data-rfgo="activite"'], session: ["Séance", 'data-rfgo="seance"'], steps: ["Pas", 'data-rfgo="activite"'] };
+const RF_SC_DEF = ["meal", "water", "weight", "activity", "session"];
+function rfMealsHTML(){
+  const d = day(state.sel), ms = d.meals || [], sc = rfPrefs().shortcuts || RF_SC_DEF;
+  const rows = RF_MEALS.map(([c, n]) => { const L = ms.filter(m => rfMealCat(m) === c), kc = L.reduce((a, m) => a + (num(m.kcal) || 0), 0), pr = L.reduce((a, m) => a + (num(m.prot) || 0), 0);
+    return `<button class="rf-mrow" data-rfmeal="${c}"><span class="n">${n}</span><span class="meta">${L.length ? L.map(m => esc(m.label)).join(", ") : "—"}</span><span class="num v">${L.length ? Math.round(kc) + " kcal · " + Math.round(pr) + " g" : ""}</span></button>` }).join("");
+  const chips = RF.scEdit ? Object.entries(RF_SC).map(([id, [l]]) => `<button class="chip${sc.includes(id) ? " on" : ""}" data-rfsc="${id}">${l}</button>`).join("") + `<button class="chip" data-rfscdone="1">Terminé</button>`
+    : sc.filter(id => RF_SC[id]).map(id => `<button class="chip" ${RF_SC[id][1]}>${RF_SC[id][0]}</button>`).join("") + `<button class="chip ghostchip" data-rfscedit="1" aria-label="Choisir les raccourcis">✎</button>`;
+  return `<section class="card rf-meals"><div class="rf-h"><h2>Repas</h2><button class="linkbtn" data-rfgo="jour">Nutrition ›</button></div>${rows}<div class="chips rf-sc">${chips}</div></section>`;
+}
+function rfWeightHTML(){
+  const k = state.sel, keys = Object.keys(state.days).filter(x => x <= k && num(state.days[x].weight) != null).sort(), lk = keys[keys.length - 1];
+  const w = lk ? num(state.days[lk].weight) : null, a7 = lk ? rollingAvg(lk) : null, a7p = lk ? rollingAvg(addDays(lk, -7)) : null, ev = a7 != null && a7p != null ? a7 - a7p : null;
+  return `<section class="card rf-weight" data-rfgo="corps"><div class="rf-h"><h2>Poids et objectif</h2><span class="linkbtn">Corps ›</span></div>
+    <div class="rf-kpis"><div><span class="lbl">Dernier</span><b class="num">${w != null ? fmt(w) + " kg" : "–"}</b><span class="meta">${lk ? rfFmtDate(lk) : "aucune pesée"}</span></div>
+    <div><span class="lbl">Moy. 7 j</span><b class="num">${a7 != null ? fmt(a7) : "–"}</b><span class="meta">${ev != null ? (ev > 0 ? "+" : "") + fmt(ev, 1) + " kg / 7 j" : ""}</span></div>
+    <div><span class="lbl">Objectif</span><b class="num">${fmt(GOAL, GOAL % 1 ? 1 : 0)} kg</b><span class="meta">${a7 != null ? (a7 - GOAL > 0 ? "encore " + fmt(a7 - GOAL, 1) + " kg" : "atteint") : ""}</span></div></div></section>`;
+}
+function rfHomeRank(el){
+  const c = el.classList, h = el.outerHTML;
+  if (c.contains("notice") || (el.querySelector && el.querySelector(".notice") && !c.contains("card"))) return 0;
+  if (c.contains("rf-rings")) return 1; if (c.contains("rf-act")) return 2; if (c.contains("rf-meals")) return 3;
+  if (c.contains("sesscard")) return 4; if (c.contains("pxtoday")) return 5; if (c.contains("rf-weight")) return 6;
+  if (c.contains("pxlcoachday")) return 8; if (c.contains("pxchome")) return 9; return 7;
+}
+(function(){
+  const _va = viewAccueil;
+  viewAccueil = function(){
+    const h = _va();
+    try {
+      const tp = document.createElement("template"); tp.innerHTML = rfRingsHTML() + rfActivityHTML() + rfMealsHTML() + rfWeightHTML() + h;
+      const drop = el => { const c = el.classList, x = el.outerHTML;
+        if (c.contains("pxquick") || c.contains("pxlsteps") || c.contains("tiles")) return true;          // remplacés par anneaux, activité, raccourcis
+        if (x.indexOf("Poids · moyenne") >= 0) return true;                                                // remplacé par « Poids et objectif »
+        if (x.indexOf("data-quickmeal") >= 0 && x.indexOf("Nutrition") >= 0 && !c.contains("rf-meals")) return true; // remplacé par anneaux + repas
+        return false };
+      return [...tp.content.children].filter(el => !drop(el)).map((el, i) => ({ el, i, r: rfHomeRank(el) })).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.el.outerHTML).join("");
+    } catch (e) { console.warn(e); return h }
+  };
+})();
+
+/* =====================================================================
+   SUIVI : Nutrition · Corps · Hydratation · Activité · Statistiques
+   ===================================================================== */
+suiviHead = function(cur){
+  const m = { jour: "jour", journee: "jour", suivihist: "jour", nutriplan: "jour" }[cur] || cur;
+  return `<div class="useg wide rf-seg" role="tablist">${[["jour", "Nutrition"], ["corps", "Corps"], ["eau", "Eau"], ["activite", "Activité"], ["stats", "Stats"]].map(([t, l]) => `<button role="tab" class="${m === t ? "on" : ""}" data-goto="${t}">${l}</button>`).join("")}</div>`;
+};
+Object.assign(NAV_GROUP, { corps: "jour", eau: "jour", activite: "jour", stats: "jour" });
+/* --- Nutrition --- */
+function rfNutriHeadHTML(){
+  const k = state.sel, d = day(k), ms = d.meals || [], E = rfSafe(() => energy(k), {}), eaten = E.eaten;
+  let gl = 0, li = 0, fi = 0, hg = 0, hl = 0; ms.forEach(m => { if (num(m.gl) != null) { gl += num(m.gl); hg = 1 } if (num(m.li) != null) { li += num(m.li); hl = 1 } if (num(m.fi) != null) fi += num(m.fi) });
+  const rest = eaten != null ? T.kcalMax - eaten : null, prot = num(d.prot);
+  return `<section class="card rf-nhead"><div class="rf-kpis k3"><div><span class="lbl">Consommé</span><b class="num" style="color:var(--c-kcal)">${eaten != null ? Math.round(eaten).toLocaleString("fr-FR") : "–"}</b><span class="meta">objectif ${T.kcalMin}–${T.kcalMax}</span></div>
+    <div><span class="lbl">${rest != null && rest < 0 ? "Dépassement" : "Restant"}</span><b class="num">${rest != null ? Math.abs(Math.round(rest)).toLocaleString("fr-FR") : "–"}</b><span class="meta">kcal</span></div>
+    <div><span class="lbl">Déficit estimé</span><b class="num">${eaten != null && E.total ? (eaten - E.total <= 0 ? "−" : "+") + Math.abs(Math.round(eaten - E.total)).toLocaleString("fr-FR") : "–"}</b><span class="meta">dépense ${E.total ? E.total.toLocaleString("fr-FR") : "–"}</span></div></div>
+    <div class="rf-macros"><span><i style="background:var(--c-prot)"></i>Protéines <b class="num">${prot != null ? fmt(prot, 0) : "–"}</b> / ${T.prot} g</span><span><i style="background:var(--c-carb)"></i>Glucides <b class="num">${hg ? fmt(gl, 0) : "–"}</b> g</span><span><i style="background:var(--c-fat)"></i>Lipides <b class="num">${hl ? fmt(li, 0) : "–"}</b> g</span>${fi ? `<span>Fibres <b class="num">${fmt(fi, 0)}</b> g</span>` : ""}</div>
+    <div class="row"><button class="btn" data-quickmeal="1">+ Ajouter un aliment</button><button class="btn ghost" data-goto="journee">Bilan énergétique</button><button class="btn ghost" data-goto="nutriplan">Plan repas</button><button class="btn ghost" data-goto="suivihist">Historique</button></div></section>`;
+}
+function rfMealCatsHTML(){
+  const d = day(state.sel), ms = d.meals || [];
+  return `<section class="card rf-mcats"><h2>Repas du jour</h2>${RF_MEALS.map(([c, n]) => { const L = ms.filter(m => rfMealCat(m) === c), kc = L.reduce((a, m) => a + (num(m.kcal) || 0), 0), open = RF.mealOpen[c];
+    return `<div class="rf-cat${open ? " open" : ""}"><button class="rf-cathead" data-rfcat="${c}"><span class="n">${n}</span><span class="num meta">${L.length ? Math.round(kc) + " kcal" : "vide"}</span><span class="chev">${open ? "▾" : "▸"}</span></button>
+      ${open ? (L.length ? L.map(m => rfMealDetailHTML(m)).join("") : `<p class="meta">Aucun repas. <button class="linkbtn" data-quickmeal="1">Ajouter</button></p>`) : ""}</div>` }).join("")}</section>`;
+}
+function rfMealDetailHTML(m){
+  const f = v => v == null || v === "" ? "–" : fmt(num(v), 0);
+  const items = (m.items || []).map((it, i) => { const key = m.id + "|" + i, ed = RF.editItem === key;
+    return `<tr><td>${esc(it.n || "")}<div class="meta">${esc(it.q || "")}</div>${ed ? `<div class="rf-qedit"><input id="rf-q" type="text" inputmode="decimal" value="${it.g ? fmt(it.g, 0) : "1"}" aria-label="${it.g ? "Quantité en grammes" : "Multiplicateur"}"><span class="meta">${it.g ? "g" : "× portion"}</span><button class="btn sm" data-rfqok="${esc(key)}">OK</button></div>` : `<button class="linkbtn" data-rfqedit="${esc(key)}">Modifier la quantité</button>`}</td><td class="num">${f(it.kcal)}</td><td class="num">${f(it.prot)}</td><td class="num">${f(it.gl)}</td><td class="num">${f(it.li)}</td></tr>` }).join("");
+  return `<div class="rf-meal"><div class="rf-mtitle"><b>${esc(m.label || "Repas")}</b><span class="meta">${esc(m.t || "")}</span><select data-rfmcat="${esc(m.id)}" aria-label="Catégorie du repas">${RF_MEALS.map(([c, n]) => `<option value="${c}"${rfMealCat(m) === c ? " selected" : ""}>${n}</option>`).join("")}</select></div>
+    ${items ? `<div class="tablewrap"><table class="rf-t"><thead><tr><th>Aliment</th><th>kcal</th><th>P</th><th>G</th><th>L</th></tr></thead><tbody>${items}</tbody><tfoot><tr><td><b>Total</b></td><td class="num"><b>${f(m.kcal)}</b></td><td class="num"><b>${f(m.prot)}</b></td><td class="num">${f(m.gl)}</td><td class="num">${f(m.li)}</td></tr></tfoot></table></div>` : `<span class="meta num">${f(m.kcal)} kcal · ${f(m.prot)} g de protéines</span>`}
+    <div class="row"><button class="linkbtn" data-mealdup="${esc(m.id)}">${state.sel === todayKey() ? "Dupliquer" : "Copier aujourd'hui"}</button><button class="linkbtn" data-mealtpl="${esc(m.id)}">Mémoriser</button><button class="linkbtn danger" data-delmeal="${esc(m.id)}">Supprimer</button></div></div>`;
+}
+async function rfScaleItem(key, val){
+  const [mid, ii] = key.split("|"), k = state.sel, d = Object.assign({}, day(k)), meals = (d.meals || []).map(m => Object.assign({}, m)), m = meals.find(x => x.id === mid); if (!m) return;
+  const items = (m.items || []).map(x => Object.assign({}, x)), it = items[+ii]; if (!it) return;
+  const v = num(val); if (v == null || v <= 0) return;
+  const f = it.g ? v / it.g : v; if (!isFinite(f) || f <= 0 || f > 20) return;
+  const F = ["kcal", "prot", "gl", "li", "fi", "sug", "salt", "ags"], old = {};
+  F.forEach(x => { old[x] = num(it[x]); if (old[x] != null) it[x] = Math.round(old[x] * f * 10) / 10 });
+  if (it.g) { it.g = Math.round(v); it.q = Math.round(v) + " g" } else it.q = (it.q ? it.q + " " : "") + "×" + fmt(f, 2);
+  m.items = items;
+  const dk = (num(it.kcal) || 0) - (old.kcal || 0), dp = (num(it.prot) || 0) - (old.prot || 0);
+  m.kcal = Math.round((num(m.kcal) || 0) + dk); m.prot = Math.round((num(m.prot) || 0) + dp);
+  ["gl", "li", "fi", "sug", "salt"].forEach(x => { if (num(m[x]) != null && old[x] != null) m[x] = Math.round((num(m[x]) + (num(it[x]) - old[x])) * 10) / 10 });
+  d.meals = meals;
+  if (num(d.kcal) != null) d.kcal = String(Math.max(0, Math.round(num(d.kcal) + dk)));
+  if (num(d.prot) != null) d.prot = String(Math.max(0, Math.round(num(d.prot) + dp)));
+  d.updated = Date.now(); rfSafe(() => logChange("Quantité modifiée : " + (it.n || "aliment") + " (" + k + ")", old.kcal, it.kcal, "manuel"));
+  RF.editItem = ""; await save("days", k, d); render();
+}
+async function rfSetMealCat(mid, c){ const k = state.sel, d = Object.assign({}, day(k)); d.meals = (d.meals || []).map(m => m.id === mid ? Object.assign({}, m, { cat: c }) : m); d.updated = Date.now(); await save("days", k, d); render() }
+(function(){
+  const _vs = viewSuiviDay;
+  viewSuiviDay = function(){
+    const h = _vs();
+    try {
+      const tp = document.createElement("template"); tp.innerHTML = h;
+      const kids = [...tp.content.children].filter(el => !el.classList.contains("pxlenergy") && !el.classList.contains("pxlmeals"));
+      const isRepas = el => { const h2 = el.querySelector && el.querySelector("h2"); return h2 && h2.textContent.trim().toLowerCase() === "repas" };
+      const repas = kids.find(isRepas);
+      if (repas) { repas.querySelectorAll(".meal").forEach(x => x.remove()); const h2 = repas.querySelector("h2"); if (h2) h2.lastChild.textContent = "Ajouter un repas"; repas.classList.add("rf-addmeal") }
+      const rest = kids.filter(el => el !== repas).map(el => el.outerHTML).join("");
+      return rfNutriHeadHTML() + (repas ? repas.outerHTML : "") + rfMealCatsHTML() + `<details class="card rf-more"><summary>Saisie détaillée, habitudes, boissons et bilan du matin</summary>${rest}</details>`;
+    } catch (e) { console.warn(e); return h }
+  };
+})();
+/* --- Corps --- */
+const RF_MEAS = [["taille", "Tour de taille"], ["poitrine", "Tour de poitrine"], ["epaules", "Épaules"], ["brasG", "Bras gauche"], ["brasD", "Bras droit"], ["avbrasG", "Avant-bras gauche"], ["avbrasD", "Avant-bras droit"], ["hanches", "Hanches"], ["cuisseG", "Cuisse gauche"], ["cuisseD", "Cuisse droite"], ["molletG", "Mollet gauche"], ["molletD", "Mollet droit"], ["bras", "Tour de bras (ancien champ)"], ["cuisse", "Tour de cuisse (ancien champ)"]];
+function rfMeasSeries(f){ return Object.keys(state.measures || {}).sort().map(k => ({ k, v: num((state.measures[k] || {})[f]) })).filter(p => p.v != null) }
+function viewCorps(){
+  const per = RF.corpsPer || "30", days = rfPeriodDays(per), k = state.sel;
+  const wpts = days.map(x => ({ k: x, v: num(day(x).weight) })).filter(p => p.v != null);
+  const keys = Object.keys(state.days).filter(x => num(state.days[x].weight) != null).sort(), lk = keys[keys.length - 1], w = lk ? num(state.days[lk].weight) : null;
+  const a7 = lk ? rollingAvg(lk) : null, a7p = lk ? rollingAvg(addDays(lk, -7)) : null;
+  const lastBody = Object.values(state.bodychecks || {}).sort((a, b) => String(b.date).localeCompare(a.date))[0];
+  const rows = RF_MEAS.map(([f, n]) => { const S = rfMeasSeries(f); if (!S.length && /ancien/.test(n)) return "";
+    const c = S[S.length - 1], p = S[S.length - 2], open = RF.measOpen === f;
+    return `<div class="rf-meas${open ? " open" : ""}"><button class="rf-mrow" data-rfmeas="${f}"><span class="n">${n}</span><span class="num v">${c ? fmt(c.v, 1) + " cm" : "–"}</span><span class="meta num">${c && p ? (c.v - p.v > 0 ? "+" : "") + fmt(c.v - p.v, 1) : ""}${c ? " · " + rfFmtDate(c.k) : ""}</span></button>
+      ${open ? `<div class="rf-mdet">${rfChart(S, { unit: "cm", aria: n })}<div class="tablewrap"><table class="rf-t"><thead><tr><th>Date</th><th>cm</th><th></th></tr></thead><tbody>${S.slice().reverse().map(x => `<tr><td>${rfFmtDate(x.k)}</td><td><input class="rf-min" type="text" inputmode="decimal" value="${fmt(x.v, 1)}" data-rfmedit="${f}|${x.k}" aria-label="${esc(n)} le ${rfFmtDate(x.k)}"></td><td><button class="linkbtn danger" data-rfmdel="${f}|${x.k}">${RF.arm === f + "|" + x.k ? "Confirmer la suppression" : "Supprimer"}</button></td></tr>`).join("")}</tbody></table></div></div>` : ""}</div>` }).join("");
+  return `${suiviHead("corps")}<section class="card"><div class="rf-h"><h2>Poids</h2><span class="meta">${lk ? "dernière pesée " + rfFmtDate(lk) : "aucune pesée"}</span></div>
+    <div class="rf-kpis k3"><div><span class="lbl">Actuel</span><b class="num">${w != null ? fmt(w) : "–"}</b><span class="meta">kg</span></div><div><span class="lbl">Objectif</span><b class="num">${fmt(GOAL, GOAL % 1 ? 1 : 0)}</b><span class="meta">${a7 != null ? (a7 > GOAL ? "−" + fmt(a7 - GOAL, 1) + " kg à faire" : "atteint") : ""}</span></div><div><span class="lbl">7 jours</span><b class="num">${a7 != null && a7p != null ? (a7 - a7p > 0 ? "+" : "") + fmt(a7 - a7p, 1) : "–"}</b><span class="meta">moyenne glissante</span></div></div>
+    <div class="chips rf-per">${[["7", "7 j"], ["30", "30 j"], ["90", "90 j"], ["365", "1 an"], ["all", "Tout"]].map(([v, l]) => `<button class="chip${per === v ? " on" : ""}" data-rfcper="${v}">${l}</button>`).join("")}</div>
+    ${rfChart(wpts, { unit: "kg", goal: GOAL, aria: "Courbe du poids" })}
+    <div class="rf-steprow"><input id="rf-w" type="text" inputmode="decimal" placeholder="Poids du ${rfFmtDate(k)} (kg)" value="${num(day(k).weight) != null ? fmt(num(day(k).weight)) : ""}" aria-label="Poids"><button class="btn" data-rfwsave="1">Enregistrer</button></div>
+    ${lastBody ? `<span class="meta">Masse grasse estimée ${fmt(lastBody.bf)} % (${rfFmtDate(lastBody.date)}) — estimation, pas une mesure.</span>` : ""}</section>
+    <section class="card"><div class="rf-h"><h2>Mensurations</h2><span class="meta">en cm</span></div>
+    <details class="rf-mquick"><summary class="btn ghost">Saisir des mesures (${rfFmtDate(k)})</summary><div class="rf-mgrid">${RF_MEAS.filter(([, n]) => !/ancien/.test(n)).map(([f, n]) => `<label>${n}<input type="text" inputmode="decimal" data-rfmq="${f}" value="${num(((state.measures || {})[k] || {})[f]) != null ? fmt(num(state.measures[k][f]), 1) : ""}"></label>`).join("")}</div><button class="btn wide" data-rfmqsave="1">Enregistrer les mesures saisies</button><span class="meta">Remplis seulement ce que tu as mesuré.</span></details>
+    ${rows}</section>
+    <section class="card"><div class="pmenu"><button class="prow" data-goto="profil" data-psub="lab"><span><b>Composition, tests et analyses</b><span class="meta">Laboratoire physique existant</span></span><span class="chev">›</span></button></div></section>`;
+}
+async function rfSaveMeasures(pairs, k){
+  const cur = Object.assign({}, (state.measures || {})[k] || {}); let n = 0;
+  pairs.forEach(([f, v]) => { const x = num(v); if (v === "" || v == null) return; if (x == null || x <= 0 || x > 300) return; if (num(cur[f]) !== x) { rfSafe(() => logChange("Mensuration " + f + " (" + k + ")", cur[f], x, "manuel")); cur[f] = String(x); n++ } });
+  if (!n) return 0; cur.updated = Date.now(); await putDoc("measures", k, cur); return n;
+}
+/* --- Hydratation --- */
+function viewEau(){
+  const k = state.sel, s = rfSafe(() => pxdDay(k), { water: 0, hydra: 0, ml: 0 }), goal = glassTarget(k) * 250, ml = s.hydra, p = Math.min(1, ml / goal), L = 2 * Math.PI * 52;
+  const items = (day(k).drinks || []).slice().reverse();
+  return `${suiviHead("eau")}<section class="card rf-water"><div class="rf-wwrap"><svg viewBox="0 0 120 120" class="rf-wring" role="img" aria-label="Hydratation ${fmt(ml / 1000, 2)} litres sur ${fmt(goal / 1000, 1)}"><circle cx="60" cy="60" r="52" class="trk" style="stroke:var(--c-h2o)"/><circle cx="60" cy="60" r="52" class="val" style="stroke:var(--c-h2o);stroke-dasharray:${L.toFixed(1)};stroke-dashoffset:${(L * (1 - p)).toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" class="rf-cv">${fmt(ml / 1000, 2)}</text><text x="60" y="74" text-anchor="middle" class="rf-cu">/ ${fmt(goal / 1000, 1)} L</text></svg>
+      <div class="rf-wbtns">${[150, 250, 330, 500].map(v => `<button class="btn ghost" data-rfwater="${v}">+ ${v} ml</button>`).join("")}<div class="rf-steprow"><input id="rf-wml" type="number" inputmode="numeric" placeholder="ml" aria-label="Quantité d'eau en ml"><button class="btn" data-rfwatercustom="1">Ajouter</button></div></div></div>
+    <span class="meta">Eau ${fmt(s.water / 1000, 2)} L + autres boissons ${fmt(s.ml / 1000, 2)} L. Compteur de verres (25 cl) : ${num(day(k).glasses) || 0}.</span>
+    <div class="row"><button class="btn ghost sm" data-step="glasses" data-d="-1">− 1 verre</button><button class="btn ghost sm" data-step="glasses" data-d="1">+ 1 verre</button></div></section>
+    ${rfSafe(() => drinksCardHTML(k))}`;
+}
+/* --- Activité --- */
+function viewActivite(){
+  const k = state.sel, d = day(k), sa = rfSafe(() => actsOf(k), []), da = d.acts || [], st = num(d.steps);
+  const list = sa.map(a => `<div class="pxl-exr"><span>${esc(rfSafe(() => cname(a), a.t))}<span class="meta"> · séance</span></span><span class="meta num">${esc(rfSafe(() => cSummary(a), ""))}${a.hr ? " · FC " + a.hr : ""}${a.notes ? " · " + esc(a.notes) : ""}</span></div>`).join("") + da.map(a => `<div class="pxl-exr"><span>${esc(a.n)}</span><span class="meta num">${a.min} min · ~${Math.round((a.met - 1) * (weightAt(k) || 80) * a.min / 60)} kcal estimées</span></div>`).join("");
+  const hist = rfDays(30, k).reverse().map(x => { const dd = day(x), s2 = sess(x), n = (dd.acts || []).length + ((s2 && s2.acts) || []).length, stp = num(dd.steps); if (!n && stp == null && !(s2 && s2.done)) return "";
+    return `<button class="pxl-exr rf-hrow" data-rfday="${x}"><span>${rfFmtDate(x)}</span><span class="meta num">${stp != null ? stp.toLocaleString("fr-FR") + " pas" : ""}${s2 && s2.done ? " · séance" : ""}${n ? " · " + n + " activité" + (n > 1 ? "s" : "") : ""}</span></button>` }).join("");
+  return `${suiviHead("activite")}<section class="card"><div class="rf-h"><h2>Aujourd'hui</h2><span class="meta">${rfFmtDate(k)}</span></div>
+    <div class="rf-steprow"><input id="pxl-steps" type="number" inputmode="numeric" min="0" step="100" placeholder="Pas" value="${st != null ? st : ""}" aria-label="Nombre de pas"><button class="btn" data-pxlsteps="1">Enregistrer les pas</button></div>
+    ${list || `<p class="meta">Aucune activité enregistrée ce jour.</p>`}
+    <div class="row"><button class="btn ghost" data-rfgocat="cardio">+ Course, vélo, marche, cardio</button><button class="btn ghost" data-rfgocat="sport">+ Padel, foot, autre sport</button><button class="btn ghost" data-goto="journee">+ Activité du quotidien</button></div>
+    <span class="meta">Seules les valeurs saisies ou mesurées sont affichées ; les calories d'activité sont des estimations (MET).</span></section>
+    <section class="card"><h2>30 derniers jours</h2>${hist || `<p class="meta">Pas encore d'historique.</p>`}</section>`;
+}
+/* --- Statistiques : tableau de bord modulaire --- */
+const RF_MODS = {
+  poids: ["Corps", "Poids", D => rfChart(D.map(k => ({ k, v: num(day(k).weight) })), { unit: "kg", goal: GOAL, aria: "Poids" })],
+  taille: ["Corps", "Tour de taille", D => rfChart(rfMeasSeries("taille").filter(p => p.k >= D[0] && p.k <= D[D.length - 1]), { unit: "cm", aria: "Tour de taille" })],
+  mesures: ["Corps", "Mensurations (début → fin)", D => { const r = RF_MEAS.map(([f, n]) => { const S = rfMeasSeries(f).filter(p => p.k >= D[0] && p.k <= D[D.length - 1]); return S.length ? `<tr><td>${n}</td><td class="num">${fmt(S[0].v, 1)}</td><td class="num">${fmt(S[S.length - 1].v, 1)}</td><td class="num">${(S[S.length - 1].v - S[0].v > 0 ? "+" : "") + fmt(S[S.length - 1].v - S[0].v, 1)}</td></tr>` : "" }).join(""); return r ? `<table class="rf-t"><thead><tr><th></th><th>Début</th><th>Fin</th><th>Δ</th></tr></thead><tbody>${r}</tbody></table>` : `<p class="meta rf-empty">Aucune mensuration sur la période.</p>` }],
+  objectif: ["Corps", "Progression vers l'objectif", () => { const lk = Object.keys(state.days).filter(x => num(state.days[x].weight) != null).sort().pop(), a = lk ? rollingAvg(lk) : null, span = START_WEIGHT - GOAL, p = a != null && span ? Math.max(0, Math.min(100, (START_WEIGHT - a) / span * 100)) : null; return p == null ? `<p class="meta rf-empty">Pas de pesée.</p>` : `<div class="bar"><i style="width:${p}%"></i></div><span class="meta">${Math.round(p)} % du chemin : ${fmt(START_WEIGHT, 1)} → ${fmt(a, 1)} kg, objectif ${fmt(GOAL, 1)} kg.</span>` }],
+  kcal: ["Nutrition", "Calories par jour", D => { const P = D.map(k => ({ k, v: rfSafe(() => energy(k).eaten, null) })); const a = avg(P.map(p => p.v)); return rfChart(P, { type: "bar", zero: true, unit: "kcal", goal: T.kcalMax, color: "var(--c-kcal)", aria: "Calories" }) + `<span class="meta">Moyenne ${a != null ? Math.round(a) + " kcal" : "–"} sur les jours saisis.</span>` }],
+  prot: ["Nutrition", "Protéines par jour", D => { const P = D.map(k => ({ k, v: num(day(k).prot) })); const a = avg(P.map(p => p.v)); return rfChart(P, { type: "bar", zero: true, unit: "g", goal: T.prot, color: "var(--c-prot)", aria: "Protéines" }) + `<span class="meta">Moyenne ${a != null ? Math.round(a) + " g" : "–"}.</span>` }],
+  macros: ["Nutrition", "Glucides, lipides et répartition", D => { let p = 0, g = 0, l = 0, n = 0; D.forEach(k => { const ms = day(k).meals || []; if (!ms.some(m => num(m.gl) != null)) return; n++; ms.forEach(m => { p += num(m.prot) || 0; g += num(m.gl) || 0; l += num(m.li) || 0 }) }); if (!n) return `<p class="meta rf-empty">Glucides et lipides renseignés sur aucun jour de la période.</p>`; const kp = p * 4, kg = g * 4, kl = l * 9, t = kp + kg + kl || 1; return `<div class="rf-split"><i style="width:${kp / t * 100}%;background:var(--c-prot)"></i><i style="width:${kg / t * 100}%;background:var(--c-carb)"></i><i style="width:${kl / t * 100}%;background:var(--c-fat)"></i></div><span class="meta">Sur ${n} jour${n > 1 ? "s" : ""} complets : protéines ${Math.round(p / n)} g (${Math.round(kp / t * 100)} %), glucides ${Math.round(g / n)} g (${Math.round(kg / t * 100)} %), lipides ${Math.round(l / n)} g (${Math.round(kl / t * 100)} %) par jour. Calcul 4/4/9 kcal par gramme.</span>` }],
+  regul: ["Nutrition", "Régularité alimentaire", D => { const n = D.filter(k => (day(k).meals || []).length).length; return `<b class="num rf-big">${n} / ${D.length}</b><span class="meta"> jours avec au moins un repas saisi.</span>` }],
+  seances: ["Performance", "Séances terminées", D => { const n = D.filter(k => { const s = sess(k); return s && s.done }).length; const wk = {}; D.forEach(k => { const s = sess(k); if (s && s.done) { const w = addDays(k, -((parseKey(k).getDay() + 6) % 7)); wk[w] = (wk[w] || 0) + 1 } }); return `<b class="num rf-big">${n}</b><span class="meta"> séances sur la période.</span>` + rfChart(Object.keys(wk).sort().map(k => ({ k, v: wk[k] })), { type: "bar", zero: true, unit: "séances", aria: "Séances par semaine", empty: "Aucune séance terminée." }) }],
+  volume: ["Performance", "Volume d'entraînement (kg × rép.)", D => rfChart(D.map(k => { const s = sess(k); if (!s || !s.done) return { k, v: null }; let v = 0; Object.values(s.ex || {}).forEach(c => (c && c.sets || []).forEach(x => v += (num(x.kg) || 0) * (num(x.r) || 0))); return { k, v: v || null } }), { type: "bar", zero: true, unit: "kg", aria: "Volume", empty: "Aucune série avec charge sur la période." })],
+  charges: ["Performance", "Progression des charges", D => { const best = {}; D.forEach(k => { const s = sess(k); if (!s) return; Object.entries(s.ex || {}).forEach(([id, c]) => { if (!c) return; const kg = Math.max(0, ...((c.sets || []).map(x => num(x.kg) || 0))); if (!kg) return; const e = rfSafe(() => effId(id, c), id); (best[e] = best[e] || []).push({ k, v: kg }) }) }); const rows = Object.entries(best).filter(([, L]) => L.length > 1).map(([e, L]) => [e, L[0].v, L[L.length - 1].v, Math.max(...L.map(x => x.v))]).sort((a, b) => (b[2] - b[1]) - (a[2] - a[1])).slice(0, 8); return rows.length ? `<table class="rf-t"><thead><tr><th>Exercice</th><th>Début</th><th>Fin</th><th>Max</th></tr></thead><tbody>${rows.map(([e, a, b, m]) => `<tr><td>${esc(rfSafe(() => exInfo(e).n, e))}</td><td class="num">${fmt(a, 1)}</td><td class="num">${fmt(b, 1)}</td><td class="num">${fmt(m, 1)}</td></tr>`).join("")}</tbody></table>` : `<p class="meta rf-empty">Il faut au moins deux séances avec charge sur le même exercice.</p>` }],
+  records: ["Performance", "Records personnels", () => `<p class="meta">Calculés sur toutes tes séances.</p><button class="btn ghost" data-goto="records">Voir les records ›</button>`],
+  muscles: ["Performance", "Répartition musculaire (séries)", D => { const g = {}; D.forEach(k => { const s = sess(k); if (!s || !s.done) return; Object.entries(s.ex || {}).forEach(([id, c]) => { if (!c) return; const n = (c.sets || []).filter(x => x && (x.r || x.kg)).length; if (!n) return; const M = rfSafe(() => exMuscles(effId(id, c)).p, []); M.forEach(m => g[m] = (g[m] || 0) + n) }) }); const E = Object.entries(g).sort((a, b) => b[1] - a[1]); const mx = E.length ? E[0][1] : 1; return E.length ? E.map(([m, n]) => `<div class="rf-hbar"><span>${esc(m)}</span><span class="bar"><i style="width:${n / mx * 100}%"></i></span><span class="num meta">${n}</span></div>`).join("") : `<p class="meta rf-empty">Aucune série sur la période.</p>` }],
+  eau: ["Habitudes", "Hydratation (L)", D => rfChart(D.map(k => { const h = rfHydra(k); return { k, v: h ? h / 1000 : null } }), { type: "bar", zero: true, unit: "L", goal: T.glasses * .25, color: "var(--c-h2o)", aria: "Hydratation" })],
+  pas: ["Habitudes", "Pas", D => rfChart(D.map(k => ({ k, v: num(day(k).steps) })), { type: "bar", zero: true, unit: "pas", goal: T.steps, color: "var(--c-act)", aria: "Pas" })],
+  activites: ["Habitudes", "Minutes d'activité", D => rfChart(D.map(k => { let m = 0; (day(k).acts || []).forEach(a => m += num(a.min) || 0); rfSafe(() => actsOf(k), []).forEach(a => m += (a.dur || 0) / 60); const s = sess(k); if (s && s.done && s.type) m += rfSafe(() => sessionMinutes(k, s.type), 0) || 0; return { k, v: m || null } }), { type: "bar", zero: true, unit: "min", color: "var(--c-act)", aria: "Activité" })],
+  objectifs: ["Habitudes", "Objectifs quotidiens atteints", D => { const c = { kcal: 0, prot: 0, pas: 0, eau: 0 }; let n = 0; D.forEach(k => { const d = day(k), E = rfSafe(() => energy(k).eaten, null); if (!d.updated) return; n++; if (E != null && E >= T.kcalMin && E <= T.kcalMax) c.kcal++; if (num(d.prot) >= T.prot) c.prot++; if (num(d.steps) >= T.steps) c.pas++; if (rfHydra(k) >= glassTarget(k) * 250) c.eau++ }); return n ? `<div class="rf-kpis">${[["Calories", c.kcal, "var(--c-kcal)"], ["Protéines", c.prot, "var(--c-prot)"], ["Pas", c.pas, "var(--c-act)"], ["Eau", c.eau, "var(--c-h2o)"]].map(([l, v, col]) => `<div><span class="lbl">${l}</span><b class="num" style="color:${col}">${v}/${n}</b></div>`).join("")}</div><span class="meta">Jours où l'objectif est atteint, sur ${n} jours saisis.</span>` : `<p class="meta rf-empty">Aucun jour saisi.</p>` }]
+};
+const RF_MODS_DEF = ["poids", "kcal", "prot", "seances", "eau", "pas", "objectifs"];
+function viewStats(){
+  const P = rfPrefs(), mods = (P.stats || RF_MODS_DEF.map(id => ({ id }))).filter(m => RF_MODS[m.id]), per = RF.statPer, D = rfPeriodDays(per);
+  const cards = mods.map((m, i) => { const [cat, ttl, fn] = RF_MODS[m.id];
+    return `<section class="card rf-mod${m.closed ? " closed" : ""}"><div class="rf-h"><button class="rf-mtog" data-rfmtog="${m.id}"><span class="lbl">${cat}</span><h2>${ttl}</h2></button><span class="rf-mctl"><button class="ib" data-rfmup="${i}" aria-label="Monter">↑</button><button class="ib" data-rfmdown="${i}" aria-label="Descendre">↓</button><button class="ib" data-rfmrm="${m.id}" aria-label="Retirer de l'affichage">✕</button></span></div>${m.closed ? "" : rfSafe(() => fn(D), `<p class="meta">Calcul impossible.</p>`)}</section>` }).join("");
+  const hidden = Object.keys(RF_MODS).filter(id => !mods.some(m => m.id === id));
+  return `${suiviHead("stats")}<section class="card rf-statbar"><div class="chips">${[["7", "7 j"], ["30", "30 j"], ["90", "3 mois"], ["365", "1 an"], ["custom", "Période…"]].map(([v, l]) => `<button class="chip${per === v ? " on" : ""}" data-rfsper="${v}">${l}</button>`).join("")}</div>
+    ${per === "custom" ? `<div class="rf-steprow"><input type="date" id="rf-sfrom" value="${RF.statFrom || addDays(todayKey(), -30)}" aria-label="Du"><input type="date" id="rf-sto" value="${RF.statTo || todayKey()}" aria-label="Au"><button class="btn sm" data-rfsapply="1">OK</button></div>` : ""}
+    <span class="meta">${rfFmtDate(D[0])} → ${rfFmtDate(D[D.length - 1])} · calculé sur tes données réelles</span></section>
+    ${cards || `<p class="meta rf-empty card">Aucun module affiché.</p>`}
+    <section class="card"><button class="btn ghost wide" data-rfmadd="1">＋ Ajouter un module</button>${RF.statAdd ? `<div class="chips">${hidden.length ? hidden.map(id => `<button class="chip" data-rfmaddid="${id}">${RF_MODS[id][0]} · ${RF_MODS[id][1]}</button>`).join("") : `<span class="meta">Tous les modules sont affichés.</span>`}</div>` : ""}</section>`;
+}
+async function rfModsSet(fn){ const P = rfPrefs(), mods = (P.stats || RF_MODS_DEF.map(id => ({ id }))).map(m => Object.assign({}, m)); fn(mods); await rfSetPref({ stats: mods }) }
+PX_VIEWS.corps = () => viewCorps();
+PX_VIEWS.eau = () => viewEau();
+PX_VIEWS.activite = () => viewActivite();
+PX_VIEWS.stats = () => viewStats();
+
+/* =====================================================================
+   SPORT
+   ===================================================================== */
+(function(){ const _th = trainHead;
+  trainHead = function(cur){
+    const main = [["seance", "Séance"], ["messeances", "Mes séances"], ["atlas", "Atlas"], ["exos", "Exercices"]];
+    const more = PXL_MORE.filter(x => !main.some(m => m[0] === x[0]));
+    const inMore = more.find(x => x[0] === cur);
+    return `<div class="useg wide rf-seg" role="tablist">${main.map(([t, l]) => `<button role="tab" class="${cur === t ? "on" : ""}" data-goto="${t}"${t === "seance" ? ' data-pxlsum="1"' : ""}>${l}</button>`).join("")}<button role="tab" class="${inMore || cur === "trainplus" ? "on" : ""}" data-goto="trainplus">${inMore ? esc(inMore[1].split(" ")[0]) : "Plus"}</button></div>`;
+  } })();
+/* en-tête du mode séance en direct + chrono de repos manuel */
+function rfLiveHeadHTML(){
+  const k = state.sel, s = sess(k); if (!s || !s.startedAt || s.done) return "";
+  const P = PROGRAM[s.type] || {}, ids = (P.ex || []).map(e => e.id).concat((s.extra || []).map(e => e.id));
+  let done = 0, sets = 0, total = 0; ids.forEach(id => { const c = (s.ex || {})[id]; if (c && c.skip) return; const n = (c && c.n) || ((P.ex || []).find(e => e.id === id) || {}).sets || 3; total += +n || 3; const S = ((c && c.sets) || []).filter(x => x && (x.r || x.kg)).length; sets += S; if (S && S >= (+n || 3)) done++ });
+  const pct = total ? Math.min(100, sets / total * 100) : 0;
+  return `<section class="card rf-live"><div class="rf-h"><div><span class="lbl">En cours</span><h2>${esc(P.name || "Séance")}</h2></div><b class="num rf-el" data-rfel="${s.startedAt}">${rfElapsed(s.startedAt)}</b></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><span class="meta">${done}/${ids.length} exercices · ${sets}/${total} séries</span>
+    <div class="row">${[60, 90, 120, 180].map(v => `<button class="btn ghost sm" data-rest="${v}" data-restlabel="Repos">Repos ${v >= 120 ? v / 60 + " min" : v + " s"}</button>`).join("")}</div></section>`;
+}
+function rfElapsed(t){ const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
+setInterval(() => document.querySelectorAll("[data-rfel]").forEach(el => el.textContent = rfElapsed(+el.dataset.rfel)), 1000);
+/* résumé de fin de séance enrichi : muscles, records, note */
+function rfEndSummaryHTML(){
+  const k = state.sel, s = sess(k); if (!s || !s.done) return "";
+  const M = {}, rec = [];
+  Object.entries(s.ex || {}).forEach(([id, c]) => { if (!c) return; const S = (c.sets || []).filter(x => x && (x.r || x.kg)); if (!S.length) return; const e = rfSafe(() => effId(id, c), id);
+    rfSafe(() => exMuscles(e).p, []).forEach(m => M[m] = 1);
+    const best = Math.max(0, ...S.map(x => num(x.kg) || 0)); if (!best) return;
+    let prev = 0; Object.keys(state.sessions).filter(x => x < k).forEach(x => { const o = state.sessions[x]; Object.entries((o && o.ex) || {}).forEach(([i2, c2]) => { if (c2 && rfSafe(() => effId(i2, c2), i2) === e) (c2.sets || []).forEach(z => prev = Math.max(prev, num(z.kg) || 0)) }) });
+    if (prev && best > prev) rec.push(rfSafe(() => exInfo(e).n, e) + " : " + fmt(best, 1) + " kg (avant " + fmt(prev, 1) + ")") });
+  return `<section class="card rf-end"><h2>Fin de séance</h2>${Object.keys(M).length ? `<span class="meta">Muscles principaux : ${Object.keys(M).map(esc).join(", ")}</span>` : ""}
+    ${rec.length ? `<div class="rf-rec">${rec.map(r => `<span class="chip on">Record · ${esc(r)}</span>`).join("")}</div>` : `<span class="meta">Pas de nouveau record de charge cette fois.</span>`}
+    <label class="rf-note">Note<textarea id="rf-snote" rows="2" placeholder="Sensations, douleurs, contexte…">${esc(s.note || "")}</textarea></label><button class="btn ghost sm" data-rfsnote="1">Enregistrer la note</button></section>`;
+}
+(function(){
+  const _s = pxlSessSummaryHTML;
+  pxlSessSummaryHTML = function(){ return rfSafe(rfLiveHeadHTML) + _s() + rfSafe(rfEndSummaryHTML) };
+  const _v = viewSeance;
+  viewSeance = function(){ const h = _v(); return PXL.sessOpen ? h.replace('<button class="linkbtn backlink" data-pxsclose="1">‹ Résumé et muscles</button>', '<button class="linkbtn backlink" data-pxsclose="1">‹ Résumé et muscles</button>' + rfSafe(rfLiveHeadHTML)) : h };
+})();
+/* chrono : contrôles pause, reprise, réinitialisation, passer */
+function rfTimerCtl(){
+  const bar = document.getElementById("timerbar"); if (!bar || bar.hidden) { const c = document.getElementById("rf-tctl"); if (c) c.remove(); return }
+  if (!document.getElementById("rf-tctl")) bar.insertAdjacentHTML("afterbegin", `<div id="rf-tctl" class="rf-tctl"><button data-rftpause="1" aria-label="Pause">Pause</button><button data-rftreset="1" aria-label="Réinitialiser">↺</button><button data-tstop="1" aria-label="Passer">Passer</button></div>`);
+  const b = document.querySelector("[data-rftpause]"); if (b) b.textContent = RF.rest ? "Reprendre" : "Pause";
+}
+/* chrono en pause : barre dédiée (le minuteur d'origine est arrêté, le temps restant est gardé) */
+function rfPausedBar(){ let el = document.getElementById("rf-paused");
+  if (!RF.rest) { if (el) el.remove(); return }
+  const h = `<div class="rf-pbox"><span class="num"><b>${Math.floor(RF.rest.left / 60)}:${String(RF.rest.left % 60).padStart(2, "0")}</b> repos en pause</span><button data-rftpause="1">Reprendre</button><button data-rftreset="1">↺</button><button data-rftstop="1">Passer</button></div>`;
+  if (!el) { document.body.insertAdjacentHTML("beforeend", `<div id="rf-paused" class="rf-paused" role="timer">${h}</div>`) } else el.innerHTML = h }
+setInterval(() => rfSafe(rfTimerCtl), 500);
+
+/* =====================================================================
+   PROFIL
+   ===================================================================== */
+function rfSyncHTML(){
+  const web = !!window.WA_CONFIG, online = navigator.onLine;
+  const b = Object.values(state.backups || {}).sort((x, y) => (y.ts || 0) - (x.ts || 0))[0];
+  const st = state.status === "ready" ? (online ? "Connecté" : "Hors connexion") : state.status === "error" ? "Erreur de connexion" : "Connexion en cours…";
+  return `<section class="card rf-sync"><div class="rf-h"><h2>Synchronisation et sauvegardes</h2><span class="rf-dot ${state.status === "ready" && online ? "ok" : "ko"}">${st}</span></div>
+    <span class="meta">${web ? "Version publique : données enregistrées sur ce téléphone puis envoyées sur ton compte anonyme (Supabase). Les autres appareils ne voient pas ces données." : "Version privée : données enregistrées dans ton compte Claude, retrouvées sur iPhone, iPad et Mac dès que tu ouvres l'appli connecté à Claude. Hors connexion, l'enregistrement n'est pas garanti."}</span>
+    <span class="meta">Dernière sauvegarde : ${b ? new Date(b.ts).toLocaleString("fr-FR") + (b.reason ? " · " + esc(b.reason) : "") : "aucune"}</span>
+    <div class="row"><button class="btn ghost" data-psub="reglages">Sauvegarder, exporter, restaurer ›</button></div></section>`;
+}
+function rfPersoHTML(){
+  const P = rfPrefs(), th = P.theme || "dark";
+  return `<section class="card"><h2>Personnalisation</h2><span class="lbl">Apparence</span><div class="chips">${[["dark", "Sombre"], ["light", "Clair"], ["auto", "Comme l'appareil"]].map(([v, l]) => `<button class="chip${th === v ? " on" : ""}" data-rftheme="${v}">${l}</button>`).join("")}</div>
+    <span class="lbl">Raccourcis de l'accueil</span><div class="chips">${Object.entries(RF_SC).map(([id, [l]]) => `<button class="chip${(P.shortcuts || RF_SC_DEF).includes(id) ? " on" : ""}" data-rfsc="${id}">${l}</button>`).join("")}</div>
+    <span class="lbl">Unités</span><span class="meta">kg, km, cm et litres. Les autres unités ne sont pas disponibles pour l'instant.</span>
+    <span class="meta">La couleur verte 3D2Y est fixe. Modules de statistiques : Suivi › Stats.</span></section>`;
+}
+(function(){
+  const _vp = viewProfil;
+  viewProfil = function(){
+    const h = _vp(); if (state.psub) return h;
+    try {
+      const tp = document.createElement("template"); tp.innerHTML = h; const els = [...tp.content.children];
+      const goals = `<section class="card"><h2>Mes objectifs</h2><div class="rf-kpis"><div><span class="lbl">Poids</span><b class="num">${fmt(GOAL, GOAL % 1 ? 1 : 0)} kg</b></div><div><span class="lbl">Calories</span><b class="num" style="color:var(--c-kcal)">${T.kcalMin}–${T.kcalMax}</b></div><div><span class="lbl">Protéines</span><b class="num" style="color:var(--c-prot)">${T.prot} g</b></div><div><span class="lbl">Pas</span><b class="num" style="color:var(--c-act)">${T.steps.toLocaleString("fr-FR")}</b></div><div><span class="lbl">Eau</span><b class="num" style="color:var(--c-h2o)">${fmt(T.glasses * .25, 1)}–${fmt(T.glassesTrain * .25, 1)} L</b></div></div>
+        <div class="row"><button class="btn ghost" data-psub="plan">Modifier mes objectifs et mon plan ›</button></div><span class="meta">Toute modification proposée par le coach reste à valider manuellement.</span></section>`;
+      const out = []; els.forEach((el, i) => { out.push(el.outerHTML); if (i === 1) out.push(goals + rfPersoHTML()) });
+      return out.join("") + rfSyncHTML();
+    } catch (e) { console.warn(e); return h }
+  };
+})();
+
+/* =====================================================================
+   ÉVÉNEMENTS
+   ===================================================================== */
+document.addEventListener("click", async e => {
+  const t = e.target.closest && e.target.closest("[data-rfring],[data-rfgo],[data-rfwater],[data-rfwatercustom],[data-rfsc],[data-rfscedit],[data-rfscdone],[data-rfmeal],[data-rfcat],[data-rfqedit],[data-rfqok],[data-rfmeas],[data-rfmdel],[data-rfmqsave],[data-rfwsave],[data-rfcper],[data-rfsper],[data-rfsapply],[data-rfmtog],[data-rfmup],[data-rfmdown],[data-rfmrm],[data-rfmadd],[data-rfmaddid],[data-rfgocat],[data-rfday],[data-rfsnote],[data-rftheme],[data-rftpause],[data-rftreset],[data-rftstop]");
+  if (!t) return; const d = t.dataset;
+  if (d.rfsc && !RF.scEdit && !t.closest(".card.rf-meals") && state.tab !== "profil") return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const go = tab => { state.tab = tab; render(); toTop() };
+  if (d.rfring) { RF.ring = RF.ring === d.rfring ? "" : d.rfring; render(); return }
+  if (d.rfgo) { if (d.rfgo === "seance") PXL.wantSum = true; go(d.rfgo); return }
+  if (d.rfwater) { await pxdAdd(pxdFromPreset(PXD_PRESETS.find(p => p.k === "eau"), +d.rfwater)); return }
+  if (d.rfwatercustom) { const v = num((document.getElementById("rf-wml") || {}).value || ""); if (v > 0 && v <= 3000) await pxdAdd(pxdFromPreset(PXD_PRESETS.find(p => p.k === "eau"), Math.round(v))); return }
+  if (d.rfscedit) { RF.scEdit = true; render(); return }
+  if (d.rfscdone) { RF.scEdit = false; render(); return }
+  if (d.rfsc) { const L = (rfPrefs().shortcuts || RF_SC_DEF).slice(), i = L.indexOf(d.rfsc); if (i >= 0) L.splice(i, 1); else L.push(d.rfsc); await rfSetPref({ shortcuts: L }); return }
+  if (d.rfmeal) { RF.mealOpen = { [d.rfmeal]: true }; go("jour"); return }
+  if (d.rfcat) { RF.mealOpen[d.rfcat] = !RF.mealOpen[d.rfcat]; render(); return }
+  if (d.rfqedit) { RF.editItem = d.rfqedit; render(); setTimeout(() => { const i = document.getElementById("rf-q"); if (i) { i.focus(); i.select() } }, 30); return }
+  if (d.rfqok) { await rfScaleItem(d.rfqok, (document.getElementById("rf-q") || {}).value); return }
+  if (d.rfmeas) { RF.measOpen = RF.measOpen === d.rfmeas ? "" : d.rfmeas; render(); return }
+  if (d.rfmdel) { if (RF.arm !== d.rfmdel) { RF.arm = d.rfmdel; render(); return } RF.arm = ""; const [f, k] = d.rfmdel.split("|"); const cur = Object.assign({}, state.measures[k] || {}); rfSafe(() => logChange("Mensuration supprimée " + f + " (" + k + ")", cur[f], null, "manuel")); delete cur[f]; cur.updated = Date.now(); await putDoc("measures", k, cur); render(); return }
+  if (d.rfmqsave) { const pairs = [...document.querySelectorAll("[data-rfmq]")].map(i => [i.dataset.rfmq, i.value.trim()]); const n = await rfSaveMeasures(pairs, state.sel); RF.msg = n ? n + " mesure(s) enregistrée(s)." : "Rien de nouveau à enregistrer."; render(); return }
+  if (d.rfwsave) { const v = num((document.getElementById("rf-w") || {}).value || ""); if (v != null && v > 25 && v < 400) { setDayField("weight", String(v)); render() } return }
+  if (d.rfcper) { RF.corpsPer = d.rfcper; render(); return }
+  if (d.rfsper) { RF.statPer = d.rfsper; render(); return }
+  if (d.rfsapply) { RF.statFrom = (document.getElementById("rf-sfrom") || {}).value || ""; RF.statTo = (document.getElementById("rf-sto") || {}).value || ""; render(); return }
+  if (d.rfmtog) { await rfModsSet(M => { const m = M.find(x => x.id === d.rfmtog); if (m) m.closed = !m.closed }); return }
+  if (d.rfmup) { await rfModsSet(M => { const i = +d.rfmup; if (i > 0) [M[i - 1], M[i]] = [M[i], M[i - 1]] }); return }
+  if (d.rfmdown) { await rfModsSet(M => { const i = +d.rfmdown; if (i < M.length - 1) [M[i + 1], M[i]] = [M[i], M[i + 1]] }); return }
+  if (d.rfmrm) { await rfModsSet(M => { const i = M.findIndex(x => x.id === d.rfmrm); if (i >= 0) M.splice(i, 1) }); return }
+  if (d.rfmadd) { RF.statAdd = !RF.statAdd; render(); return }
+  if (d.rfmaddid) { await rfModsSet(M => M.push({ id: d.rfmaddid })); return }
+  if (d.rfgocat) { PXL.sessOpen = true; state.sessCat = d.rfgocat; go("seance"); return }
+  if (d.rfday) { state.sel = d.rfday; render(); return }
+  if (d.rfsnote) { const k = state.sel, s = Object.assign({}, sess(k)); s.note = (document.getElementById("rf-snote") || {}).value || ""; s.updated = Date.now(); await save("sessions", k, s); render(); return }
+  if (d.rftheme) { await rfSetPref({ theme: d.rftheme }); rfApplyTheme(); return }
+  if (d.rftpause) { rfSafe(() => { if (RF.rest) { const r = RF.rest; RF.rest = null; startTimer(r.left, r.label) } else if (timer) { RF.rest = { left: Math.max(1, Math.round((timer.end - Date.now()) / 1000)), label: timer.label, dur: timer.dur }; stopTimer() } }); rfSafe(rfPausedBar); return }
+  if (d.rftstop) { RF.rest = null; rfSafe(rfPausedBar); return }
+  if (d.rftreset) { rfSafe(() => { const dur = timer ? timer.dur : RF.rest && RF.rest.dur, lb = timer ? timer.label : RF.rest && RF.rest.label; RF.rest = null; if (dur) startTimer(dur, lb) }); rfSafe(rfPausedBar); return }
+}, true);
+document.addEventListener("change", async e => {
+  const t = e.target; if (!t || !t.dataset) return;
+  if (t.dataset.rfmcat) { await rfSetMealCat(t.dataset.rfmcat, t.value); return }
+  if (t.dataset.rfmedit) { const [f, k] = t.dataset.rfmedit.split("|"); await rfSaveMeasures([[f, t.value.trim()]], k); render(); return }
+}, true);
+document.addEventListener("keydown", e => { if (e.key !== "Enter" || !e.target) return; const id = e.target.id; const map = { "rf-q": "[data-rfqok]", "rf-w": "[data-rfwsave]", "rf-wml": "[data-rfwatercustom]" }; if (map[id]) { e.preventDefault(); const b = document.querySelector(map[id]); if (b) b.click() } }, true);
+/* repos : plus de démarrage automatique (voir la modification de construction), le bouton « Repos » de chaque exercice le lance */
+window.__rf = { RF, prefs: rfPrefs, ring: rfRingData, mods: RF_MODS, scale: rfScaleItem, measures: rfSaveMeasures, period: rfPeriodDays };
+
 /* =====================  VERSION WEB : mise en route et compte  ===================== */
 window.WA_rerender = () => safeRender();
 /* ---------- mise en route personnalisée : objectifs, cibles, programme ---------- */
@@ -6828,8 +7414,8 @@ applyUserPlan();
 function obChoice(k, v, label, sub){ const on = onb.d[k] === v || (Array.isArray(onb.d[k]) && onb.d[k].includes(v));
   return `<button class="obopt ${on ? "on" : ""}" data-obset="${k}|${v}"><b>${label}</b>${sub ? `<span class="meta">${sub}</span>` : ""}</button>` }
 function viewOnboarding(){
-  if(!onb.d) onb.d = obDefaults();
-  const d = onb.d, st = onb.step, redo = !!(state.profile && state.profile.plan), N = 5;
+  if(!onb.d){ onb.d = obDefaults(); if(!(state.profile && state.profile.plan)) try { const sv = JSON.parse(localStorage.getItem("3d2y-onb") || "null"); if(sv && sv.d){ onb.d = Object.assign(onb.d, sv.d); onb.step = Math.max(0, Math.min(6, sv.step || 0)) } } catch(e) {} }
+  const d = onb.d, st = onb.step, redo = !!(state.profile && state.profile.plan), N = 7;
   const f = (id, l, v, ph, mode) => `<div class="field"><label for="${id}">${l}</label><input type="text" inputmode="${mode || "decimal"}" id="${id}" value="${v == null ? "" : esc(String(v).replace(".", ","))}" placeholder="${ph || ""}"></div>`;
   let body = "";
   if(st === 0) body = `<h2 class="ttl"><img class="ico" src="icons/i-muscle.webp" alt="">${redo ? "Mes objectifs et mon programme" : "Bienvenue"}</h2>
@@ -6854,7 +7440,14 @@ function viewOnboarding(){
     <div class="field"><label>Matériel</label><div class="obgrid">${obChoice("equip", "salle", "Salle de sport complète")}${obChoice("equip", "halteres", "Haltères seulement")}${obChoice("equip", "pdc", "Poids du corps")}</div></div>
     <div class="field"><label>Programme de musculation</label><div class="obgrid two">${obChoice("prog", "oui", "Oui, crée-le", "selon tes jours et ton matériel")}${obChoice("prog", "non", "Non merci", "je crée mes séances moi-même")}</div></div>
     <div class="field"><label>Ce que tu veux voir dans l'appli</label><div class="chips">${OB_MODS.map(([v, l]) => obTog("mods", v, l)).join("")}</div><span class="meta">Tout reste modifiable dans Profil → Mon profil sportif.</span></div>`;
-  if(st === 4){ const t = planTargets(d), pl = buildPlan(d); onb.preview = pl;
+  if(st === 4) body = `<h2>Mesures de départ <span class="meta">(facultatif)</span></h2>
+    <p class="meta" style="margin:0">En centimètres. Remplis seulement ce que tu connais : tu pourras compléter plus tard dans Suivi › Corps.</p>
+    <div class="fgrid">${[["taille", "Tour de taille"], ["poitrine", "Tour de poitrine"], ["hanches", "Hanches"], ["brasG", "Bras gauche"], ["brasD", "Bras droit"], ["cuisseG", "Cuisse gauche"], ["cuisseD", "Cuisse droite"]].map(([k, l]) => f("ob-m-" + k, l, (d.meas || {})[k], "cm")).join("")}</div>`;
+  if(st === 5 && !d.theme) d.theme = "dark";
+  if(st === 5) body = `<h2>Tes préférences</h2>
+    <div class="field"><label>Apparence</label><div class="obgrid three">${obChoice("theme", "dark", "Sombre")}${obChoice("theme", "light", "Clair")}${obChoice("theme", "auto", "Auto")}</div></div>
+    <span class="meta">Unités : kg, cm, km et litres. Tout reste modifiable dans Profil › Personnalisation.</span>`;
+  if(st === 6){ const t = planTargets(d), pl = buildPlan(d); onb.preview = pl;
     body = `<h2>Ton plan</h2>
     <div class="wodtarget"><b>${t.kcalMin}–${t.kcalMax} kcal et ${t.prot} g de protéines par jour · ${t.steps.toLocaleString("fr-FR")} pas</b>
       <span class="meta">Dépense estimée : environ ${t.tdee.toLocaleString("fr-FR")} kcal par jour (formule de Mifflin-St Jeor et ton niveau d'activité), ${t.note}. Protéines : ${String(t.protK).replace(".", ",")} g par kg${d.weight > 25 * (d.height / 100) ** 2 ? " de ton poids de référence (IMC 25)" : ""}, dans la fourchette usuelle de 1,6 à 2,2 g/kg pour progresser en musculation.${t.floored ? " Les calories sont remontées à un plancher de sécurité : ton objectif sera atteint plus lentement." : ""}${t.weeks ? ` À ce rythme : environ ${t.weeks} semaines pour atteindre ${fmt(d.goal)} kg, si tout se passe comme prévu.` : ""}</span>
@@ -6862,7 +7455,8 @@ function viewOnboarding(){
     ${pl.sessions.length ? "" : `<div class="obsess"><b>Pas de programme de musculation</b><span class="meta">Crée tes séances quand tu veux dans Entraînement → Mes séances, ou ajoute un programme prêt à l'emploi.</span></div>`}
     ${pl.sessions.map(s => `<div class="obsess"><b>${DOW_NAME[s.dow]} · ${esc(s.name)}</b><span class="meta">${s.ex.map(e => esc(e.n) + " " + e.t).join(" · ")}</span></div>`).join("")}
     <span class="meta">Chaque exercice est remplaçable pendant la séance, et tu peux créer d'autres séances à tout moment. ${d.level === "debutant" ? "Débutant : garde 2 à 3 répétitions en réserve les premières semaines et soigne la technique." : "Monte la charge quand tu atteins le haut de la fourchette de répétitions sur toutes les séries."}${d.obj === "gras" || d.obj === "endurance" ? " Ajoute du cardio dans l'onglet Activité (marche, course, vélo) : il est compté dans ta dépense." : ""}</span>`; }
-  const dots = `<div class="obdots">${Array.from({ length: N }, (_, i) => `<i class="${i === st ? "on" : i < st ? "done" : ""}"></i>`).join("")}</div>`;
+  const dots = `<div class="obprog" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${st + 1}"><i style="width:${(st + 1) / N * 100}%"></i></div><span class="meta">Étape ${st + 1} sur ${N}${st === 4 ? " · facultative" : ""}</span>`;
+  try { localStorage.setItem("3d2y-onb", JSON.stringify({ step: st, d })) } catch(e) {}
   return `<section class="card obcard">${dots}${body}
     ${onb.err ? `<span class="notice">${esc(onb.err)}</span>` : ""}
     <div class="row">${st > 0 ? `<button class="btn ghost" data-obstep="-1">Retour</button>` : redo ? `<button class="btn ghost" data-obcancel="1">Annuler</button>` : ""}<button class="btn wodgo" style="flex:1" ${st === N - 1 ? 'id="obGo"' : 'data-obstep="1"'}>${st === N - 1 ? (redo ? "Valider ce programme" : "Commencer") : "Continuer"}</button></div>
@@ -6871,6 +7465,7 @@ function viewOnboarding(){
 function readOnb(){
   const g = id => { const el = document.getElementById(id); return el ? el.value : null }, d = onb.d;
   if(g("ob-name") != null) d.name = g("ob-name").trim().slice(0, 30);
+  ["taille", "poitrine", "hanches", "brasG", "brasD", "cuisseG", "cuisseD"].forEach(k => { const v = g("ob-m-" + k); if(v != null){ d.meas = d.meas || {}; const x = num(v); if(x && x > 10 && x < 300) d.meas[k] = x; else delete d.meas[k] } });
   [["ob-age", "age"], ["ob-height", "height"], ["ob-weight", "weight"], ["ob-goal", "goal"]].forEach(([id, k]) => { const v = g(id); if(v != null) d[k] = num(v) });
 }
 function obValidate(){
@@ -6897,6 +7492,9 @@ async function saveOnb(){
   if(!P0.startDate) P.startDate = today;
   if(redo){ logChange("Objectif et programme", (P0.plan.sessions || []).map(s => s.name).join(", ") + " · " + P0.kcalMin + "–" + P0.kcalMax + " kcal · " + P0.prot + " g", pl.sessions.map(s => s.name).join(", ") + " · " + t.kcalMin + "–" + t.kcalMax + " kcal · " + t.prot + " g", "toi") }
   state.profile = P; applyProfile(); saveProfile();
+  if(d.meas && Object.keys(d.meas).length){ const m0 = Object.assign({}, (state.measures || {})[today] || {}); Object.entries(d.meas).forEach(([k, v]) => { if(m0[k] == null) m0[k] = String(v) }); m0.updated = Date.now(); await putDoc("measures", today, m0) }
+  if(d.theme) { try { await putDoc("prefs", "ui", Object.assign({}, (state.prefs && state.prefs.ui) || {}, { theme: d.theme, updated: Date.now() })) } catch(e) {} }
+  try { localStorage.removeItem("3d2y-onb") } catch(e) {}
   const cur = day(today); if(!num(cur.weight)) save("days", today, Object.assign({}, cur, { weight: String(d.weight).replace(".", ","), updated: Date.now() }));
   onb.force = false; onb.step = 0; onb.d = null; onb.err = ""; state.tab = "accueil"; render(); toTop();
 }
@@ -6925,7 +7523,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if(!t) return; const ds = t.dataset;
   if(ds.obset){ readOnb(); const [k, v] = ds.obset.split("|"); onb.d[k] = k === "dur" ? +v : v; onb.err = ""; render(); return }
   if(ds.obday != null){ readOnb(); const v = +ds.obday, a = onb.d.days; onb.d.days = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); render(); return }
-  if(ds.obstep){ readOnb(); if(+ds.obstep > 0){ const er = obValidate(); if(er){ onb.err = er; render(); return } } onb.err = ""; onb.step = Math.max(0, Math.min(4, onb.step + (+ds.obstep))); render(); toTop(); return }
+  if(ds.obstep){ readOnb(); if(+ds.obstep > 0){ const er = obValidate(); if(er){ onb.err = er; render(); return } } onb.err = ""; onb.step = Math.max(0, Math.min(6, onb.step + (+ds.obstep))); render(); toTop(); return }
   if(ds.obredo){ onb.force = true; onb.step = 0; onb.d = null; onb.err = ""; state.tab = "accueil"; render(); toTop(); return }
   if(ds.obcancel){ onb.force = false; onb.d = null; onb.step = 0; render(); return }
 });
@@ -7343,7 +7941,7 @@ app.addEventListener("click",e=>{
   if(t.dataset.setok){ const [slot,i,rest]=t.dataset.setok.split("|"), ins=["kg","r"].map(k=>document.getElementById(`s-${slot}-${i}-${k}`));
     let filled=false; ins.forEach(el=>{ if(el&&!el.disabled&&!el.value.trim()){ const ph=el.placeholder.replace(/\s/g,""); if(/^\d+([.,]\d+)?$/.test(ph)){ el.value=ph; el.dispatchEvent(new Event("input",{bubbles:true})); filled=true } } });
     const r=ins[1]; if(!r||!r.value.trim()){ if(r) r.focus(); return }
-    t.classList.add("on"); const n=document.querySelectorAll(`[data-setok^="${slot}|"]`).length; if(+i<n-1&&+rest>0) startTimer(+rest,"Repos"); return }
+    t.classList.add("on"); const n=document.querySelectorAll(`[data-setok^="${slot}|"]`).length; /* repos : lancé à la main (bouton Repos) */ return }
   if(t.dataset.exopen){ const o=state.exOpen=state.exOpen||{}; o[t.dataset.exopen]=!o[t.dataset.exopen]; render(); return }
   if(t.dataset.addwarm||t.dataset.delwarm){ const [slot,wi]=(t.dataset.addwarm||t.dataset.delwarm).split("|"), b=sessionBody(), ex=b.ex[slot]=b.ex[slot]||{sets:[]};
     if(!ex.alt){ const eid=effId(slot,ex); if(eid!==slot) ex.alt=eid }

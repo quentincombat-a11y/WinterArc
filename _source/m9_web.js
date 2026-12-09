@@ -115,8 +115,8 @@ applyUserPlan();
 function obChoice(k, v, label, sub){ const on = onb.d[k] === v || (Array.isArray(onb.d[k]) && onb.d[k].includes(v));
   return `<button class="obopt ${on ? "on" : ""}" data-obset="${k}|${v}"><b>${label}</b>${sub ? `<span class="meta">${sub}</span>` : ""}</button>` }
 function viewOnboarding(){
-  if(!onb.d) onb.d = obDefaults();
-  const d = onb.d, st = onb.step, redo = !!(state.profile && state.profile.plan), N = 5;
+  if(!onb.d){ onb.d = obDefaults(); if(!(state.profile && state.profile.plan)) try { const sv = JSON.parse(localStorage.getItem("3d2y-onb") || "null"); if(sv && sv.d){ onb.d = Object.assign(onb.d, sv.d); onb.step = Math.max(0, Math.min(6, sv.step || 0)) } } catch(e) {} }
+  const d = onb.d, st = onb.step, redo = !!(state.profile && state.profile.plan), N = 7;
   const f = (id, l, v, ph, mode) => `<div class="field"><label for="${id}">${l}</label><input type="text" inputmode="${mode || "decimal"}" id="${id}" value="${v == null ? "" : esc(String(v).replace(".", ","))}" placeholder="${ph || ""}"></div>`;
   let body = "";
   if(st === 0) body = `<h2 class="ttl"><img class="ico" src="icons/i-muscle.webp" alt="">${redo ? "Mes objectifs et mon programme" : "Bienvenue"}</h2>
@@ -141,7 +141,14 @@ function viewOnboarding(){
     <div class="field"><label>Matériel</label><div class="obgrid">${obChoice("equip", "salle", "Salle de sport complète")}${obChoice("equip", "halteres", "Haltères seulement")}${obChoice("equip", "pdc", "Poids du corps")}</div></div>
     <div class="field"><label>Programme de musculation</label><div class="obgrid two">${obChoice("prog", "oui", "Oui, crée-le", "selon tes jours et ton matériel")}${obChoice("prog", "non", "Non merci", "je crée mes séances moi-même")}</div></div>
     <div class="field"><label>Ce que tu veux voir dans l'appli</label><div class="chips">${OB_MODS.map(([v, l]) => obTog("mods", v, l)).join("")}</div><span class="meta">Tout reste modifiable dans Profil → Mon profil sportif.</span></div>`;
-  if(st === 4){ const t = planTargets(d), pl = buildPlan(d); onb.preview = pl;
+  if(st === 4) body = `<h2>Mesures de départ <span class="meta">(facultatif)</span></h2>
+    <p class="meta" style="margin:0">En centimètres. Remplis seulement ce que tu connais : tu pourras compléter plus tard dans Suivi › Corps.</p>
+    <div class="fgrid">${[["taille", "Tour de taille"], ["poitrine", "Tour de poitrine"], ["hanches", "Hanches"], ["brasG", "Bras gauche"], ["brasD", "Bras droit"], ["cuisseG", "Cuisse gauche"], ["cuisseD", "Cuisse droite"]].map(([k, l]) => f("ob-m-" + k, l, (d.meas || {})[k], "cm")).join("")}</div>`;
+  if(st === 5 && !d.theme) d.theme = "dark";
+  if(st === 5) body = `<h2>Tes préférences</h2>
+    <div class="field"><label>Apparence</label><div class="obgrid three">${obChoice("theme", "dark", "Sombre")}${obChoice("theme", "light", "Clair")}${obChoice("theme", "auto", "Auto")}</div></div>
+    <span class="meta">Unités : kg, cm, km et litres. Tout reste modifiable dans Profil › Personnalisation.</span>`;
+  if(st === 6){ const t = planTargets(d), pl = buildPlan(d); onb.preview = pl;
     body = `<h2>Ton plan</h2>
     <div class="wodtarget"><b>${t.kcalMin}–${t.kcalMax} kcal et ${t.prot} g de protéines par jour · ${t.steps.toLocaleString("fr-FR")} pas</b>
       <span class="meta">Dépense estimée : environ ${t.tdee.toLocaleString("fr-FR")} kcal par jour (formule de Mifflin-St Jeor et ton niveau d'activité), ${t.note}. Protéines : ${String(t.protK).replace(".", ",")} g par kg${d.weight > 25 * (d.height / 100) ** 2 ? " de ton poids de référence (IMC 25)" : ""}, dans la fourchette usuelle de 1,6 à 2,2 g/kg pour progresser en musculation.${t.floored ? " Les calories sont remontées à un plancher de sécurité : ton objectif sera atteint plus lentement." : ""}${t.weeks ? ` À ce rythme : environ ${t.weeks} semaines pour atteindre ${fmt(d.goal)} kg, si tout se passe comme prévu.` : ""}</span>
@@ -149,7 +156,8 @@ function viewOnboarding(){
     ${pl.sessions.length ? "" : `<div class="obsess"><b>Pas de programme de musculation</b><span class="meta">Crée tes séances quand tu veux dans Entraînement → Mes séances, ou ajoute un programme prêt à l'emploi.</span></div>`}
     ${pl.sessions.map(s => `<div class="obsess"><b>${DOW_NAME[s.dow]} · ${esc(s.name)}</b><span class="meta">${s.ex.map(e => esc(e.n) + " " + e.t).join(" · ")}</span></div>`).join("")}
     <span class="meta">Chaque exercice est remplaçable pendant la séance, et tu peux créer d'autres séances à tout moment. ${d.level === "debutant" ? "Débutant : garde 2 à 3 répétitions en réserve les premières semaines et soigne la technique." : "Monte la charge quand tu atteins le haut de la fourchette de répétitions sur toutes les séries."}${d.obj === "gras" || d.obj === "endurance" ? " Ajoute du cardio dans l'onglet Activité (marche, course, vélo) : il est compté dans ta dépense." : ""}</span>`; }
-  const dots = `<div class="obdots">${Array.from({ length: N }, (_, i) => `<i class="${i === st ? "on" : i < st ? "done" : ""}"></i>`).join("")}</div>`;
+  const dots = `<div class="obprog" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${st + 1}"><i style="width:${(st + 1) / N * 100}%"></i></div><span class="meta">Étape ${st + 1} sur ${N}${st === 4 ? " · facultative" : ""}</span>`;
+  try { localStorage.setItem("3d2y-onb", JSON.stringify({ step: st, d })) } catch(e) {}
   return `<section class="card obcard">${dots}${body}
     ${onb.err ? `<span class="notice">${esc(onb.err)}</span>` : ""}
     <div class="row">${st > 0 ? `<button class="btn ghost" data-obstep="-1">Retour</button>` : redo ? `<button class="btn ghost" data-obcancel="1">Annuler</button>` : ""}<button class="btn wodgo" style="flex:1" ${st === N - 1 ? 'id="obGo"' : 'data-obstep="1"'}>${st === N - 1 ? (redo ? "Valider ce programme" : "Commencer") : "Continuer"}</button></div>
@@ -158,6 +166,7 @@ function viewOnboarding(){
 function readOnb(){
   const g = id => { const el = document.getElementById(id); return el ? el.value : null }, d = onb.d;
   if(g("ob-name") != null) d.name = g("ob-name").trim().slice(0, 30);
+  ["taille", "poitrine", "hanches", "brasG", "brasD", "cuisseG", "cuisseD"].forEach(k => { const v = g("ob-m-" + k); if(v != null){ d.meas = d.meas || {}; const x = num(v); if(x && x > 10 && x < 300) d.meas[k] = x; else delete d.meas[k] } });
   [["ob-age", "age"], ["ob-height", "height"], ["ob-weight", "weight"], ["ob-goal", "goal"]].forEach(([id, k]) => { const v = g(id); if(v != null) d[k] = num(v) });
 }
 function obValidate(){
@@ -184,6 +193,9 @@ async function saveOnb(){
   if(!P0.startDate) P.startDate = today;
   if(redo){ logChange("Objectif et programme", (P0.plan.sessions || []).map(s => s.name).join(", ") + " · " + P0.kcalMin + "–" + P0.kcalMax + " kcal · " + P0.prot + " g", pl.sessions.map(s => s.name).join(", ") + " · " + t.kcalMin + "–" + t.kcalMax + " kcal · " + t.prot + " g", "toi") }
   state.profile = P; applyProfile(); saveProfile();
+  if(d.meas && Object.keys(d.meas).length){ const m0 = Object.assign({}, (state.measures || {})[today] || {}); Object.entries(d.meas).forEach(([k, v]) => { if(m0[k] == null) m0[k] = String(v) }); m0.updated = Date.now(); await putDoc("measures", today, m0) }
+  if(d.theme) { try { await putDoc("prefs", "ui", Object.assign({}, (state.prefs && state.prefs.ui) || {}, { theme: d.theme, updated: Date.now() })) } catch(e) {} }
+  try { localStorage.removeItem("3d2y-onb") } catch(e) {}
   const cur = day(today); if(!num(cur.weight)) save("days", today, Object.assign({}, cur, { weight: String(d.weight).replace(".", ","), updated: Date.now() }));
   onb.force = false; onb.step = 0; onb.d = null; onb.err = ""; state.tab = "accueil"; render(); toTop();
 }
@@ -212,7 +224,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if(!t) return; const ds = t.dataset;
   if(ds.obset){ readOnb(); const [k, v] = ds.obset.split("|"); onb.d[k] = k === "dur" ? +v : v; onb.err = ""; render(); return }
   if(ds.obday != null){ readOnb(); const v = +ds.obday, a = onb.d.days; onb.d.days = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); render(); return }
-  if(ds.obstep){ readOnb(); if(+ds.obstep > 0){ const er = obValidate(); if(er){ onb.err = er; render(); return } } onb.err = ""; onb.step = Math.max(0, Math.min(4, onb.step + (+ds.obstep))); render(); toTop(); return }
+  if(ds.obstep){ readOnb(); if(+ds.obstep > 0){ const er = obValidate(); if(er){ onb.err = er; render(); return } } onb.err = ""; onb.step = Math.max(0, Math.min(6, onb.step + (+ds.obstep))); render(); toTop(); return }
   if(ds.obredo){ onb.force = true; onb.step = 0; onb.d = null; onb.err = ""; state.tab = "accueil"; render(); toTop(); return }
   if(ds.obcancel){ onb.force = false; onb.d = null; onb.step = 0; render(); return }
 });
