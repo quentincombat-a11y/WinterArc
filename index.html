@@ -1124,6 +1124,92 @@ body:has(.w3-ov) nav.tabs{display:none!important}
 .w3-e>.card{max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .w3-e .w3-szr{bottom:8px}
 .w3-e .w3-szr{left:50%;right:auto;transform:translateX(-50%);padding:4px;border-radius:12px;background:var(--bg,#080D0B);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+
+/* ===================== DIRECTION ARTISTIQUE : illustrations ===================== */
+.a3-pict{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.a3-pict .f{fill:currentColor;stroke:none}
+.a3-sabres{width:100%;height:auto;display:block;overflow:visible}
+.a3-body{width:100%;height:auto;display:block}
+.a3-zone{cursor:pointer;fill:#35D995;fill-opacity:.08;stroke:#35D995;stroke-opacity:.35;stroke-width:1.2;stroke-dasharray:3 3;transition:fill-opacity .2s}
+.a3-zone:hover,.a3-zone:focus{fill-opacity:.22;outline:none}
+.a3-zone.on{fill-opacity:.38;stroke-dasharray:none;stroke-opacity:.9}
+.a3-zone.sel{fill-opacity:.5;stroke:#E9FFF6;stroke-opacity:1;stroke-dasharray:none}
+.a3-splashart{position:absolute;inset:0;display:grid;place-items:center;opacity:.2;pointer-events:none}
+.a3-splashart .a3-sabres{width:min(92vw,520px)}
+/* ----- écran de bienvenue ----- */
+.obwelcome{position:fixed;inset:0;z-index:2147483100;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#030806;color:#EAF5F0;display:flex;justify-content:center}
+.obw-bg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 30%,rgba(53,217,149,.20),transparent 60%),radial-gradient(80% 50% at 50% 110%,rgba(14,122,78,.35),transparent 70%),linear-gradient(#030806,#06120D)}
+.obw-bg::after{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.obw-in{position:relative;width:min(520px,100%);padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start;text-align:center}
+.obw-logo{display:flex;align-items:center;justify-content:center;gap:10px;font:400 1.7rem/1 "Anton",var(--display,sans-serif);letter-spacing:.06em}
+.obw-logo img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 24px rgba(53,217,149,.35)}
+.obw-art{margin:-6px auto -14px;width:min(86vw,400px);filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+.obw-title{margin:0;font:400 clamp(2rem,9vw,2.9rem)/1.02 "Anton",var(--display,sans-serif);letter-spacing:.02em;text-transform:uppercase}
+.obw-title span{color:#35D995;text-shadow:0 0 28px rgba(53,217,149,.45)}
+.obw-sub{margin:0 auto;max-width:34ch;color:#A9BDB4;font-size:1rem;line-height:1.45}
+.obw-cta{display:grid;gap:10px;margin-top:6px}
+.obw-cta .btn{min-height:52px;font-size:1.02rem;border-radius:16px}
+.obw-go{background:#35D995!important;color:#03140C!important;box-shadow:0 10px 30px rgba(53,217,149,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.obw-log{background:rgba(255,255,255,.04)!important;border:1px solid rgba(124,243,193,.25)!important;color:#EAF5F0!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.obw-login{display:grid;gap:8px;text-align:left;padding:12px;border-radius:16px;background:rgba(15,26,22,.7);border:1px solid rgba(124,243,193,.18)}
+.obw-legal{margin:2px 0 0;font-size:.78rem;color:#6F857B}
+.obw-art .a3-sabres{animation:obfloat 6s ease-in-out infinite}
+@keyframes obfloat{50%{transform:translateY(-6px)}}
+@media (min-width:900px){.obw-in{padding-top:40px}.obw-art{width:380px}}
+@media (prefers-reduced-motion:reduce){.obw-art .a3-sabres{animation:none}}
+/* ----- parcours de création ----- */
+.obx{position:relative;overflow:hidden}
+.obx::before{content:"";position:absolute;inset:-40% -20% auto;height:260px;background:radial-gradient(closest-side,rgba(53,217,149,.12),transparent);pointer-events:none}
+.ob-in>*{animation:obin .38s cubic-bezier(.2,.7,.2,1) both}
+.ob-in>*:nth-child(2){animation-delay:.03s}.ob-in>*:nth-child(3){animation-delay:.06s}.ob-in>*:nth-child(4){animation-delay:.09s}.ob-in>*:nth-child(n+5){animation-delay:.12s}
+@keyframes obin{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.ob-in>*{animation:none}}
+.obsteps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.obsteps span{display:grid;justify-items:center;gap:3px;color:var(--muted);font-size:.66rem}
+.obsteps .a3-pict{width:30px;height:30px;padding:6px;border-radius:10px;background:var(--sunk,rgba(255,255,255,.05));stroke-width:1.9}
+.obsteps .on{color:var(--fg)}.obsteps .on .a3-pict{background:#35D995;color:#03140C;box-shadow:0 0 16px rgba(53,217,149,.45)}
+.obsteps .done .a3-pict{color:#35D995;background:rgba(53,217,149,.14)}
+.obsteps em{font-style:normal;white-space:nowrap}
+@media (max-width:380px){.obsteps em{display:none}}
+.obopt.obpic{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.obopt.obpic>.obico{grid-row:1/span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(53,217,149,.1);color:#35D995}
+.obopt.obpic>.obico .a3-pict{width:26px;height:26px}
+.obgrid.two .obopt.obpic,.obgrid.three .obopt.obpic,.obgrid.four .obopt.obpic{grid-template-columns:1fr;justify-items:center;text-align:center}
+.obgrid.two .obopt.obpic>.obico,.obgrid.three .obopt.obpic>.obico,.obgrid.four .obopt.obpic>.obico{grid-row:auto}
+.obopt.on>.obico{background:#35D995;color:#03140C}
+.chips.obsports{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.chips.obsports .chip{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:14px;height:auto;font-size:.8rem;text-align:center;white-space:normal;line-height:1.15}
+.chips.obsports .chip .a3-pict{width:28px;height:28px;color:#35D995}
+.chips.obsports .chip.on .a3-pict{color:inherit}
+.obhero{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center}
+.obhero .fgrid{grid-template-columns:1fr!important;margin:0}
+.obhero.obmeas .fgrid{grid-template-columns:1fr 1fr!important}
+.obfig{align-self:start}
+.obzhelp{grid-column:1/-1}
+@media (min-width:560px){.obhero{grid-template-columns:150px minmax(0,1fr)}}
+.obtheme{gap:8px!important;justify-items:center}
+.obphone{width:56px;height:auto;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.obphones{display:flex;gap:2px}.obphones .obphone{width:40px}
+.obviz{display:grid;gap:8px;padding:12px;border-radius:16px;background:linear-gradient(160deg,rgba(53,217,149,.08),rgba(255,255,255,.02));border:1px solid var(--line)}
+.obday{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:2px}
+.obday i{display:block;min-width:4px}
+.oblegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--muted)}
+.oblegend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.obweek{grid-template-columns:64px 1fr;align-items:center}
+.obweek>div{display:grid;gap:3px}
+.obring svg{width:64px;height:64px}.obring .trk{fill:none;stroke:#35D995;stroke-opacity:.15;stroke-width:7}.obring .val{fill:none;stroke:#35D995;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .5s}
+.obring text{fill:var(--fg);font:700 14px var(--display,inherit)}
+.obdays button.on{box-shadow:0 0 0 1px #35D995 inset,0 6px 16px rgba(53,217,149,.25)}
+.obwid{width:100%;height:auto}
+.obnut{grid-template-columns:120px minmax(0,1fr);align-items:center}
+.obdonut{width:120px;height:120px}.obdonut .v{fill:var(--fg);font:700 19px var(--display,inherit)}.obdonut .u{fill:var(--muted);font-size:9px}
+.obmac{display:grid;gap:6px}
+.obmac>div{display:grid;grid-template-columns:10px minmax(0,1fr) auto 38px;gap:6px;align-items:center;font-size:.88rem}
+.obmac>div>i{width:10px;height:10px;border-radius:50%}
+.obmac .meta.num{text-align:right}
+.obproj{width:100%;height:auto}
+@media (max-width:380px){.obnut{grid-template-columns:1fr;justify-items:center}}
+@media (max-width:559px){.obhero.obmeas{grid-template-columns:1fr}.obhero.obmeas .obfig{width:150px;justify-self:center}}
 .obgrid{display:grid;gap:8px}.obgrid.two{grid-template-columns:1fr 1fr}.obgrid.three{grid-template-columns:repeat(3,1fr)}.obgrid.four{grid-template-columns:repeat(4,1fr)}
 .obopt{display:grid;gap:2px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);font:inherit}
 .obgrid.two .obopt,.obgrid.three .obopt,.obgrid.four .obopt{text-align:center}
@@ -8119,6 +8205,155 @@ function w3Fit(){ const g = document.getElementById("w3-grid"); if (!g) return; 
 window.addEventListener("load", () => setTimeout(w3Masonry, 50));
 window.__w3 = { fit: w3Masonry, W3, reg: W3_, lib: W3_LIB, items: w3Items, def: w3Default, cols: w3Cols, render: w3Render, save: w3Save, eff: w3Eff };
 
+/* =====================================================================
+   3D2Y — DIRECTION ARTISTIQUE (décembre 2026)
+   Illustrations originales dessinées en SVG pour 3D2Y (aucune image
+   externe, aucun élément d'une œuvre existante). Purement visuel :
+   ne lit ni n'écrit aucune donnée.
+   ===================================================================== */
+const A3 = {};
+A3.rm = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches } catch (e) { return false } })();
+let a3n = 0; const a3id = p => p + (++a3n);
+
+/* ---------- Trois sabres : composition originale ---------- */
+A3.sabres = function(o){
+  o = o || {}; const u = a3id("sb"), anim = !A3.rm && o.anim !== false;
+  /* une lame : pointe en haut (y = 0), poignée en bas (y = 372) ; trois gardes et trois tressages différents */
+  const tsuba = [
+    `<ellipse cx="0" cy="266" rx="24" ry="7.5" fill="url(#${u}gd)" stroke="#0B3B27" stroke-width="1.2"/><ellipse cx="0" cy="266" rx="13" ry="3.6" fill="none" stroke="#7CF3C1" stroke-opacity=".55" stroke-width=".9"/>`,
+    `<path d="M-22 262 L-14 258 L14 258 L22 262 L22 270 L14 274 L-14 274 L-22 270 Z" fill="url(#${u}gd)" stroke="#0B3B27" stroke-width="1.2"/><path d="M-15 266 H15" stroke="#7CF3C1" stroke-opacity=".5" stroke-width=".9"/>`,
+    `<path d="M0 257 C10 257 14 261 24 262 C26 266 26 266 24 270 C14 271 10 275 0 275 C-10 275 -14 271 -24 270 C-26 266 -26 266 -24 262 C-14 261 -10 257 0 257 Z" fill="url(#${u}gd)" stroke="#0B3B27" stroke-width="1.2"/><circle cx="0" cy="266" r="3" fill="#7CF3C1" fill-opacity=".6"/>`];
+  const wrap = ["#0E5A3A", "#16221D", "#2A3833"];
+  const blade = (i) => `<g>
+      <path d="M0 0 C4 5 8.5 16 10 30 C11 110 11 190 10.5 252 L-4 252 C-4.5 190 -4.5 110 -4 34 C-3.5 18 -2 7 0 0 Z" fill="url(#${u}bl)"/>
+      <path d="M0 0 C4 5 8.5 16 10 30 C11 110 11 190 10.5 252 L7 252 C7.4 190 7.4 110 6.6 32 C5.5 18 3 7 0 0 Z" fill="#E9FFF6" fill-opacity=".5"/><path d="M-3.6 33 L9.6 28" stroke="#DDEDE6" stroke-opacity=".7" stroke-width=".8"/>
+      <path d="M3 40 C6.5 100 8.2 170 8 248" fill="none" stroke="#7CF3C1" stroke-width=".9" stroke-opacity=".75" stroke-dasharray="7 3 2 3"/>
+      <path d="M0 0 C4 5 8.5 16 10 30 C11 110 11 190 10.5 252 L-4 252 C-4.5 190 -4.5 110 -4 34 C-3.5 18 -2 7 0 0 Z" fill="url(#${u}sh)" style="mix-blend-mode:screen"/>
+      <rect x="-5.5" y="250" width="16" height="9" rx="1.5" fill="#1F8F5F"/><rect x="-5.5" y="250" width="16" height="3" rx="1" fill="#8BF5C8" fill-opacity=".5"/>
+      ${tsuba[i]}
+      <rect x="-5" y="274" width="14" height="86" rx="5" fill="${wrap[i]}"/>
+      <rect x="-5" y="274" width="14" height="86" rx="5" fill="url(#${u}tk)" opacity=".9"/>
+      <rect x="-6" y="356" width="16" height="12" rx="4" fill="url(#${u}gd)"/>
+      ${i === 1 ? `<path d="M2 368 C-6 384 8 392 -2 404" fill="none" stroke="#35D995" stroke-width="2" stroke-linecap="round" opacity=".8"/>` : ""}
+    </g>`;
+  const pos = [[-38, 0], [38, 1], [0, 2]];
+  const swords = pos.map(([a, i]) => `<g transform="translate(200 214) rotate(${a}) translate(-3 -200)">${blade(i)}</g>`);
+  const sparks = [[118, 92, 1.6], [290, 118, 1.2], [96, 262, 1.1], [312, 250, 1.8], [200, 46, 1.3], [256, 74, .9], [140, 318, 1], [262, 330, 1.4]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7CF3C1"${anim ? `><animate attributeName="opacity" values=".15;1;.15" dur="${2.4 + i * .35}s" repeatCount="indefinite"/></circle>` : ` opacity=".7"/>`}`).join("");
+  return `<svg class="a3-sabres ${o.cls || ""}" viewBox="0 0 400 420" role="img" aria-label="Illustration 3D2Y : trois sabres croisés">
+  <defs>
+    <radialGradient id="${u}gl" cx="50%" cy="48%" r="50%"><stop offset="0" stop-color="#35D995" stop-opacity=".55"/><stop offset=".45" stop-color="#0E7A4E" stop-opacity=".22"/><stop offset="1" stop-color="#04120C" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${u}bl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1B2622"/><stop offset=".35" stop-color="#8FA59C"/><stop offset=".6" stop-color="#DDEDE6"/><stop offset=".8" stop-color="#5EE3AE"/><stop offset="1" stop-color="#14231D"/></linearGradient>
+    <linearGradient id="${u}sh" gradientUnits="userSpaceOnUse" x1="0" y1="-120" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#E8FFF4" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>${anim ? `<animateTransform attributeName="gradientTransform" type="translate" values="0 -60;0 420;0 420" keyTimes="0;.55;1" dur="4.2s" repeatCount="indefinite"/>` : ""}</linearGradient>
+    <linearGradient id="${u}gd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6FE9B6"/><stop offset=".5" stop-color="#1A7A50"/><stop offset="1" stop-color="#0A2E1E"/></linearGradient>
+    <pattern id="${u}tk" width="14" height="10" patternUnits="userSpaceOnUse" x="-5" y="274"><path d="M0 0 L7 5 L14 0 M0 10 L7 5 L14 10" stroke="#7CF3C1" stroke-opacity=".55" stroke-width="1.3" fill="none"/><path d="M7 2.5 L10 5 L7 7.5 L4 5 Z" fill="#04120C" fill-opacity=".55"/></pattern>
+    <radialGradient id="${u}mi" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#35D995" stop-opacity=".35"/><stop offset="1" stop-color="#35D995" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="200" cy="214" r="190" fill="url(#${u}gl)"${anim ? `><animate attributeName="r" values="182;196;182" dur="5s" repeatCount="indefinite"/></circle>` : `/>`}
+  <circle cx="200" cy="214" r="150" fill="none" stroke="#35D995" stroke-opacity=".12" stroke-width="10"/>
+  <circle cx="200" cy="214" r="150" fill="none" stroke="#35D995" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(2 * Math.PI * 150).toFixed(1)}" stroke-dashoffset="${(2 * Math.PI * 150 * .28).toFixed(1)}" transform="rotate(-90 200 214)" opacity=".85"${anim ? `><animate attributeName="stroke-dashoffset" from="${(2 * Math.PI * 150).toFixed(1)}" to="${(2 * Math.PI * 150 * .28).toFixed(1)}" dur="1.6s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1"/></circle>` : `/>`}
+  <g stroke="#35D995" stroke-opacity=".18" stroke-width="1">${[...Array(14)].map((_, i) => { const a = i / 14 * Math.PI * 2, r1 = 162, r2 = 176 + (i % 3) * 8; return `<line x1="${(200 + Math.cos(a) * r1).toFixed(1)}" y1="${(214 + Math.sin(a) * r1).toFixed(1)}" x2="${(200 + Math.cos(a) * r2).toFixed(1)}" y2="${(214 + Math.sin(a) * r2).toFixed(1)}"/>` }).join("")}</g>
+  <ellipse cx="200" cy="398" rx="150" ry="16" fill="url(#${u}mi)"/>
+  ${swords[2]}${swords[0]}${swords[1]}
+  <circle cx="200" cy="214" r="7" fill="#04120C" stroke="#35D995" stroke-width="2"/>
+  ${sparks}
+</svg>`;
+};
+
+/* ---------- Silhouette (profil physique, mensurations) ---------- */
+A3.body = function(o){
+  o = o || {}; const f = o.sex === "f", fill = o.fill || {}, u = a3id("bd"), sel = o.sel || "";
+  const sh = f ? 34 : 40, hp = f ? 36 : 31, wa = f ? 24 : 27;
+  const torso = `M${100 - sh} 82 C${100 - sh - 4} 86 ${100 - sh - 2} 120 ${100 - wa - 6} 140 C${100 - wa} 156 ${100 - wa} 170 ${100 - hp} 192 L${100 + hp} 192 C${100 + wa} 170 ${100 + wa} 156 ${100 + wa + 6} 140 C${100 + sh + 2} 120 ${100 + sh + 4} 86 ${100 + sh} 82 C${100 + 16} 74 ${100 - 16} 74 ${100 - sh} 82 Z`;
+  const Z = { poitrine: `<rect x="${100 - sh + 6}" y="96" width="${(sh - 6) * 2}" height="22" rx="10"/>`, taille: `<rect x="${100 - wa - 4}" y="140" width="${(wa + 4) * 2}" height="18" rx="9"/>`, hanches: `<rect x="${100 - hp - 2}" y="172" width="${(hp + 2) * 2}" height="22" rx="11"/>`,
+    brasG: `<rect x="${100 - sh - 20}" y="96" width="16" height="44" rx="8" transform="rotate(8 ${100 - sh - 12} 118)"/>`, brasD: `<rect x="${100 + sh + 4}" y="96" width="16" height="44" rx="8" transform="rotate(-8 ${100 + sh + 12} 118)"/>`,
+    cuisseG: `<rect x="${100 - hp + 2}" y="198" width="${hp - 4}" height="52" rx="12"/>`, cuisseD: `<rect x="102" y="198" width="${hp - 4}" height="52" rx="12"/>` };
+  const zones = o.zones ? Object.entries(Z).map(([k, s]) => `<g class="a3-zone${fill[k] ? " on" : ""}${sel === k ? " sel" : ""}" data-obzone="${k}" role="button" tabindex="0" aria-label="${o.zl && o.zl[k] || k}">${s}</g>`).join("") : "";
+  return `<svg class="a3-body ${o.cls || ""}" viewBox="0 0 200 380" role="img" aria-label="Silhouette">
+  <defs><linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#0E3826"/><stop offset=".5" stop-color="#17573A"/><stop offset="1" stop-color="#0B2C1E"/></linearGradient>
+  <radialGradient id="${u}h" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#35D995" stop-opacity=".28"/><stop offset="1" stop-color="#35D995" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="100" cy="190" rx="98" ry="190" fill="url(#${u}h)"/>
+  <g fill="url(#${u}g)" stroke="#35D995" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round">
+    <circle cx="100" cy="40" r="22"/><path d="M92 60 h16 v16 h-16 z"/>
+    <path d="${torso}"/>
+    <path d="M${100 - sh} 84 C${100 - sh - 14} 92 ${100 - sh - 18} 130 ${100 - sh - 20} 168 C${100 - sh - 21} 186 ${100 - sh - 18} 204 ${100 - sh - 14} 214 L${100 - sh - 6} 214 C${100 - sh - 6} 196 ${100 - sh - 6} 170 ${100 - sh + 2} 124 Z"/>
+    <path d="M${100 + sh} 84 C${100 + sh + 14} 92 ${100 + sh + 18} 130 ${100 + sh + 20} 168 C${100 + sh + 21} 186 ${100 + sh + 18} 204 ${100 + sh + 14} 214 L${100 + sh + 6} 214 C${100 + sh + 6} 196 ${100 + sh + 6} 170 ${100 + sh - 2} 124 Z"/>
+    <path d="M${100 - hp} 190 C${100 - hp - 2} 240 ${100 - hp + 4} 300 ${100 - hp + 10} 356 L${100 - hp + 26} 356 C${100 - 6} 300 ${100 - 4} 240 98 196 Z"/>
+    <path d="M${100 + hp} 190 C${100 + hp + 2} 240 ${100 + hp - 4} 300 ${100 + hp - 10} 356 L${100 + hp - 26} 356 C${100 + 6} 300 ${100 + 4} 240 102 196 Z"/>
+  </g>
+  <g stroke="#7CF3C1" stroke-opacity=".28" fill="none" stroke-width="1"><path d="M100 84 V186"/><path d="M${100 - sh + 8} 104 Q${100 - 10} 116 100 108 Q${100 + 10} 116 ${100 + sh - 8} 104"/><path d="M${100 - 12} 132 h24 M${100 - 12} 148 h24 M${100 - 12} 164 h24"/></g>
+  ${zones}
+  ${o.labels ? `<g class="a3-lbl">${o.labels}</g>` : ""}
+</svg>`;
+};
+
+/* ---------- Pictogrammes au trait (24 × 24) ---------- */
+const A3_P = {
+  /* objectifs */
+  "obj|gras": `<path d="M8 4h8M9 4c-2 4-2 7 0 9-2 2-2 5 0 7M15 4c2 4 2 7 0 9 2 2 2 5 0 7"/><path d="M19 9v8m-2.5-2.5L19 17l2.5-2.5"/>`,
+  "obj|muscle": `<path d="M4 15c0-4 2-8 5-9l2 2-1.5 2.5L12 12c2-2 5-2 7 0 1.5 1.5 1.5 5-1 6.5-3 2-9 2-12 .5C5 20 4 18 4 15Z"/>`,
+  "obj|recompo": `<path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-2.5 6a2.5 2.5 0 0 0 5 0L5 8Zm14 0-2.5 6a2.5 2.5 0 0 0 5 0L19 8Z"/>`,
+  "obj|forme": `<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/><path d="M5.5 12h3l1.5-2.5 2 5 1.5-2.5h5"/>`,
+  "obj|endurance": `<circle cx="15" cy="4.5" r="2"/><path d="M10 21l2.5-5.5L10 12l3-4 3 3h3M12.5 15.5 16 17v4M6 11l3-3h4"/>`,
+  "obj|noter": `<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>`,
+  /* quotidien */
+  "act|assis": `<path d="M7 4v9h9v7M7 13v7M16 13l-2-6H9"/><circle cx="11" cy="3.5" r="1.6"/>`,
+  "act|debout": `<circle cx="12" cy="4" r="2"/><path d="M12 6.5v7m0 0-3 7m3-7 3 7M8 10l4-2 4 2"/>`,
+  "act|physique": `<rect x="4" y="11" width="10" height="9" rx="1"/><path d="M4 14h10"/><circle cx="18" cy="5" r="2"/><path d="M18 7.5V13l-2 4M18 13l2 4M14 9l4 1 3-2"/>`,
+  "level|debutant": `<rect x="4" y="15" width="4" height="5" rx="1" class="f"/><rect x="10" y="10" width="4" height="10" rx="1"/><rect x="16" y="5" width="4" height="15" rx="1"/>`,
+  "level|inter": `<rect x="4" y="15" width="4" height="5" rx="1" class="f"/><rect x="10" y="10" width="4" height="10" rx="1" class="f"/><rect x="16" y="5" width="4" height="15" rx="1"/>`,
+  "level|confirme": `<rect x="4" y="15" width="4" height="5" rx="1" class="f"/><rect x="10" y="10" width="4" height="10" rx="1" class="f"/><rect x="16" y="5" width="4" height="15" rx="1" class="f"/>`,
+  /* matériel */
+  "equip|salle": `<path d="M2 12h20M5 8v8M8 6.5v11M16 6.5v11M19 8v8"/><path d="M4 21V3M20 21V3" stroke-opacity=".45"/>`,
+  "equip|halteres": `<path d="M8 12h8M5 9v6M8 7.5v9M16 7.5v9M19 9v6"/>`,
+  "equip|pdc": `<circle cx="12" cy="4" r="2"/><path d="M4 9h16M12 9v6l-3 6m3-6 3 6"/>`,
+  "prog|oui": `<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4M8.5 14.5l2 2 4-4"/>`,
+  "prog|non": `<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4M12 12v5M9.5 14.5h5"/>`,
+  "sex|h": `<circle cx="10" cy="14" r="5"/><path d="M14 10l5-5M15 5h4v4"/>`,
+  "sex|f": `<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>`,
+  "pace|doux": `<path d="M3 17c3 0 4-2 6-2s3 2 6 2 4-2 6-2" /><circle cx="6" cy="9" r="1.4" class="f"/>`,
+  "pace|modere": `<path d="M3 17c3 0 4-4 6-4s3 4 6 4 4-4 6-4"/><circle cx="6" cy="8" r="1.4" class="f"/><circle cx="10" cy="8" r="1.4" class="f"/>`,
+  "pace|soutenu": `<path d="M3 18c3 0 4-7 6-7s3 7 6 7 4-7 6-7"/><circle cx="6" cy="6" r="1.4" class="f"/><circle cx="10" cy="6" r="1.4" class="f"/><circle cx="14" cy="6" r="1.4" class="f"/>`,
+  /* sports */
+  padel: `<path d="M12 2.5c3.6 0 6 2.6 6 6 0 3.3-2.5 6.2-6 6.2S6 11.8 6 8.5c0-3.4 2.4-6 6-6Z"/><path d="M10.6 14.6 10 21.5h4l-.6-6.9"/><circle cx="10" cy="7" r=".6" class="f"/><circle cx="14" cy="7" r=".6" class="f"/><circle cx="12" cy="9.5" r=".6" class="f"/><circle cx="10" cy="11" r=".6" class="f"/><circle cx="14" cy="11" r=".6" class="f"/>`,
+  tennis: `<circle cx="12" cy="12" r="8.5"/><path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11"/>`,
+  foot: `<circle cx="12" cy="12" r="8.5"/><path d="m12 8 3.2 2.3-1.2 3.7h-4L8.8 10.3Z"/><path d="M12 8V3.6M15.2 10.3l4-1.3M14 14l2.6 3.5M10 14l-2.6 3.5M8.8 10.3l-4-1.3"/>`,
+  basket: `<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6 6c2.5 2 3.5 4 3.5 6S8.5 16 6 18M18 6c-2.5 2-3.5 4-3.5 6s1 4 3.5 6"/>`,
+  volley: `<circle cx="12" cy="12" r="8.5"/><path d="M12 12c0-4 1.5-6.5 4-8M12 12c-3.5 2-6.5 2-9 1M12 12c3.5 2 5 4.5 5 7.5"/>`,
+  hand: `<circle cx="12" cy="12" r="8.5"/><path d="M4 9.5c5 1 11 1 16 0M4 14.5c5-1 11-1 16 0M12 3.5c-2 5-2 12 0 17"/>`,
+  rugby: `<ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-35 12 12)"/><path d="M8.5 15.5 15.5 8.5M10 12.6l1.4 1.4M11.6 11l1.4 1.4M13.2 9.4l1.4 1.4"/>`,
+  badminton: `<circle cx="7" cy="17" r="3"/><path d="M9 15 19 5M8 14.2 14 3.5M9.8 16 20.5 10M11.5 12l5-5"/>`,
+  squash: `<path d="M14.5 3c3.3 0 5.5 2.4 5.5 5.6 0 4-3 6.4-5.5 6.4S9 12.6 9 8.6C9 5.4 11.2 3 14.5 3Z"/><path d="M11 13.5 4 20.5"/><circle cx="6" cy="6" r="1.8"/>`,
+  pingpong: `<circle cx="10" cy="10" r="6.5"/><path d="M14.6 14.6 20 20"/><circle cx="19" cy="5" r="1.8"/>`,
+  boxe: `<path d="M7 11V7.5A4.5 4.5 0 0 1 11.5 3h1A5.5 5.5 0 0 1 18 8.5V14a4 4 0 0 1-4 4H9a2 2 0 0 1-2-2v-1.5"/><path d="M7 11c-2 0-3 1-3 2.5S5 16 7 16M8 18v3h7v-3M11 8h4"/>`,
+  combat: `<path d="M4 20l6-6M14 10l6-6M10 14l-2.5-1 3.5-3.5 1 2.5M14 10l2.5 1-3.5 3.5-1-2.5"/><path d="M3 15l6 6M15 3l6 6"/>`,
+  judo: `<path d="M3 10h18v4H3z"/><path d="M10 14l-3 7M14 14l3 7M10.5 10.5l1.5-2 1.5 2-1.5 2Z"/>`,
+  escalade: `<path d="M3 21 10 6l3 5 2-3 6 13Z"/><circle cx="9" cy="14" r="1" class="f"/><circle cx="12.5" cy="17" r="1" class="f"/><circle cx="15" cy="13" r="1" class="f"/>`,
+  rando: `<path d="M2 20 9 8l4 6 3-4 6 10Z"/><path d="M9 20c1-3 3-3 3-5s2-2 3-4" stroke-dasharray="1.5 2"/><path d="M15 4v5M15 4h3l-1 1.2 1 1.3h-3"/>`,
+  ski: `<path d="M3 19 21 8M3 15.5 21 4.5" /><path d="M8 4v15M16 6v15" stroke-opacity=".55"/><circle cx="20.5" cy="8" r=".8" class="f"/>`,
+  yoga: `<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M7 9l5 2 5-2M4 19c3 0 5-3 8-3s5 3 8 3M8 16l4-3 4 3"/>`,
+  danse: `<circle cx="13" cy="4" r="2"/><path d="M13 6.5 11 13l3 3-1 5M11 13l-4 2M12 8l-4-3M13 8l5-2"/><path d="M18 14v5"/><circle cx="17" cy="19.5" r="1.4" class="f"/>`,
+  crossfit: `<path d="M9 7a3 3 0 0 1 6 0"/><path d="M8.5 7h7l1.8 3a6.5 6.5 0 1 1-10.6 0Z"/><path d="M10 15h4"/>`,
+  pilates: `<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/><path d="M3.5 12h2.5M18 12h2.5"/>`,
+  roller: `<path d="M6 3h5v8l7 3v3H5V3"/><path d="M5 9h6"/><circle cx="7" cy="20" r="1.8"/><circle cx="12" cy="20" r="1.8"/><circle cx="17" cy="20" r="1.8"/>`,
+  surf: `<path d="M2 16c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2M2 20c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2"/><path d="M12 13c-3-3-3-7 1-10 4 3 4 7 1 10Z"/>`,
+  vtt: `<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h6l2 7M10 9l3 7h5M14 6h3"/>`,
+  equitation: `<path d="M6 20c-2-6-2-11 2-14 2.5-2 5.5-2 8 0 4 3 4 8 2 14"/><path d="M9 20c-1-4-1-8 1-10M15 20c1-4 1-8-1-10"/><circle cx="7.5" cy="13" r=".7" class="f"/><circle cx="16.5" cy="13" r=".7" class="f"/>`,
+  golf: `<path d="M9 20V3l8 3.5L9 10"/><ellipse cx="11" cy="20" rx="7" ry="1.6"/><circle cx="16" cy="17" r="1.2" class="f"/>`
+};
+A3.pict = (k, cls) => A3_P[k] ? `<svg class="a3-pict ${cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${A3_P[k]}</svg>` : "";
+
+/* ---------- Illustrations d'état vide (CSS, une seule image partagée) ---------- */
+(function(){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#35D995" stop-opacity=".25"/><stop offset="1" stop-color="#35D995" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="40" rx="56" ry="38" fill="url(#g)"/><circle cx="60" cy="40" r="26" fill="none" stroke="#35D995" stroke-opacity=".25" stroke-width="4"/><circle cx="60" cy="40" r="26" fill="none" stroke="#35D995" stroke-width="4" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="120" transform="rotate(-90 60 40)"/><g stroke-linecap="round"><path d="M40 62 78 16" stroke="#9FB8AD" stroke-width="2.6"/><path d="M80 62 42 16" stroke="#9FB8AD" stroke-width="2.6"/><path d="M60 66V12" stroke="#CFE7DC" stroke-width="2.6"/><path d="M36 58l8 2M84 58l-8 2M55 60h10" stroke="#35D995" stroke-width="3"/></g></svg>`;
+  const st = document.createElement("style");
+  st.textContent = `.rf-empty,p.empty,.w3-emptyw,.a3-empty{background:url("data:image/svg+xml,${encodeURIComponent(svg)}") center 4px/96px 64px no-repeat;padding-top:74px!important;text-align:center;display:block}`;
+  (document.head || document.documentElement).appendChild(st);
+})();
+
+/* ---------- écran de lancement : les trois sabres derrière le logo ---------- */
+(function(){ const s = document.getElementById("b3-splash"); if (!s) return; const d = document.createElement("div"); d.className = "a3-splashart"; d.innerHTML = A3.sabres({ anim: true }); s.insertBefore(d, s.firstChild) })();
+window.A3 = A3;
+
 /* =====================  VERSION WEB : mise en route et compte  ===================== */
 window.WA_rerender = () => safeRender();
 /* ---------- mise en route personnalisée : objectifs, cibles, programme ---------- */
@@ -8383,6 +8618,109 @@ document.addEventListener("click", async e => {
     acct.busy = false; render();
   }
 });
+
+/* =====================  VERSION WEB : accueil immersif et parcours illustré  ===================== */
+const OBA = { started: (() => { try { return !!JSON.parse(localStorage.getItem("3d2y-onb") || "null") || localStorage.getItem("3d2y-welcome") === "1" } catch (e) { return false } })(), login: false, last: -1, zone: "" };
+const OB_STEPS = [["Profil", "sex|h"], ["Objectif", "obj|muscle"], ["Quotidien", "act|debout"], ["Séances", "prog|oui"], ["Mesures", "obj|recompo"], ["Style", "obj|noter"], ["Plan", "obj|forme"]];
+const OB_ZL = { epaules: "Épaules", poitrine: "Tour de poitrine", taille: "Tour de taille", hanches: "Hanches", brasG: "Bras gauche", brasD: "Bras droit", cuisseG: "Cuisse gauche", cuisseD: "Cuisse droite" };
+
+function obWelcomeHTML(){
+  const S = window.WA_WEB ? window.WA_WEB.status : { mode: "local" };
+  return `<div class="obwelcome" role="dialog" aria-label="Bienvenue dans 3D2Y">
+    <div class="obw-bg" aria-hidden="true"></div>
+    <div class="obw-in">
+      <div class="obw-logo"><img src="icons/app-64.png" alt=""><span>3D2Y</span></div>
+      <div class="obw-art">${A3.sabres({ cls: "obw-sabres" })}</div>
+      <h1 class="obw-title">Discipline.<br><span>Dépassement.</span><br>Progression.</h1>
+      <p class="obw-sub">Ton entraînement, ta nutrition et ton corps suivis au même endroit, avec un programme construit pour toi.</p>
+      <div class="obw-cta">
+        <button class="btn obw-go" data-obstart="1">Créer mon profil</button>
+        <button class="btn ghost obw-log" data-oblogin="1">${OBA.login ? "Fermer" : "J'ai déjà un compte"}</button>
+        ${OBA.login ? (S.mode === "cloud" ? `<div class="obw-login"><span class="meta">Saisis l'e-mail lié à ton compte : tu recevras un lien de connexion à ouvrir sur cet appareil.</span><div class="row"><input type="email" id="acct-login" placeholder="ton@email.fr" style="flex:1" autocomplete="email"><button class="btn" id="acctLogin" ${acct.busy ? "disabled" : ""}>Recevoir le lien</button></div>${acct.msg ? `<span class="notice">${esc(acct.msg)}</span>` : ""}</div>`
+          : `<div class="obw-login"><span class="meta">La sauvegarde en ligne n'est pas disponible sur cette page : impossible de retrouver un compte ici. Tu peux importer une exportation depuis Profil › Réglages après avoir créé ton profil.</span></div>`) : ""}
+      </div>
+      <p class="obw-legal">Sans inscription : un compte invisible protège tes données. Tu pourras y lier ton e-mail plus tard.</p>
+    </div></div>`;
+}
+/* petites visualisations du parcours */
+function obRoutineHTML(d){
+  const work = { assis: ["Assis", "#4C6A5D"], debout: ["Debout", "#2FA874"], physique: ["Physique", "#35D995"] }[d.act] || ["Journée", "#4C6A5D"];
+  const sport = (+d.dur || 60) / 60, seg = [["Sommeil", 8, "#16302A"], [work[0], 8, work[1]], ["Sport", sport, "#7CF3C1"], ["Temps libre", 24 - 16 - sport, "#22463A"]];
+  return `<div class="obviz"><span class="lbl">Ta journée type · indicatif</span><div class="obday">${seg.map(([n, h, c]) => `<i style="flex:${h};background:${c}" title="${n}"></i>`).join("")}</div>
+    <div class="oblegend">${seg.map(([n, h, c]) => `<span><i style="background:${c}"></i>${n} ${String(Math.round(h * 10) / 10).replace(".", ",")} h</span>`).join("")}</div>
+    <span class="meta">Ton activité hors sport compte autant que tes séances dans ta dépense estimée.</span></div>`;
+}
+function obWeekHTML(d){
+  const n = (d.days || []).length, m = +d.dur || 60;
+  return `<div class="obviz obweek"><div class="obring">${(() => { const r = 26, L = 2 * Math.PI * r; return `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" class="trk"/><circle cx="32" cy="32" r="${r}" class="val" style="stroke-dasharray:${L.toFixed(1)};stroke-dashoffset:${(L * (1 - Math.min(1, n / 7))).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle">${n}/7</text></svg>` })()}</div>
+    <div><b>${n ? n + " séance" + (n > 1 ? "s" : "") + " · " + (n * m >= 60 ? String(Math.round(n * m / 6) / 10).replace(".", ",") + " h" : n * m + " min") + " par semaine" : "Aucun jour choisi"}</b><span class="meta">Repos entre deux séances du même groupe musculaire : 48 h conseillées.</span></div></div>`;
+}
+function obThemePreview(t){
+  const L = t === "light", A = t === "auto";
+  const ph = (light) => `<svg viewBox="0 0 60 100" class="obphone"><rect x="1" y="1" width="58" height="98" rx="10" fill="${light ? "#F2F6F4" : "#080D0B"}" stroke="${light ? "#C9D6D0" : "#1D2B26"}"/><circle cx="17" cy="22" r="9" fill="none" stroke="#35D995" stroke-width="3.5" stroke-dasharray="57" stroke-dashoffset="16" transform="rotate(-90 17 22)"/><rect x="31" y="15" width="22" height="4" rx="2" fill="${light ? "#9BB0A7" : "#2C3E37"}"/><rect x="31" y="23" width="15" height="4" rx="2" fill="${light ? "#C3D2CB" : "#1F2E29"}"/><rect x="7" y="38" width="46" height="18" rx="5" fill="${light ? "#fff" : "#0F1A16"}" stroke="${light ? "#DDE7E2" : "#1A2823"}"/><rect x="7" y="60" width="22" height="18" rx="5" fill="${light ? "#fff" : "#0F1A16"}" stroke="${light ? "#DDE7E2" : "#1A2823"}"/><rect x="31" y="60" width="22" height="18" rx="5" fill="${light ? "#fff" : "#0F1A16"}" stroke="${light ? "#DDE7E2" : "#1A2823"}"/><rect x="12" y="44" width="20" height="3" rx="1.5" fill="#35D995"/><rect x="12" y="66" width="10" height="3" rx="1.5" fill="#60A5FA"/><rect x="36" y="66" width="12" height="3" rx="1.5" fill="#F5B94B"/><rect x="14" y="86" width="32" height="7" rx="3.5" fill="${light ? "#E3ECE8" : "#14211C"}"/></svg>`;
+  return A ? `<span class="obphones">${ph(false)}${ph(true)}</span>` : ph(L);
+}
+function obWidgetsHTML(){
+  const box = (x, y, w, h, inner) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="9" fill="#0F1A16" stroke="#1C2C26"/>${inner}</g>`;
+  return `<div class="obviz"><span class="lbl">Ton accueil, en widgets</span><svg viewBox="0 0 300 150" class="obwid" role="img" aria-label="Aperçu de l'accueil en widgets">
+    ${box(0, 0, 146, 96, `<g transform="translate(40 48)">${[34, 26, 18].map((r, i) => `<circle r="${r}" fill="none" stroke="${["#35D995", "#60A5FA", "#F5B94B"][i]}" stroke-opacity=".2" stroke-width="6"/><circle r="${r}" fill="none" stroke="${["#35D995", "#60A5FA", "#F5B94B"][i]}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(2 * Math.PI * r).toFixed(0)}" stroke-dashoffset="${(2 * Math.PI * r * [.3, .45, .2][i]).toFixed(0)}" transform="rotate(-90)"/>`).join("")}</g><rect x="88" y="30" width="44" height="5" rx="2.5" fill="#2C3E37"/><rect x="88" y="44" width="34" height="5" rx="2.5" fill="#2C3E37"/><rect x="88" y="58" width="40" height="5" rx="2.5" fill="#2C3E37"/>`)}
+    ${box(154, 0, 146, 44, `${[...Array(8)].map((_, i) => `<rect x="${12 + i * 16}" y="14" width="10" height="16" rx="2" fill="${i < 5 ? "#A78BFA" : "#22312B"}"/>`).join("")}`)}
+    ${box(154, 52, 69, 44, `<text x="10" y="20" fill="#8FA59C" font-size="9">Pas</text><text x="10" y="36" fill="#F5B94B" font-size="14" font-weight="700">7 200</text>`)}
+    ${box(231, 52, 69, 44, `<text x="10" y="20" fill="#8FA59C" font-size="9">Poids</text><polyline points="10,36 22,32 34,34 46,28 58,26" fill="none" stroke="#35D995" stroke-width="2"/>`)}
+    ${box(0, 104, 300, 46, `<rect x="12" y="12" width="100" height="5" rx="2.5" fill="#2C3E37"/><rect x="12" y="26" width="200" height="6" rx="3" fill="#1A2722"/><rect x="12" y="26" width="140" height="6" rx="3" fill="#35D995"/>`)}
+  </svg><span class="meta">Tu choisis les widgets, leur taille et leur place avec « Personnaliser » sur l'accueil.</span></div>`;
+}
+function obPlanVizHTML(d, t){
+  const kc = Math.round((t.kcalMin + t.kcalMax) / 2), pk = t.prot * 4, fk = Math.round(kc * .27), gk = Math.max(0, kc - pk - fk);
+  const r = 46, L = 2 * Math.PI * r, seg = [[pk, "#60A5FA", "Protéines", t.prot + " g"], [gk, "#F5B94B", "Glucides", "≈ " + Math.round(gk / 4) + " g"], [fk, "#F472B6", "Lipides", "≈ " + Math.round(fk / 9) + " g"]];
+  let off = 0; const arcs = seg.map(([v, c]) => { const len = v / kc * L, s = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="${Math.max(0, len - 3).toFixed(1)} ${L.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 60 60)"/>`; off += len; return s }).join("");
+  let proj = "";
+  if ((d.obj === "gras" || d.obj === "muscle") && d.goal && d.weight && t.weeks) { const w0 = +d.weight, w1 = +d.goal, n = t.weeks, W = 280, H = 90, P = 10, y = v => P + (Math.max(w0, w1) - v) / (Math.abs(w0 - w1) || 1) * (H - 2 * P);
+    proj = `<div class="obviz"><span class="lbl">Projection du poids · estimation</span><svg viewBox="0 0 ${W} ${H + 18}" class="obproj"><line x1="0" x2="${W}" y1="${y(w1)}" y2="${y(w1)}" stroke="#8FA59C" stroke-dasharray="4 4" stroke-width="1"/><path d="M0 ${y(w0)} C ${W * .4} ${y(w0 + (w1 - w0) * .55)}, ${W * .7} ${y(w1)}, ${W} ${y(w1)}" fill="none" stroke="#35D995" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="${y(w0)}" r="4" fill="#35D995"/><circle cx="${W}" cy="${y(w1)}" r="4" fill="#35D995"/><text x="4" y="${H + 14}" fill="#8FA59C" font-size="11">${fmt(w0)} kg · aujourd'hui</text><text x="${W - 4}" y="${H + 14}" fill="#8FA59C" font-size="11" text-anchor="end">${fmt(w1)} kg · ≈ ${n} sem.</text></svg><span class="meta">Courbe théorique au rythme choisi. Ton poids réel fluctuera d'un jour à l'autre.</span></div>` }
+  return `<div class="obviz obnut"><svg viewBox="0 0 120 120" class="obdonut" role="img" aria-label="Répartition indicative des calories"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#1A2722" stroke-width="12"/>${arcs}<text x="60" y="58" text-anchor="middle" class="v">${kc.toLocaleString("fr-FR")}</text><text x="60" y="74" text-anchor="middle" class="u">kcal / jour</text></svg>
+    <div class="obmac">${seg.map(([v, c, n, g]) => `<div><i style="background:${c}"></i><span>${n}</span><b class="num">${g}</b><span class="meta num">${Math.round(v / kc * 100)} %</span></div>`).join("")}<span class="meta">Protéines : ta cible. Glucides et lipides : répartition indicative (environ 27 % de lipides), à adapter à tes goûts.</span></div></div>${proj}`;
+}
+
+(function(){
+  const _v = viewOnboarding;
+  viewOnboarding = function(){
+    const redo = !!(state.profile && state.profile.plan);
+    if (!redo && !OBA.started && (!onb.d || onb.step === 0)) return obWelcomeHTML();
+    const h = _v(), d = onb.d, st = onb.step;
+    try {
+      const tp = document.createElement("template"); tp.innerHTML = h; const card = tp.content.querySelector(".obcard"); if (!card) return h;
+      card.classList.add("obx"); if (OBA.last !== st) { card.classList.add("ob-in"); OBA.last = st }
+      /* progression illustrée */
+      const pr = card.querySelector(".obprog"); if (pr) { const nav = document.createElement("div"); nav.className = "obsteps"; nav.innerHTML = OB_STEPS.map(([n, ic], i) => `<span class="${i < st ? "done" : i === st ? "on" : ""}">${A3.pict(ic)}<em>${n}</em></span>`).join(""); pr.before(nav) }
+      /* pictogrammes sur les cartes de choix */
+      card.querySelectorAll("[data-obset]").forEach(b => { const k = b.dataset.obset, p = A3.pict(k); if (p && !k.startsWith("theme|")) { b.classList.add("obpic"); b.insertAdjacentHTML("afterbegin", `<span class="obico">${p}</span>`) }
+        if (k.startsWith("theme|")) { b.classList.add("obtheme"); b.insertAdjacentHTML("afterbegin", obThemePreview(k.split("|")[1])) }
+        if (k.startsWith("dur|")) { const m = +k.split("|")[1], r = 9, L = 2 * Math.PI * r; b.classList.add("obpic"); b.insertAdjacentHTML("afterbegin", `<span class="obico"><svg viewBox="0 0 24 24" class="a3-pict"><circle cx="12" cy="12" r="${r}" stroke-opacity=".3"/><circle cx="12" cy="12" r="${r}" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L * (1 - m / 90)).toFixed(1)}" transform="rotate(-90 12 12)" stroke-linecap="round"/></svg></span>`) } });
+      /* sports en cartes illustrées */
+      const sp = card.querySelectorAll('[data-obtog^="sports|"]'); if (sp.length) { sp[0].parentElement.classList.add("obsports"); sp.forEach(b => { const k = b.dataset.obtog.split("|")[1]; b.insertAdjacentHTML("afterbegin", A3.pict(k) || A3.pict("obj|endurance")) }) }
+      const h2 = card.querySelector("h2");
+      if (st === 0) { const f = card.querySelector(".fgrid"), w = d.weight, hh = d.height;
+        const lab = `${hh ? `<text x="192" y="20" text-anchor="end" fill="#7CF3C1" font-size="13" font-weight="700">${esc(String(hh))} cm</text>` : ""}${w ? `<text x="192" y="372" text-anchor="end" fill="#7CF3C1" font-size="13" font-weight="700">${esc(String(w).replace(".", ","))} kg</text>` : ""}`;
+        const fig = document.createElement("div"); fig.className = "obhero"; fig.innerHTML = `<div class="obfig">${A3.body({ sex: d.sex, labels: lab })}</div>`;
+        if (f) { f.before(fig); fig.appendChild(f) } else if (h2) h2.after(fig) }
+      if (st === 2) card.querySelector(".row:last-of-type")?.insertAdjacentHTML("beforebegin", obRoutineHTML(d));
+      if (st === 3) card.querySelector(".obdays")?.parentElement.insertAdjacentHTML("afterend", obWeekHTML(d));
+      if (st === 4) { const f = card.querySelector(".fgrid"), M = d.meas || {}; const fig = document.createElement("div"); fig.className = "obhero obmeas";
+        fig.innerHTML = `<div class="obfig">${A3.body({ sex: d.sex, zones: true, fill: M, sel: OBA.zone, zl: OB_ZL })}</div>`; if (f) { f.before(fig); fig.appendChild(f) }
+        fig.insertAdjacentHTML("afterbegin", `<span class="meta obzhelp">Touche une zone de la silhouette pour remplir la mesure correspondante.</span>`) }
+      if (st === 5) card.querySelector(".row:last-of-type")?.insertAdjacentHTML("beforebegin", obWidgetsHTML());
+      if (st === 6) { const t = planTargets(d); card.querySelector(".wodtarget")?.insertAdjacentHTML("afterend", obPlanVizHTML(d, t)) }
+      return tp.innerHTML;
+    } catch (e) { console.warn("3D2Y onboarding art", e); return h }
+  };
+})();
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-obstart],[data-oblogin],[data-obzone]"); if (!t) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (t.dataset.obstart) { OBA.started = true; try { localStorage.setItem("3d2y-welcome", "1") } catch (x) {} render(); toTop(); return }
+  if (t.dataset.oblogin) { OBA.login = !OBA.login; render(); setTimeout(() => { const i = document.getElementById("acct-login"); if (i) i.focus() }, 40); return }
+  if (t.dataset.obzone) { const z = t.dataset.obzone, id = "ob-m-" + (z === "epaules" ? "poitrine" : z); OBA.zone = z; readOnb(); render(); setTimeout(() => { const i = document.getElementById(id); if (i) { i.focus(); i.scrollIntoView({ block: "center", behavior: "smooth" }) } }, 40) }
+}, true);
 
 /* ---------- render & events ---------- */
 function render(){

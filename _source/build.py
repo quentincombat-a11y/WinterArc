@@ -7,7 +7,7 @@ def rep(a,b,c=1):
     global page
     assert page.count(a)==c,(a[:80],page.count(a)); page=page.replace(a,b)
 # modules web dans le périmètre de l'appli
-rep("/* ---------- render & events ---------- */", open(ROOT+"/web/src/m9_web.js").read()+"\n/* ---------- render & events ---------- */")
+rep("/* ---------- render & events ---------- */", open(ROOT+"/web/src/m9_web.js").read()+"\n"+open(ROOT+"/web/src/m10_onb.js").read()+"\n/* ---------- render & events ---------- */")
 # fichiers locaux
 page=re.sub(r'/_blob/\$\{([^}]+)\}', r'${blobSrc(\1)}', page)
 page=re.sub(r'"/_blob/"\+([\w.]+)', r'blobSrc(\1)', page)
