@@ -148,10 +148,10 @@ nav.tabs{background:var(--glass)!important;-webkit-backdrop-filter:blur(20px) sa
 .rf-dchips .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 /* ===================== PHASE 2 : finition ===================== */
 /* navigation : plus rien de masqué derrière la barre */
-#scroller{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))!important;scroll-padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+#scroller{padding-bottom:calc(118px + var(--navlift,90px) + env(safe-area-inset-bottom,0px))!important;scroll-padding-bottom:calc(118px + var(--navlift,90px) + env(safe-area-inset-bottom,0px))}
 #app{padding-bottom:12px}
-nav.tabs{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
-@media (min-width:900px){#scroller{padding-bottom:32px!important}}
+nav.tabs{bottom:calc(var(--navlift,90px) + env(safe-area-inset-bottom,0px))!important}
+@media (min-width:900px){#scroller{padding-bottom:32px!important}nav.tabs{bottom:16px!important}}
 /* compacité */
 .card{padding:12px 14px;margin-bottom:10px}
 #app>.card+.card{margin-top:0}
