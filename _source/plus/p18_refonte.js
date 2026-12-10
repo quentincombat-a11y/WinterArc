@@ -5,6 +5,7 @@
    Nouveau stockage additif : collection "prefs" (préférences d'affichage).
    ===================================================================== */
 if (!EXTRA_COLLS.includes("prefs")) EXTRA_COLLS.push("prefs");
+if (!state.prefs) state.prefs = {};
 const RF = { ring: "", mealOpen: {}, editItem: "", measOpen: "", statPer: "30", statFrom: "", statTo: "", statAdd: false, scEdit: false, tip: {}, rest: null, noteOpen: false };
 const rfSafe = (f, d = "") => { try { return f() } catch (e) { console.warn("3D2Y", e); return d } };
 function rfPrefs(){ return (state.prefs && state.prefs.ui) || {} }
@@ -31,7 +32,7 @@ function rfFmtDate(k){ return rfSafe(() => fmtShort.format(parseKey(k)), k) }
 function rfChart(pts, o = {}){
   pts = (pts || []).filter(p => p && p.v != null && !isNaN(p.v));
   if (!pts.length) return `<p class="meta rf-empty">${esc(o.empty || "Pas encore de données sur cette période.")}</p>`;
-  const id = "c" + Math.random().toString(36).slice(2, 8), W = 320, H = o.h || 120, pad = 6;
+  const id = "c" + Math.random().toString(36).slice(2, 8), W = 320, H = o.h || 120, pad = 6; if (o.dec == null) o.dec = pts.some(p => Math.abs(p.v % 1) > 1e-9) ? 1 : 0;
   const vals = pts.map(p => p.v).concat(o.goal != null ? [o.goal] : []);
   let mn = o.zero ? 0 : Math.min(...vals), mx = Math.max(...vals); if (mx === mn) { mx += 1; mn -= o.zero ? 0 : 1 }
   const y = v => H - pad - (v - mn) / (mx - mn) * (H - pad * 2), u = o.unit || "", f = v => fmt(v, o.dec != null ? o.dec : (Math.abs(v) < 20 ? 1 : 0));

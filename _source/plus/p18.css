@@ -146,3 +146,60 @@ nav.tabs{background:var(--glass)!important;-webkit-backdrop-filter:blur(20px) sa
 .rf-dhead{margin:10px 0 2px}.rf-dhead h3{font-size:.9rem;margin:0}
 .rf-dchips{margin-top:8px}.rf-dchips .chip{padding:6px 10px;font-size:.8rem}
 .rf-dchips .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+/* ===================== PHASE 2 : finition ===================== */
+/* navigation : plus rien de masqué derrière la barre */
+#scroller{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))!important;scroll-padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+#app{padding-bottom:12px}
+nav.tabs{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
+@media (min-width:900px){#scroller{padding-bottom:32px!important}}
+/* compacité */
+.card{padding:12px 14px;margin-bottom:10px}
+#app>.card+.card{margin-top:0}
+.btn{min-height:40px;padding:8px 14px}
+.row{gap:8px;margin-top:8px}
+.rf-h{margin-bottom:6px}
+.lbl{font-size:.7rem}
+.meta{line-height:1.35}
+.rf-kpis{gap:6px;margin:4px 0}
+.chips{gap:6px}
+/* icônes : une seule taille, un seul traitement */
+.ico{width:20px!important;height:20px!important;object-fit:contain}
+.card h2 .ico,.ttl .ico{margin-right:6px;vertical-align:-4px}
+nav.tabs .tab img{width:24px;height:24px;object-fit:contain}
+nav.tabs .tab:not(.on) img{opacity:.6;filter:grayscale(.4)}
+nav.tabs .tab.on img{opacity:1;filter:none}
+/* anneaux */
+.rf-anim .rf-ring .val{animation:p2grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes p2grow{from{stroke-dashoffset:400}}
+.rf-leg .p.miss{color:var(--muted);font-style:italic}
+.rf-leg .p.over{color:var(--good);font-weight:650}
+.rf-leg:focus-visible,.rf-ring:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* eau à l'accueil : verres plus compacts */
+.rf-hwater .water{display:flex;flex-wrap:wrap;gap:2px}
+.rf-hwater .gl{width:34px;height:40px;padding:0}
+.rf-hwater .gl img{width:26px;height:34px;object-fit:contain}
+.p2-dname{background:none;border:0;color:inherit;padding:0;text-align:left;font:inherit;cursor:pointer}
+.p2-dq{display:flex;gap:6px;align-items:center;margin-top:4px}.p2-dq input{width:70px;font-size:16px;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+/* activité : 2 × 2 sur téléphone */
+@media (max-width:520px){.rf-act .rf-kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
+/* poids : carte compacte */
+.rf-weight .rf-kpis b{font-size:1.05rem}.rf-weight .rf-h{margin-bottom:2px}
+/* nutrition */
+.p2-k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){.p2-k4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.p2-est{display:block;font-size:.72rem}
+/* sport */
+.p2-sport button.p2-minor{opacity:.75;font-size:.8rem!important}
+.p2-atlink{margin:0 0 10px}
+.p2-row{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;text-align:left}
+.p2-advtog{grid-column:1/-1;justify-self:start;font-size:.78rem;padding:2px 0}
+.p2-adv{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:end;margin:0 0 6px 24px}
+.p2-adv label{display:flex;flex-direction:column;font-size:.68rem;color:var(--muted);gap:2px}
+.p2-adv input{font-size:16px;min-height:36px;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:0 8px;width:100%}
+/* profil */
+.p2-sec{display:block;margin:14px 4px 6px;text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+.p2-mus{margin:6px 0}.p2-mus .mchip.s{background:transparent;border:1px solid var(--line)}
+.p2-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.p2-goals label{display:flex;flex-direction:column;font-size:.72rem;color:var(--muted);gap:3px}
+.p2-goals input{font-size:16px;min-height:40px;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+@media (max-width:700px){.useg.p2-sport{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}.useg.p2-sport button{padding:7px 2px!important;font-size:.78rem!important;white-space:normal;line-height:1.15}}
