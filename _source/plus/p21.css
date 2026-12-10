@@ -83,3 +83,6 @@
 .obproj{width:100%;height:auto}
 @media (max-width:380px){.obnut{grid-template-columns:1fr;justify-items:center}}
 @media (max-width:559px){.obhero.obmeas{grid-template-columns:1fr}.obhero.obmeas .obfig{width:150px;justify-self:center}}
+/* pendant l'inscription : ni menu ni sélecteur de date, l'appli apparaît une fois le profil créé */
+body:has(.obcard) nav.tabs,body:has(.obwelcome) nav.tabs,body:has(.obcard) #daynav{display:none!important}
+body:has(.obcard) #scroller{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
