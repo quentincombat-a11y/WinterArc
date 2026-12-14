@@ -1568,6 +1568,17 @@ body.navtop .w3-ov{z-index:2147483100!important}
 .bj-week{width:100%;height:auto;display:block}
 .rf-seg button{font-size:14px;padding:0 4px}
 @media (max-width:559px){.useg.rf-seg{display:grid!important;grid-template-columns:repeat(3,1fr);gap:3px}.useg.rf-seg button{min-width:0}}
+.bj-rings{display:block;flex:none}
+.bj-rings .bj-r1,.bj-rings .bj-r2{transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)}
+.bj-rv{font:700 13.5px var(--display)}
+.bj-ru{font-size:7.5px;fill:var(--muted)}
+.bj-wm{display:flex;align-items:center;gap:16px}
+.bj-ws{display:grid;gap:8px;min-width:0;flex:1}
+.bj-wl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline;font-size:14px;color:var(--muted)}
+.bj-wl b{text-align:right;color:var(--fg);font-size:17px}
+.bj-wl i,.bj-wd i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.bj-wd{display:grid;gap:6px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.bj-wd b{color:var(--fg);float:right}
 .obgrid{display:grid;gap:8px}.obgrid.two{grid-template-columns:1fr 1fr}.obgrid.three{grid-template-columns:repeat(3,1fr)}.obgrid.four{grid-template-columns:repeat(4,1fr)}
 .obopt{display:grid;gap:2px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);font:inherit}
 .obgrid.two .obopt,.obgrid.three .obopt,.obgrid.four .obopt{text-align:center}
@@ -9218,12 +9229,39 @@ NAV_GROUP.bilan = "jour";
 /* sélecteur de date visible sur le bilan */
 (function(){ const _r = render; render = function(){ const o = _r.apply(this, arguments); if (state.tab === "bilan") { const n = document.getElementById("daynav"); if (n) n.hidden = false } return o } })();
 /* widget d'accueil */
+/* widget d'accueil : deux anneaux, dépensé (extérieur) et mangé (intérieur) */
+function bjRings(B, size){
+  const out = Math.max(1, B.out), inn = B.inn || 0, R1 = 44, R2 = 33, L1 = 2 * Math.PI * R1, L2 = 2 * Math.PI * R2, p2 = Math.min(1.25, inn / out), d = B.inn != null ? B.out - B.inn : null;
+  const over = p2 > 1 ? Math.min(.25, p2 - 1) : 0;
+  return `<svg viewBox="0 0 110 110" class="bj-rings" style="width:${size}px;height:${size}px" role="img" aria-label="Dépensé ${Math.round(B.out)} kcal, mangé ${Math.round(inn)} kcal">
+    <circle cx="55" cy="55" r="${R1}" fill="none" stroke="var(--primary-light,#8EB99B)" stroke-opacity=".22" stroke-width="10"/>
+    <circle cx="55" cy="55" r="${R1}" fill="none" stroke="var(--primary-light,#8EB99B)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L1.toFixed(1)}" stroke-dashoffset="0" transform="rotate(-90 55 55)" class="bj-r1"/>
+    <circle cx="55" cy="55" r="${R2}" fill="none" stroke="var(--c-prot)" stroke-opacity=".16" stroke-width="10"/>
+    <circle cx="55" cy="55" r="${R2}" fill="none" stroke="var(--c-prot)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L2.toFixed(1)}" stroke-dashoffset="${(L2 * (1 - Math.min(1, p2))).toFixed(1)}" transform="rotate(-90 55 55)" class="bj-r2"/>
+    ${over ? `<circle cx="55" cy="55" r="${R2}" fill="none" stroke="var(--warn)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(L2 * over).toFixed(1)} ${L2.toFixed(1)}" transform="rotate(-90 55 55)"/>` : ""}
+    <text x="55" y="${size < 120 ? 58 : 53}" text-anchor="middle" class="bj-rv" style="fill:${d == null ? "var(--muted)" : d >= 0 ? "var(--good)" : "var(--warn)"}">${d == null ? "–" : (d >= 0 ? "−" : "+") + Math.abs(Math.round(d)).toLocaleString("fr-FR")}</text>
+    ${size >= 120 ? `<text x="55" y="67" text-anchor="middle" class="bj-ru">${d == null ? "aucun repas" : d >= 0 ? "kcal de déficit" : "kcal de surplus"}</text>` : ""}</svg>`;
+}
 if (typeof w3Register === "function") {
-  w3Register("balance", { n: "Dépensé contre mangé", sizes: ["S", "M"], go: "bilan",
-    r(sz){ const B = bjRows(state.sel); if (!B) return ""; const d = B.inn != null ? B.out - B.inn : null, mx = Math.max(B.out, B.inn || 0, 1);
-      if (sz === "S") return `${w3T("Bilan du jour")}${w3Big(d == null ? "–" : (d >= 0 ? "−" : "+") + Math.abs(Math.round(d)).toLocaleString("fr-FR"), "kcal", d == null ? "" : d >= 0 ? "var(--good)" : "var(--warn)")}<span class="meta">${d == null ? "aucun repas" : d >= 0 ? "déficit estimé" : "surplus estimé"}</span>`;
-      return `${w3T("Dépensé contre mangé")}<div class="bj-cmp"><div class="bj-l"><span>Dépensé</span><b class="num">≈ ${Math.round(B.out).toLocaleString("fr-FR")}</b></div><div class="bj-bar"><i style="width:${(B.out / mx * 100).toFixed(1)}%;background:var(--primary-light,#8EB99B)"></i></div><div class="bj-l"><span>Mangé</span><b class="num">${B.inn != null ? Math.round(B.inn).toLocaleString("fr-FR") : "–"}</b></div><div class="bj-bar"><i style="width:${((B.inn || 0) / mx * 100).toFixed(1)}%;background:var(--c-prot)"></i></div></div><span class="meta">${d == null ? "Aucun repas saisi" : (d >= 0 ? "Déficit" : "Surplus") + " ≈ " + Math.abs(Math.round(d)).toLocaleString("fr-FR") + " kcal (estimation)"}</span>` } });
-  w3Lib({ c: "quotidien", t: "balance", n: "Dépensé contre mangé", s: "M", o: {} }); w3Lib({ c: "nutrition", t: "balance", n: "Bilan du jour (déficit)", s: "S", o: {} });
+  w3Register("balance", { n: "Dépensé contre mangé", sizes: ["S", "M", "L"], go: "bilan",
+    r(sz){ const B = bjRows(state.sel); if (!B) return ""; const d = B.inn != null ? B.out - B.inn : null;
+      const leg = `<div class="bj-wl"><span><i style="background:var(--primary-light,#8EB99B)"></i>Dépensé</span><b class="num">≈ ${Math.round(B.out).toLocaleString("fr-FR")}</b><span><i style="background:var(--c-prot)"></i>Mangé</span><b class="num">${B.inn != null ? Math.round(B.inn).toLocaleString("fr-FR") : "–"}</b></div>`;
+      if (sz === "S") return `${w3T("Bilan du jour")}<div class="w3-center">${bjRings(B, 96)}</div>`;
+      const main = `${w3T("Dépensé contre mangé", `<span class="meta">kcal</span>`)}<div class="bj-wm">${bjRings(B, 132)}<div class="bj-ws">${leg}<span class="meta">${d == null ? "Ajoute un repas pour voir ton bilan." : (d >= 0 ? "Déficit" : "Surplus") + " estimé : la dépense est une estimation."}</span></div></div>`;
+      if (sz === "M") return main;
+      const E = B.E; return main + `<div class="bj-wd">${B.R.map(r => `<span><i style="background:${r.c}"></i>${esc(r.n)} <b class="num">${Math.round(r.v).toLocaleString("fr-FR")}</b></span>`).join("")}</div>` } });
+  w3Lib({ c: "quotidien", t: "balance", n: "Dépensé contre mangé", s: "M", o: {} }); w3Lib({ c: "nutrition", t: "balance", n: "Bilan du jour (anneaux)", s: "S", o: {} });
+  /* accueil par défaut : juste après les anneaux du jour */
+  (function(){ const _d = w3Default; w3Default = function(){ const L = _d(); if (!L.some(x => x.t === "balance")) L.splice(1, 0, { id: "d8", t: "balance", s: "M", o: {} }); return L } })();
+  /* une seule fois : ajouté sur l'accueil déjà personnalisé, après les anneaux */
+  (function(){ let n = 0; const t = setInterval(() => { n++; if (n > 120) { clearInterval(t); return }
+    if (state.status !== "ready" || !state.prefs || !(state.loaded && state.loaded.prefs)) return; clearInterval(t);
+    const P = rfPrefs(); if (P.b26) return; const h = state.prefs.home;
+    const done = () => rfSetPref({ b26: 1 });
+    if (!h || !Array.isArray(h.items) || h.items.some(x => x.t === "balance")) { done(); return }
+    const items = JSON.parse(JSON.stringify(h.items)), i = items.findIndex(x => x.t === "rings");
+    items.splice(i >= 0 ? i + 1 : 0, 0, { id: w3Id(), t: "balance", s: "M", o: {} });
+    w3Save(items, "widget ajouté (Dépensé contre mangé)").then(done).then(() => { if (state.tab === "accueil") render() }) }, 800) })();
 }
 document.addEventListener("click", e => { const g = e.target.closest && e.target.closest("[data-bjday]"); if (!g) return; e.preventDefault(); e.stopImmediatePropagation(); state.sel = g.dataset.bjday; render() }, true);
 
