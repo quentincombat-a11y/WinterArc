@@ -1,0 +1,10 @@
+/* ---------- menu en bas : jamais sous une barre d'outils ou le clavier ---------- */
+@media (max-width:899px){
+nav.tabs{bottom:calc(var(--navlift,30px) + var(--vvgap,0px) + env(safe-area-inset-bottom,0px))!important}
+/* ---------- menu en haut (par défaut dans l'app Claude) ---------- */
+body.navtop nav.tabs{top:calc(env(safe-area-inset-top,0px) + 8px)!important;bottom:auto!important}
+body.navtop #scroller{padding-top:calc(84px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;scroll-padding-top:90px}
+body.navtop::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(84px + env(safe-area-inset-top,0px));background:var(--bg);z-index:2147482999;pointer-events:none}
+body.navtop .mu-head,body.navtop .w3-ebar{top:0!important}
+body.navtop .w3-ov{z-index:2147483100!important}
+}
