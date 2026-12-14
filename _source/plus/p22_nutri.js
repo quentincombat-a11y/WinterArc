@@ -24,7 +24,7 @@ function njAddHTML(legacy){
   return `<section class="card nj-add${legacy ? " rf-addmeal" : ""}"><div class="nj-btns"><button class="btn nj-big" data-fbopen="1"><svg class="a3-pict" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 21V3c2.5 1.5 3.5 4 3.5 7s-1.5 4-3.5 4"/></svg>Ajouter un repas</button>
     <button class="btn ghost nj-big" data-rfdrinks="1"><svg class="a3-pict" viewBox="0 0 24 24"><path d="M6 3h12l-1.5 17a1.5 1.5 0 0 1-1.5 1.3H9a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M6.6 9h10.8"/></svg>${PXD.open ? "Fermer" : "Ajouter une boisson"}</button></div>
     ${legacy || ""}${picker}
-    <div class="nj-links"><button class="linkbtn" data-goto="journee">Bilan énergétique</button><button class="linkbtn" data-goto="nutriplan">Plan repas</button><button class="linkbtn" data-goto="suivihist">Historique</button></div></section>`;
+    <div class="nj-links"><button class="linkbtn" data-goto="bilan">Dépensé contre mangé</button><button class="linkbtn" data-goto="nutriplan">Plan repas</button><button class="linkbtn" data-goto="suivihist">Historique</button></div></section>`;
 }
 function njJournalHTML(){
   const k = state.sel, d = day(k), R = njRows(k), E = rfSafe(() => energy(k), {}), eaten = E.eaten;
