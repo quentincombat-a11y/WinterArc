@@ -1,0 +1,145 @@
+/* ===================== MUSCULATION : préparation, séance, bilan ===================== */
+.mu{display:grid;gap:14px;--mu-g:#35E58A;--mu-g2:#16A765;--mu-g3:#087A4B;grid-column:1/-1}
+.mu h1{margin:0;font:800 2rem/1.05 var(--display,inherit);letter-spacing:-.02em}
+.mu-ph{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:2px 2px 0}
+.mu-dots{width:42px;height:42px;border-radius:50%;border:0;background:var(--sunk,rgba(255,255,255,.06));color:var(--fg);font-size:.9rem;letter-spacing:1px;flex:none}
+.mu-meta{display:flex;gap:18px;color:var(--muted);font-size:.95rem;padding:0 2px}
+.mu-anat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:center;padding:14px;border-radius:20px;background:var(--surface)}
+.mu-anf{display:grid;place-items:center}
+.mu-map{width:100%;max-width:240px;height:auto;display:block;border-radius:12px}
+.mu-mapph{opacity:.6;max-width:140px}
+.mu-ang{display:grid;gap:9px;align-content:center}
+.mu-ang b{font-size:1rem;margin-bottom:2px}
+.mu-ang span{display:flex;align-items:center;gap:9px;font-size:.98rem}
+.mu-ang i{width:10px;height:10px;border-radius:50%;background:var(--mu-g);box-shadow:0 0 10px color-mix(in srgb,var(--mu-g) 60%,transparent)}
+.mu-kpi{display:grid;grid-template-columns:repeat(3,1fr);border-radius:18px;background:var(--surface);padding:12px 4px}
+.mu-kpi>div{display:grid;justify-items:center;gap:3px;padding:2px 6px;border-left:1px solid var(--line)}
+.mu-kpi>div:first-child{border-left:0}
+.mu-kpi b{font:700 1.3rem/1.1 var(--display,inherit);white-space:nowrap}
+.mu-kpi span{font-size:.78rem;color:var(--muted)}
+.mu-k1{grid-template-columns:1fr;padding:8px}
+.mu-go{min-height:56px;border-radius:18px!important;font-size:1.08rem!important;font-weight:700;background:linear-gradient(180deg,var(--mu-g),var(--mu-g2))!important;color:#03140C!important;border:0!important;box-shadow:0 10px 26px color-mix(in srgb,var(--mu-g) 30%,transparent)}
+.mu-go.mu-arm{background:var(--warn,#F5B94B)!important}
+.mu-lh{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 0}
+.mu-lh b{font-size:1.15rem}
+.mu-plist{display:grid;border-radius:18px;background:var(--surface);overflow:hidden}
+.mu-pr{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+.mu-pr:first-child{border-top:0}
+.mu-prm{flex:1;display:grid;grid-template-columns:52px minmax(0,1fr) auto 18px;gap:12px;align-items:center;padding:10px 12px;background:none;border:0;color:var(--fg);text-align:left;font:inherit;min-height:68px}
+.mu-th{width:52px;height:52px;border-radius:12px;object-fit:contain;background:var(--sunk,rgba(255,255,255,.05));padding:4px}
+.mu-prt{display:grid;gap:2px;min-width:0}
+.mu-prt b{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-prt .meta{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-prn{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.mu-chev{color:var(--muted);font-size:1.1rem}
+.mu-ord{display:flex;gap:4px;padding-left:10px}
+.mu-ord .ib,.mu-step .ib{width:40px;height:40px;border-radius:12px;border:0;background:var(--sunk,rgba(255,255,255,.06));color:var(--fg);font-size:1.1rem}
+.mu-pra{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:0 12px 12px 76px}
+.mu-step{display:flex;align-items:center;gap:10px}.mu-step b{min-width:22px;text-align:center;font-size:1.05rem}
+.mu-pbtn{display:flex;gap:6px;flex-wrap:wrap}
+.mu-skip{display:grid;gap:6px;padding:0 2px}.mu-skr{display:flex;justify-content:space-between;align-items:center}
+.mu-foot{text-align:center;margin:0}
+/* ----- séance ----- */
+.mu-head{position:sticky;top:0;z-index:7;display:grid;gap:8px;padding:12px 12px 10px;margin:0 -4px;border-radius:0 0 20px 20px;background:color-mix(in srgb,var(--bg,#080D0B) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mu-hr{display:grid;grid-template-columns:40px minmax(0,1fr) 42px;align-items:center;gap:6px}
+.mu-back{width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--fg);font-size:1.7rem;line-height:1}
+.mu-ht{display:grid;justify-items:center;text-align:center;min-width:0}
+.mu-ht b{font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mu-ht .meta{font-size:.82rem}
+.mu-prog{height:5px;border-radius:3px;background:var(--sunk,rgba(255,255,255,.07));overflow:hidden}
+.mu-prog i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--mu-g2),var(--mu-g));transition:width .4s}
+.mu-pl{text-align:center;font-size:.78rem}
+.mu-rest{display:grid;grid-template-columns:1fr 52px;gap:8px}
+.mu-rb{min-height:48px;border-radius:16px;border:0;background:var(--sunk,rgba(255,255,255,.06));color:var(--fg);font:600 1rem inherit}
+.mu-rb b{color:var(--accent)}
+.mu-play{min-height:48px;border-radius:16px;border:0;background:var(--mu-g2);color:#03140C;font-size:1.1rem}
+.mu-rpick{justify-content:center}
+.mu-cards{display:grid;gap:12px}
+.mu-card .ex{border-radius:20px!important;border:1px solid transparent!important;background:var(--surface)!important;padding:12px!important}
+.mu-card .exopen{border-color:color-mix(in srgb,var(--mu-g) 55%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--mu-g) 20%,transparent),0 12px 30px rgba(0,0,0,.25)}
+.mu-card .ex-sum{position:relative}
+.mu-card .thumb{width:56px!important;height:56px!important;border-radius:12px!important}
+.mu-card .ex-name{font-size:1.05rem;font-weight:700}
+.mu-mus{display:block;font-size:.84rem;color:var(--muted);margin:1px 0}
+.mu-cp{position:absolute;left:68px;right:48px;bottom:-4px;height:3px;border-radius:2px;background:var(--sunk,rgba(255,255,255,.06))}
+.mu-cp::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:2px;background:var(--mu-g)}
+.mu-done .ex-name::after{content:" ✓";color:var(--mu-g)}
+.mu-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--sunk,rgba(255,255,255,.05))}
+.mu-tabs button{min-height:36px;border:0;border-radius:11px;background:none;color:var(--muted);font:600 .86rem inherit}
+.mu-tabs button.on{background:var(--mu-g2);color:#03140C}
+.mu-pane:empty{display:none}
+.mu-pane{display:grid;gap:10px}
+.mu-det{display:grid;gap:10px}
+.mu-fld{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.mu-fld input,.mu-fld textarea{font-size:16px}
+.mu-quick{display:grid;gap:4px}
+.mu-quick:empty{display:none}
+.mu-quick .coach{font-size:.86rem}
+.mu-hist{display:grid;gap:2px}
+.mu-hrw{display:grid;grid-template-columns:78px minmax(0,1fr) 18px;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.mu-card .sets{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 58px 50px!important;gap:6px 8px!important;align-items:center}
+.mu-card .sets .hd{font-size:.76rem;color:var(--muted);text-align:center}
+.mu-card .sets input{min-height:46px;text-align:center;font-size:17px!important;font-weight:600;border-radius:12px!important;border:0!important;background:var(--sunk,rgba(255,255,255,.06))!important}
+.mu-card .sets input:focus{outline:2px solid var(--mu-g);outline-offset:0}
+.mu-card .sets .sn{text-align:center;font-weight:700;color:var(--muted)}
+.mu-card .sets .wtag{font-size:.78rem;padding:6px 0;border-radius:9px;background:var(--sunk,rgba(255,255,255,.06))}
+.mu-card .setok{width:46px!important;height:46px!important;border-radius:13px!important;font-size:1.15rem!important;transition:transform .12s,background .2s}
+.mu-card .setok.on{background:var(--mu-g2)!important;border-color:var(--mu-g2)!important;color:#03140C!important;transform:scale(1.02)}
+.mu-card .setok.on.mu-undo{background:var(--warn,#F5B94B)!important;border-color:var(--warn,#F5B94B)!important}
+.mu-card .setok:active{transform:scale(.92)}
+.mu-card .ex-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.mu-addset{font-weight:700;color:var(--mu-g)!important;font-size:.95rem}
+.mu-restpill{border-radius:999px!important;padding:8px 14px!important;background:var(--sunk,rgba(255,255,255,.06))!important;border:0!important}
+.mu-card .addwarm{font-size:.86rem}
+/* ----- remplacement ----- */
+.mu-swap{display:grid;gap:10px}
+.mu-fil{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.mu-fil .chip{flex:none}
+.mu-alt{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border:0;border-radius:14px;background:none;color:var(--fg);text-align:left;font:inherit}
+.mu-alt .mu-th{width:44px;height:44px}
+.mu-alt.on{background:color-mix(in srgb,var(--mu-g) 14%,transparent)}
+.mu-alt:active{background:var(--sunk,rgba(255,255,255,.06))}
+.mu-tag{font-size:.7rem;padding:4px 8px;border-radius:999px;background:var(--sunk,rgba(255,255,255,.06));color:var(--muted);white-space:nowrap}
+.mu-tag.same{background:color-mix(in srgb,var(--mu-g) 18%,transparent);color:var(--mu-g)}
+.mu-addsheet .addpick{border:0;padding:0}
+/* ----- bilan ----- */
+.mu-sum{justify-items:stretch}
+.mu-ok{justify-self:center;width:84px;height:84px;margin-top:6px}
+.mu-ok svg{width:100%;height:100%;fill:none;stroke:var(--mu-g);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--mu-g) 55%,transparent))}
+.mu-ok circle{stroke-dasharray:176;stroke-dashoffset:176;animation:muok .7s ease forwards}.mu-ok path{stroke-dasharray:40;stroke-dashoffset:40;animation:muok .4s .55s ease forwards}
+@keyframes muok{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mu-ok circle,.mu-ok path{animation:none;stroke-dashoffset:0}}
+.mu-st{text-align:center;font-size:1.7rem!important}
+.mu-ss{text-align:center;margin:-8px 0 0}
+.mu-sc{display:grid;gap:8px;padding:14px;border-radius:18px;background:var(--surface)}
+.mu-sch{display:flex;justify-content:space-between;align-items:center}
+.mu-rr{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;padding:4px 0}
+.mu-gb{display:grid;grid-template-columns:88px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:.92rem}
+.mu-gb i{height:8px;border-radius:4px;background:var(--sunk,rgba(255,255,255,.07));overflow:hidden}
+.mu-gb u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--mu-g2),var(--mu-g))}
+.mu-gb b{text-align:right;font-weight:600;font-size:.86rem}
+.mu-cmp{display:flex;gap:18px;flex-wrap:wrap}
+.mu-feel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mu-feel button{min-height:44px;border-radius:12px;border:0;background:var(--sunk,rgba(255,255,255,.06));color:var(--fg);font:600 .78rem inherit}
+.mu-feel button.on{background:var(--mu-g2);color:#03140C}
+.mu-sumb{display:flex;justify-content:center;gap:18px}
+/* ----- volume par muscle ----- */
+.mu-vol .mu-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);align-items:center}
+.mu-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.mu-leg i.d{background:var(--mu-g,#35E58A)}.mu-leg i.n{background:#087A4B}
+.mu-vr{display:grid;grid-template-columns:92px minmax(0,1fr) 42px;gap:10px;align-items:center;width:100%;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);font:inherit;text-align:left}
+.mu-vb{display:flex;height:9px;border-radius:5px;background:var(--sunk,rgba(255,255,255,.07));overflow:hidden}
+.mu-vb i{display:block;background:#35E58A}.mu-vb u{display:block;background:#087A4B}
+.mu-vr b{text-align:right}
+.mu-vd{display:grid;gap:3px;padding:0 0 10px;font-size:.86rem;color:var(--muted)}
+.mu-vd b{color:var(--fg)}
+.mu-coef summary{cursor:pointer;color:var(--accent);font-size:.9rem;padding:6px 0}
+/* ----- séance en cours : concentration ----- */
+body:has(.mu-live) .p2-sport,body:has(.mu-live) #daynav{display:none!important}
+#timerbar.mu-flash{animation:muflash .3s ease-in-out 6 alternate}
+@keyframes muflash{to{box-shadow:0 0 0 10px color-mix(in srgb,#35E58A 55%,transparent);transform:scale(1.06)}}
+@media (min-width:700px){.mu-anat{grid-template-columns:280px 1fr}.mu-kpi b{font-size:1.5rem}}
+.mu-card.exw{border:0!important;margin:0!important;padding:0!important}
+.mu-cards>.exw+.exw{border-top:0!important}
+.mu-more{display:flex;flex-wrap:wrap;gap:8px}.mu-more .btn{flex:1 1 auto}
+.mu-card .setctl [data-addset]{display:none}
+.mu-card .setctl{gap:8px}.mu-card .setctl .ib{width:40px;height:40px;border-radius:12px}
