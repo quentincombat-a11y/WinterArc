@@ -226,7 +226,7 @@ nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:re
 .mchip.s{background:var(--sunk);color:var(--muted)}
 .ex-body{display:grid;gap:10px}
 .exvisu{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;background:var(--sunk);border-radius:12px;padding:8px}
-.exvisu img{width:120px;height:120px;border-radius:8px;display:block;background:#0f161b}
+.exvisu img{width:120px;height:120px;border-radius:8px;display:block;background:transparent}
 .exvisu-ph{width:120px;height:120px;border-radius:8px;background:#0f161b;color:#9fb3bf;font-size:.7rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
 .exvisu-t{display:grid;gap:5px;font-size:.8rem;line-height:1.35}
 .exvisu-t i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
@@ -1389,6 +1389,149 @@ body:has(.mu-live) .p2-sport,body:has(.mu-live) #daynav{display:none!important}
 .mu-more{display:flex;flex-wrap:wrap;gap:8px}.mu-more .btn{flex:1 1 auto}
 .mu-card .setctl [data-addset]{display:none}
 .mu-card .setctl{gap:8px}.mu-card .setctl .ib{width:40px;height:40px;border-radius:12px}
+
+/* =====================================================================
+   3D2Y — DESIGN SYSTEM « APPLE PREMIUM / EMERALD EDITION » (déc. 2026)
+   Feuille chargée en dernier : elle centralise les jetons (couleurs,
+   rayons, espacements, typographie) et harmonise les composants communs.
+   Aucune règle fonctionnelle, aucun élément masqué.
+   ===================================================================== */
+:root,:root[data-theme="dark"]{
+  /* mode sombre */
+  --bg:#101713; --surface:#19231D; --sunk:#202C25; --line:#29362D; --fg:#F2F5F2; --muted:#A1ADA4;
+  --primary:#52B77C; --primary-dark:#2D7650; --primary-light:#3C8C5E; --mint:#1F3328;
+  --accent:#52B77C; --accent-soft:#1F3328; --on-accent:#FFFFFF;
+  --c-kcal:#52B77C; --c-prot:#5B9BF0; --c-carb:#F2A13B; --c-fat:#F07D6B; --c-fib:#B7A56B; --c-act:#F2A13B; --c-h2o:#6FB8E0;
+  --good:#52B77C; --bad:#F06B60; --warn:#F2A13B; --info:#7FB2E8;
+  --good-soft:#1F3328; --bad-soft:#3A2220; --warn-soft:#3A2E1C;
+  --glass:rgba(25,35,29,.82); --glass-line:rgba(255,255,255,.06);
+  --shadow:0 1px 2px rgba(0,0,0,.25);
+  --r-xs:12px; --r-sm:14px; --r-card:20px; --r-ctl:14px; --r-lg:22px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --sp:16px;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",system-ui,sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F7F9F6; --surface:#FFFFFF; --sunk:#F0F4F0; --line:#E9EDE9; --fg:#18231D; --muted:#849087;
+  --primary:#419B69; --primary-dark:#246344; --primary-light:#8EB99B; --mint:#E7F1E9;
+  --accent:#419B69; --accent-soft:#E7F1E9; --on-accent:#FFFFFF;
+  --c-kcal:#419B69; --c-prot:#3478F6; --c-carb:#F08C1A; --c-fat:#F06A55; --c-fib:#9C8A4F; --c-act:#F08C1A; --c-h2o:#4AA3D8;
+  --good:#419B69; --bad:#E5484D; --warn:#E08A0B; --info:#5B8DD9;
+  --good-soft:#E7F1E9; --bad-soft:#FDECEC; --warn-soft:#FDF1E0;
+  --glass:rgba(255,255,255,.86); --glass-line:rgba(24,35,29,.06);
+  --shadow:0 1px 2px rgba(24,35,29,.04),0 4px 16px rgba(24,35,29,.04);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme]){
+  --bg:#F7F9F6; --surface:#FFFFFF; --sunk:#F0F4F0; --line:#E9EDE9; --fg:#18231D; --muted:#849087;
+  --primary:#419B69; --primary-dark:#246344; --primary-light:#8EB99B; --mint:#E7F1E9;
+  --accent:#419B69; --accent-soft:#E7F1E9; --on-accent:#FFFFFF;
+  --c-kcal:#419B69; --c-prot:#3478F6; --c-carb:#F08C1A; --c-fat:#F06A55; --c-act:#F08C1A; --c-h2o:#4AA3D8;
+  --good:#419B69; --bad:#E5484D; --warn:#E08A0B; --info:#5B8DD9; --good-soft:#E7F1E9; --bad-soft:#FDECEC; --warn-soft:#FDF1E0;
+  --glass:rgba(255,255,255,.86); --glass-line:rgba(24,35,29,.06); --shadow:0 1px 2px rgba(24,35,29,.04),0 4px 16px rgba(24,35,29,.04); color-scheme:light }}
+
+/* ---------- typographie ---------- */
+html,body{font-family:var(--body)!important;background:var(--bg)!important;color:var(--fg)}
+body{font-size:16px;line-height:1.42;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+h1,h2,h3,.hmid,.hbig{font-family:var(--display)!important;letter-spacing:-.02em}
+h1{font-size:28px;font-weight:700}
+.card h2,section>h2,.rf-h h2,.w3-t{font-size:19px!important;font-weight:650!important;letter-spacing:-.015em}
+.w3-S .w3-t{font-size:13px!important}
+.meta,.lbl{font-size:13px}
+.lbl{color:var(--muted);font-weight:600;letter-spacing:.01em}
+.brand h1{font-family:"Anton",var(--display)!important;letter-spacing:.04em!important}
+.big,.hbig,.w3-big,.mu-kpi b,.nj-tot b{font-family:var(--display)!important;font-weight:700!important;letter-spacing:-.02em}
+
+/* ---------- cartes : blanches, sans bordure, ombre très légère ---------- */
+.card{background:var(--surface)!important;border:0!important;border-radius:var(--r-card)!important;box-shadow:var(--shadow)!important;padding:var(--sp)!important}
+.card .card{box-shadow:none!important;background:var(--sunk)!important}
+.mu-anat,.mu-kpi,.mu-plist,.mu-sc,.mu-card .ex{background:var(--surface)!important;box-shadow:var(--shadow)}
+.mu-card .ex{border-radius:var(--r-card)!important}
+
+/* ---------- boutons ---------- */
+.btn{min-height:44px;border-radius:var(--r-ctl)!important;font-weight:600!important;font-size:16px;letter-spacing:-.01em;background:var(--accent)!important;color:var(--on-accent)!important;border:0!important;box-shadow:none!important}
+.btn.sm{min-height:36px;font-size:14px}
+.btn.ghost,.btn.secondary{background:var(--accent-soft)!important;color:var(--primary-dark,var(--accent))!important}
+:root:not([data-theme="light"]) .btn.ghost{color:var(--fg)!important;background:var(--sunk)!important}
+.btn.danger,.btn.ghost.danger{background:var(--bad-soft)!important;color:var(--bad)!important}
+.btn:disabled{opacity:.45}
+.btn.done{background:var(--accent-soft)!important;color:var(--accent)!important}
+.mu-go,.obw-go{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important}
+.mu-go.mu-arm{background:var(--warn)!important}
+.linkbtn{color:var(--accent)!important;font-weight:600}
+.ib,.mu-dots{background:var(--sunk)!important;border:0!important;color:var(--fg)!important}
+
+/* ---------- champs et sélecteurs ---------- */
+input[type=text],input[type=number],input[type=email],input[type=time],input[type=date],input:not([type]),select,textarea{font-size:16px!important;border-radius:var(--r-xs)!important;border:1px solid var(--line)!important;background:var(--sunk)!important;color:var(--fg)!important;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)!important}
+.mu-card .sets input{border:0!important;min-height:46px}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);min-height:0}
+
+/* ---------- puces, badges, onglets ---------- */
+.chip{border-radius:999px!important;border:0!important;background:var(--sunk)!important;color:var(--fg)!important;min-height:36px;font-weight:500}
+.chip.on{background:var(--accent)!important;color:var(--on-accent)!important}
+.pill,.badge{border-radius:999px}
+.pill.acc{background:var(--accent-soft)!important;color:var(--accent)!important}
+.useg,.seg,.rf-seg,.mu-tabs{background:var(--sunk)!important;border:0!important;border-radius:var(--r-sm)!important;padding:3px!important}
+.useg button,.seg button,.mu-tabs button{border-radius:11px!important;color:var(--muted)!important;font-weight:600;min-height:36px}
+.useg button.on,.seg button.on,.mu-tabs button.on{background:var(--surface)!important;color:var(--fg)!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important}
+:root:not([data-theme="light"]) .useg button.on,:root:not([data-theme="light"]) .mu-tabs button.on{background:var(--surface)!important;color:var(--accent)!important}
+
+/* ---------- barres et anneaux ---------- */
+.bar,.w3-bar,.mu-prog,.mu-vb,.mu-gb i{background:var(--sunk)!important}
+.bar i,.mu-prog i,.mu-gb u,.mu-vb i{background:var(--accent)!important}
+.mu-vb u{background:var(--primary-light)!important}
+.mu-leg i.d{background:var(--accent)}.mu-leg i.n{background:var(--primary-light)}
+
+/* ---------- navigation : barre fixe, icônes sobres, sélection émeraude ---------- */
+nav.tabs{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:0 8px 30px rgba(24,35,29,.10)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+nav.tabs .tab{color:var(--muted)!important;font-weight:600}
+nav.tabs .tab.on,nav.tabs .tab[aria-selected="true"]{color:var(--accent)!important;background:var(--accent-soft)!important}
+nav.tabs .tab img{filter:none}
+
+/* ---------- alertes, notifications, confirmations, états ---------- */
+.notice{border-radius:var(--r-xs)!important;background:var(--accent-soft)!important;color:var(--fg)!important;border:0!important}
+.fwarn,.notice.warn{background:var(--warn-soft)!important;color:var(--fg)!important}
+.okc{color:var(--good)!important}.warnc{color:var(--warn)!important}
+.w3-ov,.pxm-ov{background:rgba(16,23,19,.36)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.w3-sheet{background:var(--bg)!important;border:0!important;box-shadow:0 -8px 40px rgba(0,0,0,.12)}
+.w3-sh,.w3-cats{background:var(--bg)!important}
+details>summary{color:var(--accent);font-weight:600}
+.rf-empty,p.empty,.w3-emptyw,.a3-empty{color:var(--muted)}
+
+/* ---------- liste et en-têtes ---------- */
+#daynav button,.daynav button{border-radius:var(--r-sm)!important;border:0!important;background:var(--surface)!important;box-shadow:var(--shadow)}
+.mu-head{background:color-mix(in srgb,var(--bg) 90%,transparent)!important}
+.mu-rb{background:var(--surface)!important;box-shadow:var(--shadow)}
+.mu-play{background:var(--accent)!important;color:var(--on-accent)!important}
+.mu-card .setok{border:1.5px solid var(--line)!important;background:transparent!important;color:var(--muted)!important}
+.mu-card .setok.on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
+.mu-card .exopen{border:1.5px solid var(--accent)!important;box-shadow:var(--shadow)!important}
+.mu-tag.same{background:var(--accent-soft)!important;color:var(--accent)!important}
+.mu-ang i{background:var(--accent)!important;box-shadow:none!important}
+.mu-ok svg{stroke:var(--accent)!important;filter:none!important}
+.mu{--mu-g:var(--accent);--mu-g2:var(--accent);--mu-g3:var(--primary-dark)}
+.mu-feel button.on,.w3-szr button.on,.w3-dots span.ok,.obsteps .on .a3-pict{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important}
+.w3-ebar{background:color-mix(in srgb,var(--surface) 94%,transparent)!important;border:0!important;box-shadow:var(--shadow)}
+.w3-grip,.w3-cb .ib,.w3-szr button{background:var(--surface)!important;border:1px solid var(--line)!important}
+.w3-e>.card{outline-color:color-mix(in srgb,var(--accent) 50%,transparent)!important}
+.nj-t{background:var(--sunk)!important;border:0!important}
+.nj-big.btn.ghost{background:var(--accent-soft)!important}
+
+/* ---------- espacements : grille 4/8/12/16/24/32 ---------- */
+#app{gap:var(--s4)}
+.row{gap:var(--s2)}
+@media (min-width:900px){#app{gap:var(--s5)}}
+
+/* ---------- transitions discrètes ---------- */
+.btn,.chip,.useg button,.tab,.mu-tabs button{transition:background-color .2s ease,color .2s ease,transform .12s ease}
+.btn:active,.chip:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- lignes de liste cliquables ---------- */
+button.pxl-exr,button.p2-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:44px;padding:var(--s3) 0;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;color:var(--fg);font:inherit;text-align:left}
+button.pxl-exr:last-child,button.p2-row:last-child{border-bottom:0!important}
+button.pxl-exr:active,button.p2-row:active{background:var(--sunk)!important}
 .obgrid{display:grid;gap:8px}.obgrid.two{grid-template-columns:1fr 1fr}.obgrid.three{grid-template-columns:repeat(3,1fr)}.obgrid.four{grid-template-columns:repeat(4,1fr)}
 .obopt{display:grid;gap:2px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);font:inherit}
 .obgrid.two .obopt,.obgrid.three .obopt,.obgrid.four .obopt{text-align:center}
@@ -4532,7 +4675,7 @@ function createAtlas3D(THREE, dec, buf, opt){
     const vf = THREE.MathUtils.degToRad(c2.fov) / 2, ext = Math.max(sz.y / 2, Math.max(sz.x, sz.z) / 2 / (4 / 3)) * 1.25;
     const d = ext / Math.tan(vf); c2.position.set(c.x + d * Math.sin(yaw), c.y + d * 0.06, c.z + d * Math.cos(yaw)); c2.lookAt(c);
     const w = 480, h = 360, rt = new THREE.WebGLRenderTarget(w, h, { samples: 4 });
-    renderer.setRenderTarget(rt); renderer.setClearColor(0x0f161b, 1); renderer.clear(); renderer.render(s2, c2);
+    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(s2, c2);
     const px = new Uint8Array(w * h * 4); renderer.readRenderTargetPixels(rt, 0, 0, w, h, px);
     renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 0); rt.dispose(); mm.dispose(); ghost.dispose();
     const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("2d"), img = g.createImageData(w, h);
@@ -4561,7 +4704,7 @@ function createAtlas3D(THREE, dec, buf, opt){
       const vf = THREE.MathUtils.degToRad(c2.fov) / 2, d = (H * 0.53) / Math.tan(vf), rt = new THREE.WebGLRenderTarget(w / 2, h, { samples: 4 }), px = new Uint8Array(w / 2 * h * 4);
       [0, Math.PI].forEach((yaw, j) => {
         c2.position.set(center.x + d * Math.sin(yaw), center.y, center.z + d * Math.cos(yaw)); c2.lookAt(center);
-        renderer.setRenderTarget(rt); renderer.setClearColor(0x0f161b, 1); renderer.clear(); renderer.render(scene, c2); renderer.readRenderTargetPixels(rt, 0, 0, w / 2, h, px);
+        renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, c2); renderer.readRenderTargetPixels(rt, 0, 0, w / 2, h, px);
         const img = g.createImageData(w / 2, h); for(let y = 0; y < h; y++) img.data.set(px.subarray((h - 1 - y) * w / 2 * 4, (h - y) * w / 2 * 4), y * w / 2 * 4);
         g.putImageData(img, j * w / 2, 0) });
       renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 0); rt.dispose(); scene.remove(c2); camera.add(key); camera.add(fill); camera.add(rim);
@@ -7326,7 +7469,7 @@ const RF_COL = { kcal: "var(--c-kcal)", prot: "var(--c-prot)", act: "var(--c-act
     makeBackup(R) }, 1000) })();
 
 /* ---------- thème : sombre par défaut, clair au choix ---------- */
-function rfApplyTheme(){ const t = rfPrefs().theme || "dark"; const r = document.documentElement;
+function rfApplyTheme(){ const t = rfPrefs().theme || "light"; const r = document.documentElement;
   if (t === "auto") { r.removeAttribute("data-theme") } else r.setAttribute("data-theme", t) }
 setInterval(() => rfSafe(rfApplyTheme), 1500); rfApplyTheme();
 
@@ -7689,7 +7832,7 @@ function rfSyncHTML(){
 }
 function rfPersoHTML(){
   const P = rfPrefs(), th = P.theme || "dark";
-  return `<section class="card"><h2>Personnalisation</h2><span class="lbl">Apparence</span><div class="chips">${[["dark", "Sombre"], ["light", "Clair"], ["auto", "Comme l'appareil"]].map(([v, l]) => `<button class="chip${th === v ? " on" : ""}" data-rftheme="${v}">${l}</button>`).join("")}</div>
+  return `<section class="card"><h2>Personnalisation</h2><span class="lbl">Apparence</span><div class="chips">${[["light", "Clair"], ["dark", "Sombre"], ["auto", "Automatique"]].map(([v, l]) => `<button class="chip${th === v ? " on" : ""}" data-rftheme="${v}">${l}</button>`).join("")}</div>
     <span class="lbl">Raccourcis de l'accueil</span><div class="chips">${Object.entries(RF_SC).map(([id, [l]]) => `<button class="chip${(P.shortcuts || RF_SC_DEF).includes(id) ? " on" : ""}" data-rfsc="${id}">${l}</button>`).join("")}</div>
     <span class="lbl">Unités</span><span class="meta">kg, km, cm et litres. Les autres unités ne sont pas disponibles pour l'instant.</span>
     <span class="meta">La couleur verte 3D2Y est fixe. Modules de statistiques : Suivi › Stats.</span></section>`;
@@ -8523,9 +8666,9 @@ A3.pict = (k, cls) => A3_P[k] ? `<svg class="a3-pict ${cls || ""}" viewBox="0 0 
 
 /* ---------- Illustrations d'état vide (CSS, une seule image partagée) ---------- */
 (function(){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#35D995" stop-opacity=".25"/><stop offset="1" stop-color="#35D995" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="40" rx="56" ry="38" fill="url(#g)"/><circle cx="60" cy="40" r="26" fill="none" stroke="#35D995" stroke-opacity=".25" stroke-width="4"/><circle cx="60" cy="40" r="26" fill="none" stroke="#35D995" stroke-width="4" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="120" transform="rotate(-90 60 40)"/><g stroke-linecap="round"><path d="M40 62 78 16" stroke="#9FB8AD" stroke-width="2.6"/><path d="M80 62 42 16" stroke="#9FB8AD" stroke-width="2.6"/><path d="M60 66V12" stroke="#CFE7DC" stroke-width="2.6"/><path d="M36 58l8 2M84 58l-8 2M55 60h10" stroke="#35D995" stroke-width="3"/></g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><circle cx="60" cy="40" r="22" fill="#419B69" fill-opacity=".10"/><circle cx="60" cy="40" r="22" fill="none" stroke="#419B69" stroke-opacity=".35" stroke-width="2"/><path d="M51 41l6 6 12-13" fill="none" stroke="#419B69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const st = document.createElement("style");
-  st.textContent = `.rf-empty,p.empty,.w3-emptyw,.a3-empty{background:url("data:image/svg+xml,${encodeURIComponent(svg)}") center 4px/96px 64px no-repeat;padding-top:74px!important;text-align:center;display:block}`;
+  st.textContent = `.rf-empty,p.empty,.w3-emptyw,.a3-empty{background:url("data:image/svg+xml,${encodeURIComponent(svg)}") center 4px/84px 56px no-repeat;padding-top:66px!important;text-align:center;display:block}`;
   (document.head || document.documentElement).appendChild(st);
 })();
 
@@ -8967,6 +9110,21 @@ setInterval(() => { try { if (typeof timer === "undefined" || !timer) return; if
 window.addEventListener("pointerdown", () => { try { if (!window.__muAC) window.__muAC = new (window.AudioContext || window.webkitAudioContext)(); if (window.__muAC.state === "suspended") window.__muAC.resume() } catch (x) {} }, { capture: true, passive: true });
 window.__mu = { MU, list: muList, stats: muStats };
 
+/* =====================================================================
+   3D2Y — DESIGN SYSTEM « EMERALD EDITION » : thème clair par défaut
+   Une seule fois : le thème passe en Clair (nouvelle identité). Le choix
+   reste modifiable dans Profil › Personnalisation (Clair, Sombre,
+   Automatique) et il est enregistré avec les préférences synchronisées.
+   ===================================================================== */
+(function(){ let n = 0; const t = setInterval(() => { n++; if (n > 120) { clearInterval(t); return }
+  if (state.status !== "ready" || !state.prefs) return; clearInterval(t);
+  const P = rfPrefs(); if (P.ds24) return;
+  rfSafe(() => logChange("Apparence : nouvelle identité Emerald", P.theme || "sombre (défaut)", "clair", "manuel"));
+  rfSetPref({ theme: "light", ds24: 1 }).then(() => rfApplyTheme()) }, 800) })();
+/* couleur de la barre d'état iPhone selon le thème */
+(function(){ const m = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color" }));
+  const upd = () => { m.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#F7F9F6" }; upd(); setInterval(upd, 1500) })();
+
 /* =====================  VERSION WEB : mise en route et compte  ===================== */
 window.WA_rerender = () => safeRender();
 /* ---------- mise en route personnalisée : objectifs, cibles, programme ---------- */
@@ -9113,9 +9271,9 @@ function viewOnboarding(){
   if(st === 4) body = `<h2>Mesures de départ <span class="meta">(facultatif)</span></h2>
     <p class="meta" style="margin:0">En centimètres. Remplis seulement ce que tu connais : tu pourras compléter plus tard dans Suivi › Corps.</p>
     <div class="fgrid">${[["taille", "Tour de taille"], ["poitrine", "Tour de poitrine"], ["hanches", "Hanches"], ["brasG", "Bras gauche"], ["brasD", "Bras droit"], ["cuisseG", "Cuisse gauche"], ["cuisseD", "Cuisse droite"]].map(([k, l]) => f("ob-m-" + k, l, (d.meas || {})[k], "cm")).join("")}</div>`;
-  if(st === 5 && !d.theme) d.theme = "dark";
+  if(st === 5 && !d.theme) d.theme = "light";
   if(st === 5) body = `<h2>Tes préférences</h2>
-    <div class="field"><label>Apparence</label><div class="obgrid three">${obChoice("theme", "dark", "Sombre")}${obChoice("theme", "light", "Clair")}${obChoice("theme", "auto", "Auto")}</div></div>
+    <div class="field"><label>Apparence</label><div class="obgrid three">${obChoice("theme", "light", "Clair")}${obChoice("theme", "dark", "Sombre")}${obChoice("theme", "auto", "Automatique")}</div></div>
     <span class="meta">Unités : kg, cm, km et litres. Tout reste modifiable dans Profil › Personnalisation.</span>`;
   if(st === 6){ const t = planTargets(d), pl = buildPlan(d); onb.preview = pl;
     body = `<h2>Ton plan</h2>

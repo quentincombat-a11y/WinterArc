@@ -137,9 +137,9 @@ A3.pict = (k, cls) => A3_P[k] ? `<svg class="a3-pict ${cls || ""}" viewBox="0 0 
 
 /* ---------- Illustrations d'état vide (CSS, une seule image partagée) ---------- */
 (function(){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#35D995" stop-opacity=".25"/><stop offset="1" stop-color="#35D995" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="40" rx="56" ry="38" fill="url(#g)"/><circle cx="60" cy="40" r="26" fill="none" stroke="#35D995" stroke-opacity=".25" stroke-width="4"/><circle cx="60" cy="40" r="26" fill="none" stroke="#35D995" stroke-width="4" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="120" transform="rotate(-90 60 40)"/><g stroke-linecap="round"><path d="M40 62 78 16" stroke="#9FB8AD" stroke-width="2.6"/><path d="M80 62 42 16" stroke="#9FB8AD" stroke-width="2.6"/><path d="M60 66V12" stroke="#CFE7DC" stroke-width="2.6"/><path d="M36 58l8 2M84 58l-8 2M55 60h10" stroke="#35D995" stroke-width="3"/></g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><circle cx="60" cy="40" r="22" fill="#419B69" fill-opacity=".10"/><circle cx="60" cy="40" r="22" fill="none" stroke="#419B69" stroke-opacity=".35" stroke-width="2"/><path d="M51 41l6 6 12-13" fill="none" stroke="#419B69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const st = document.createElement("style");
-  st.textContent = `.rf-empty,p.empty,.w3-emptyw,.a3-empty{background:url("data:image/svg+xml,${encodeURIComponent(svg)}") center 4px/96px 64px no-repeat;padding-top:74px!important;text-align:center;display:block}`;
+  st.textContent = `.rf-empty,p.empty,.w3-emptyw,.a3-empty{background:url("data:image/svg+xml,${encodeURIComponent(svg)}") center 4px/84px 56px no-repeat;padding-top:66px!important;text-align:center;display:block}`;
   (document.head || document.documentElement).appendChild(st);
 })();
 

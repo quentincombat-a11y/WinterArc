@@ -144,9 +144,9 @@ function viewOnboarding(){
   if(st === 4) body = `<h2>Mesures de départ <span class="meta">(facultatif)</span></h2>
     <p class="meta" style="margin:0">En centimètres. Remplis seulement ce que tu connais : tu pourras compléter plus tard dans Suivi › Corps.</p>
     <div class="fgrid">${[["taille", "Tour de taille"], ["poitrine", "Tour de poitrine"], ["hanches", "Hanches"], ["brasG", "Bras gauche"], ["brasD", "Bras droit"], ["cuisseG", "Cuisse gauche"], ["cuisseD", "Cuisse droite"]].map(([k, l]) => f("ob-m-" + k, l, (d.meas || {})[k], "cm")).join("")}</div>`;
-  if(st === 5 && !d.theme) d.theme = "dark";
+  if(st === 5 && !d.theme) d.theme = "light";
   if(st === 5) body = `<h2>Tes préférences</h2>
-    <div class="field"><label>Apparence</label><div class="obgrid three">${obChoice("theme", "dark", "Sombre")}${obChoice("theme", "light", "Clair")}${obChoice("theme", "auto", "Auto")}</div></div>
+    <div class="field"><label>Apparence</label><div class="obgrid three">${obChoice("theme", "light", "Clair")}${obChoice("theme", "dark", "Sombre")}${obChoice("theme", "auto", "Automatique")}</div></div>
     <span class="meta">Unités : kg, cm, km et litres. Tout reste modifiable dans Profil › Personnalisation.</span>`;
   if(st === 6){ const t = planTargets(d), pl = buildPlan(d); onb.preview = pl;
     body = `<h2>Ton plan</h2>

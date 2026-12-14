@@ -1,0 +1,142 @@
+/* =====================================================================
+   3D2Y — DESIGN SYSTEM « APPLE PREMIUM / EMERALD EDITION » (déc. 2026)
+   Feuille chargée en dernier : elle centralise les jetons (couleurs,
+   rayons, espacements, typographie) et harmonise les composants communs.
+   Aucune règle fonctionnelle, aucun élément masqué.
+   ===================================================================== */
+:root,:root[data-theme="dark"]{
+  /* mode sombre */
+  --bg:#101713; --surface:#19231D; --sunk:#202C25; --line:#29362D; --fg:#F2F5F2; --muted:#A1ADA4;
+  --primary:#52B77C; --primary-dark:#2D7650; --primary-light:#3C8C5E; --mint:#1F3328;
+  --accent:#52B77C; --accent-soft:#1F3328; --on-accent:#FFFFFF;
+  --c-kcal:#52B77C; --c-prot:#5B9BF0; --c-carb:#F2A13B; --c-fat:#F07D6B; --c-fib:#B7A56B; --c-act:#F2A13B; --c-h2o:#6FB8E0;
+  --good:#52B77C; --bad:#F06B60; --warn:#F2A13B; --info:#7FB2E8;
+  --good-soft:#1F3328; --bad-soft:#3A2220; --warn-soft:#3A2E1C;
+  --glass:rgba(25,35,29,.82); --glass-line:rgba(255,255,255,.06);
+  --shadow:0 1px 2px rgba(0,0,0,.25);
+  --r-xs:12px; --r-sm:14px; --r-card:20px; --r-ctl:14px; --r-lg:22px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --sp:16px;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",system-ui,sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F7F9F6; --surface:#FFFFFF; --sunk:#F0F4F0; --line:#E9EDE9; --fg:#18231D; --muted:#849087;
+  --primary:#419B69; --primary-dark:#246344; --primary-light:#8EB99B; --mint:#E7F1E9;
+  --accent:#419B69; --accent-soft:#E7F1E9; --on-accent:#FFFFFF;
+  --c-kcal:#419B69; --c-prot:#3478F6; --c-carb:#F08C1A; --c-fat:#F06A55; --c-fib:#9C8A4F; --c-act:#F08C1A; --c-h2o:#4AA3D8;
+  --good:#419B69; --bad:#E5484D; --warn:#E08A0B; --info:#5B8DD9;
+  --good-soft:#E7F1E9; --bad-soft:#FDECEC; --warn-soft:#FDF1E0;
+  --glass:rgba(255,255,255,.86); --glass-line:rgba(24,35,29,.06);
+  --shadow:0 1px 2px rgba(24,35,29,.04),0 4px 16px rgba(24,35,29,.04);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme]){
+  --bg:#F7F9F6; --surface:#FFFFFF; --sunk:#F0F4F0; --line:#E9EDE9; --fg:#18231D; --muted:#849087;
+  --primary:#419B69; --primary-dark:#246344; --primary-light:#8EB99B; --mint:#E7F1E9;
+  --accent:#419B69; --accent-soft:#E7F1E9; --on-accent:#FFFFFF;
+  --c-kcal:#419B69; --c-prot:#3478F6; --c-carb:#F08C1A; --c-fat:#F06A55; --c-act:#F08C1A; --c-h2o:#4AA3D8;
+  --good:#419B69; --bad:#E5484D; --warn:#E08A0B; --info:#5B8DD9; --good-soft:#E7F1E9; --bad-soft:#FDECEC; --warn-soft:#FDF1E0;
+  --glass:rgba(255,255,255,.86); --glass-line:rgba(24,35,29,.06); --shadow:0 1px 2px rgba(24,35,29,.04),0 4px 16px rgba(24,35,29,.04); color-scheme:light }}
+
+/* ---------- typographie ---------- */
+html,body{font-family:var(--body)!important;background:var(--bg)!important;color:var(--fg)}
+body{font-size:16px;line-height:1.42;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+h1,h2,h3,.hmid,.hbig{font-family:var(--display)!important;letter-spacing:-.02em}
+h1{font-size:28px;font-weight:700}
+.card h2,section>h2,.rf-h h2,.w3-t{font-size:19px!important;font-weight:650!important;letter-spacing:-.015em}
+.w3-S .w3-t{font-size:13px!important}
+.meta,.lbl{font-size:13px}
+.lbl{color:var(--muted);font-weight:600;letter-spacing:.01em}
+.brand h1{font-family:"Anton",var(--display)!important;letter-spacing:.04em!important}
+.big,.hbig,.w3-big,.mu-kpi b,.nj-tot b{font-family:var(--display)!important;font-weight:700!important;letter-spacing:-.02em}
+
+/* ---------- cartes : blanches, sans bordure, ombre très légère ---------- */
+.card{background:var(--surface)!important;border:0!important;border-radius:var(--r-card)!important;box-shadow:var(--shadow)!important;padding:var(--sp)!important}
+.card .card{box-shadow:none!important;background:var(--sunk)!important}
+.mu-anat,.mu-kpi,.mu-plist,.mu-sc,.mu-card .ex{background:var(--surface)!important;box-shadow:var(--shadow)}
+.mu-card .ex{border-radius:var(--r-card)!important}
+
+/* ---------- boutons ---------- */
+.btn{min-height:44px;border-radius:var(--r-ctl)!important;font-weight:600!important;font-size:16px;letter-spacing:-.01em;background:var(--accent)!important;color:var(--on-accent)!important;border:0!important;box-shadow:none!important}
+.btn.sm{min-height:36px;font-size:14px}
+.btn.ghost,.btn.secondary{background:var(--accent-soft)!important;color:var(--primary-dark,var(--accent))!important}
+:root:not([data-theme="light"]) .btn.ghost{color:var(--fg)!important;background:var(--sunk)!important}
+.btn.danger,.btn.ghost.danger{background:var(--bad-soft)!important;color:var(--bad)!important}
+.btn:disabled{opacity:.45}
+.btn.done{background:var(--accent-soft)!important;color:var(--accent)!important}
+.mu-go,.obw-go{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important}
+.mu-go.mu-arm{background:var(--warn)!important}
+.linkbtn{color:var(--accent)!important;font-weight:600}
+.ib,.mu-dots{background:var(--sunk)!important;border:0!important;color:var(--fg)!important}
+
+/* ---------- champs et sélecteurs ---------- */
+input[type=text],input[type=number],input[type=email],input[type=time],input[type=date],input:not([type]),select,textarea{font-size:16px!important;border-radius:var(--r-xs)!important;border:1px solid var(--line)!important;background:var(--sunk)!important;color:var(--fg)!important;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)!important}
+.mu-card .sets input{border:0!important;min-height:46px}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);min-height:0}
+
+/* ---------- puces, badges, onglets ---------- */
+.chip{border-radius:999px!important;border:0!important;background:var(--sunk)!important;color:var(--fg)!important;min-height:36px;font-weight:500}
+.chip.on{background:var(--accent)!important;color:var(--on-accent)!important}
+.pill,.badge{border-radius:999px}
+.pill.acc{background:var(--accent-soft)!important;color:var(--accent)!important}
+.useg,.seg,.rf-seg,.mu-tabs{background:var(--sunk)!important;border:0!important;border-radius:var(--r-sm)!important;padding:3px!important}
+.useg button,.seg button,.mu-tabs button{border-radius:11px!important;color:var(--muted)!important;font-weight:600;min-height:36px}
+.useg button.on,.seg button.on,.mu-tabs button.on{background:var(--surface)!important;color:var(--fg)!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important}
+:root:not([data-theme="light"]) .useg button.on,:root:not([data-theme="light"]) .mu-tabs button.on{background:var(--surface)!important;color:var(--accent)!important}
+
+/* ---------- barres et anneaux ---------- */
+.bar,.w3-bar,.mu-prog,.mu-vb,.mu-gb i{background:var(--sunk)!important}
+.bar i,.mu-prog i,.mu-gb u,.mu-vb i{background:var(--accent)!important}
+.mu-vb u{background:var(--primary-light)!important}
+.mu-leg i.d{background:var(--accent)}.mu-leg i.n{background:var(--primary-light)}
+
+/* ---------- navigation : barre fixe, icônes sobres, sélection émeraude ---------- */
+nav.tabs{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:0 8px 30px rgba(24,35,29,.10)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+nav.tabs .tab{color:var(--muted)!important;font-weight:600}
+nav.tabs .tab.on,nav.tabs .tab[aria-selected="true"]{color:var(--accent)!important;background:var(--accent-soft)!important}
+nav.tabs .tab img{filter:none}
+
+/* ---------- alertes, notifications, confirmations, états ---------- */
+.notice{border-radius:var(--r-xs)!important;background:var(--accent-soft)!important;color:var(--fg)!important;border:0!important}
+.fwarn,.notice.warn{background:var(--warn-soft)!important;color:var(--fg)!important}
+.okc{color:var(--good)!important}.warnc{color:var(--warn)!important}
+.w3-ov,.pxm-ov{background:rgba(16,23,19,.36)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.w3-sheet{background:var(--bg)!important;border:0!important;box-shadow:0 -8px 40px rgba(0,0,0,.12)}
+.w3-sh,.w3-cats{background:var(--bg)!important}
+details>summary{color:var(--accent);font-weight:600}
+.rf-empty,p.empty,.w3-emptyw,.a3-empty{color:var(--muted)}
+
+/* ---------- liste et en-têtes ---------- */
+#daynav button,.daynav button{border-radius:var(--r-sm)!important;border:0!important;background:var(--surface)!important;box-shadow:var(--shadow)}
+.mu-head{background:color-mix(in srgb,var(--bg) 90%,transparent)!important}
+.mu-rb{background:var(--surface)!important;box-shadow:var(--shadow)}
+.mu-play{background:var(--accent)!important;color:var(--on-accent)!important}
+.mu-card .setok{border:1.5px solid var(--line)!important;background:transparent!important;color:var(--muted)!important}
+.mu-card .setok.on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
+.mu-card .exopen{border:1.5px solid var(--accent)!important;box-shadow:var(--shadow)!important}
+.mu-tag.same{background:var(--accent-soft)!important;color:var(--accent)!important}
+.mu-ang i{background:var(--accent)!important;box-shadow:none!important}
+.mu-ok svg{stroke:var(--accent)!important;filter:none!important}
+.mu{--mu-g:var(--accent);--mu-g2:var(--accent);--mu-g3:var(--primary-dark)}
+.mu-feel button.on,.w3-szr button.on,.w3-dots span.ok,.obsteps .on .a3-pict{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important}
+.w3-ebar{background:color-mix(in srgb,var(--surface) 94%,transparent)!important;border:0!important;box-shadow:var(--shadow)}
+.w3-grip,.w3-cb .ib,.w3-szr button{background:var(--surface)!important;border:1px solid var(--line)!important}
+.w3-e>.card{outline-color:color-mix(in srgb,var(--accent) 50%,transparent)!important}
+.nj-t{background:var(--sunk)!important;border:0!important}
+.nj-big.btn.ghost{background:var(--accent-soft)!important}
+
+/* ---------- espacements : grille 4/8/12/16/24/32 ---------- */
+#app{gap:var(--s4)}
+.row{gap:var(--s2)}
+@media (min-width:900px){#app{gap:var(--s5)}}
+
+/* ---------- transitions discrètes ---------- */
+.btn,.chip,.useg button,.tab,.mu-tabs button{transition:background-color .2s ease,color .2s ease,transform .12s ease}
+.btn:active,.chip:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- lignes de liste cliquables ---------- */
+button.pxl-exr,button.p2-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:44px;padding:var(--s3) 0;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;color:var(--fg);font:inherit;text-align:left}
+button.pxl-exr:last-child,button.p2-row:last-child{border-bottom:0!important}
+button.pxl-exr:active,button.p2-row:active{background:var(--sunk)!important}

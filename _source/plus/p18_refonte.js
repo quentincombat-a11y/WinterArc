@@ -23,7 +23,7 @@ const RF_COL = { kcal: "var(--c-kcal)", prot: "var(--c-prot)", act: "var(--c-act
     makeBackup(R) }, 1000) })();
 
 /* ---------- thème : sombre par défaut, clair au choix ---------- */
-function rfApplyTheme(){ const t = rfPrefs().theme || "dark"; const r = document.documentElement;
+function rfApplyTheme(){ const t = rfPrefs().theme || "light"; const r = document.documentElement;
   if (t === "auto") { r.removeAttribute("data-theme") } else r.setAttribute("data-theme", t) }
 setInterval(() => rfSafe(rfApplyTheme), 1500); rfApplyTheme();
 
@@ -386,7 +386,7 @@ function rfSyncHTML(){
 }
 function rfPersoHTML(){
   const P = rfPrefs(), th = P.theme || "dark";
-  return `<section class="card"><h2>Personnalisation</h2><span class="lbl">Apparence</span><div class="chips">${[["dark", "Sombre"], ["light", "Clair"], ["auto", "Comme l'appareil"]].map(([v, l]) => `<button class="chip${th === v ? " on" : ""}" data-rftheme="${v}">${l}</button>`).join("")}</div>
+  return `<section class="card"><h2>Personnalisation</h2><span class="lbl">Apparence</span><div class="chips">${[["light", "Clair"], ["dark", "Sombre"], ["auto", "Automatique"]].map(([v, l]) => `<button class="chip${th === v ? " on" : ""}" data-rftheme="${v}">${l}</button>`).join("")}</div>
     <span class="lbl">Raccourcis de l'accueil</span><div class="chips">${Object.entries(RF_SC).map(([id, [l]]) => `<button class="chip${(P.shortcuts || RF_SC_DEF).includes(id) ? " on" : ""}" data-rfsc="${id}">${l}</button>`).join("")}</div>
     <span class="lbl">Unités</span><span class="meta">kg, km, cm et litres. Les autres unités ne sont pas disponibles pour l'instant.</span>
     <span class="meta">La couleur verte 3D2Y est fixe. Modules de statistiques : Suivi › Stats.</span></section>`;
