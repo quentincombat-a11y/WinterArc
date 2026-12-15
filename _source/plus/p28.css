@@ -1,0 +1,33 @@
+/* ===================== ACCUEIL SPORT LIBRE ===================== */
+.hub-main{display:grid;gap:12px}
+.hub-main .pill{justify-self:start}
+.hub-mh{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.hub-mh img{width:64px;height:64px;object-fit:contain;border-radius:16px;background:var(--sunk);padding:6px}
+.hub-mh h2{margin:0 0 2px;font-size:1.45rem}
+.hub-mh .meta{display:block}
+.hub-btns{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.hub-btns .btn{min-height:50px}
+.hub-rest h2{margin:0}
+.hub-list{display:grid;gap:8px;margin:10px 0}
+.hub-idea{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
+.hub-idea img{width:48px;height:48px;object-fit:contain}
+.hub-it{display:grid;gap:1px;min-width:0}
+.hub-it b{font-size:1rem}
+.hub-chev{color:var(--muted);font-size:1.3rem}
+.hub-idea:active{transform:scale(.99)}
+.hub-all{margin-top:6px}
+.hub-all .lbl{display:block;margin-top:12px}
+.hub-new{margin-top:10px;width:100%}
+.hub-alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:10px}
+.hub-alt button{display:grid;gap:4px;justify-items:start;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
+.hub-alt .meta{font-size:12px;line-height:1.3}
+.hub-ai{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.hub-ai .a3-pict{width:22px;height:22px}
+.hub-back{display:block;margin-bottom:4px}
+.rf-seg.hub-sub{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px}
+.rf-seg.hub-sub>button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px;padding-right:4px}
+.hub-sub .hub-subx{grid-column:1/-1;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-top:4px;border-top:1px solid var(--line);margin-top:2px}
+.hub-sub.open .hub-subx{display:grid}
+.hub-sub .hub-subx button{min-width:0}
+.hub-morebtn{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;border-radius:12px}
+.hub-morebtn.on{color:var(--accent)}
