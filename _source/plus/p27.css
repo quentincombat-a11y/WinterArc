@@ -1,0 +1,15 @@
+/* ===================== MACHINES CARDIO ===================== */
+.mx-h{grid-column:1/-1;margin:8px 2px 0}
+.mx-h:first-child{margin-top:0}
+.spick.mx-pick{display:grid!important;grid-template-columns:1fr!important;gap:8px;align-items:start;text-align:left;align-content:start}
+.spick.mx-pick b{font-size:15px;line-height:1.25}
+.mx-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.mx-ico .a3-pict{width:24px;height:24px}
+.mx-box{display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--sunk);margin:4px 0 10px}
+.mx-ph{display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:6px 8px;align-items:center}
+.mx-ph .meta{font-size:12px;text-align:center}
+.mx-ph input{text-align:center;background:var(--surface)!important}
+.mx-ph .ib{width:40px;height:40px;border-radius:12px}
+.mx-box .fgrid input{background:var(--surface)!important}
+.mx-box .row{flex-wrap:wrap;align-items:center;justify-content:space-between}
+.mx-box .chip{background:var(--surface)!important}
