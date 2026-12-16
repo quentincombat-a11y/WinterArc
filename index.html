@@ -1622,7 +1622,7 @@ body.navtop .w3-ov{z-index:2147483100!important}
 .hub-ai{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
 .hub-ai .a3-pict{width:22px;height:22px}
 .hub-back{display:block;margin-bottom:4px}
-.rf-seg.hub-sub{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px}
+.rf-seg.hub-sub{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px}
 .rf-seg.hub-sub>button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px;padding-right:4px}
 .hub-sub .hub-subx{grid-column:1/-1;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-top:4px;border-top:1px solid var(--line);margin-top:2px}
 .hub-sub.open .hub-subx{display:grid}
@@ -9539,10 +9539,10 @@ document.addEventListener("click", e => {
 window.__hub = { HUB, ideas: hubIdeas, wanted: hubWanted };
 /* une séance créée avec « Créer ma séance » et lancée s'ouvre directement */
 (function(){ const _s = sbPersist; sbPersist = async function(start){ if (start) { HUB.go[state.sel] = true; PXL.sessOpen = true } return _s(start) } })();
-/* ---------- sous-menu Sport allégé : 3 entrées + « Plus » ---------- */
+/* ---------- sous-menu Sport : Séance, Atlas, Plus ---------- */
 (function(){
-  const MAIN = [["seance", "Séance"], ["messeances", "Mes séances"], ["trainhist", "Historique"]];
-  const MORE = [["atlas", "Atlas"], ["exos", "Exercices"], ["plans", "Programmes"], ["records", "Records"], ["routines", "Routines"]];
+  const MAIN = [["seance", "Séance"], ["atlas", "Atlas"]];
+  const MORE = [["messeances", "Mes séances"], ["trainhist", "Historique"], ["exos", "Exercices"], ["plans", "Programmes"], ["records", "Records"], ["routines", "Routines"]];
   trainHead = function(cur){
     const inMore = MORE.some(x => x[0] === cur), open = HUB.more || inMore;
     const b = ([t, l]) => `<button role="tab" class="${cur === t ? "on" : ""}" data-goto="${t}"${t === "seance" ? ' data-pxlsum="1"' : ""}>${l}</button>`;

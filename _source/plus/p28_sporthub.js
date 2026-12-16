@@ -97,10 +97,10 @@ document.addEventListener("click", e => {
 window.__hub = { HUB, ideas: hubIdeas, wanted: hubWanted };
 /* une séance créée avec « Créer ma séance » et lancée s'ouvre directement */
 (function(){ const _s = sbPersist; sbPersist = async function(start){ if (start) { HUB.go[state.sel] = true; PXL.sessOpen = true } return _s(start) } })();
-/* ---------- sous-menu Sport allégé : 3 entrées + « Plus » ---------- */
+/* ---------- sous-menu Sport : Séance, Atlas, Plus ---------- */
 (function(){
-  const MAIN = [["seance", "Séance"], ["messeances", "Mes séances"], ["trainhist", "Historique"]];
-  const MORE = [["atlas", "Atlas"], ["exos", "Exercices"], ["plans", "Programmes"], ["records", "Records"], ["routines", "Routines"]];
+  const MAIN = [["seance", "Séance"], ["atlas", "Atlas"]];
+  const MORE = [["messeances", "Mes séances"], ["trainhist", "Historique"], ["exos", "Exercices"], ["plans", "Programmes"], ["records", "Records"], ["routines", "Routines"]];
   trainHead = function(cur){
     const inMore = MORE.some(x => x[0] === cur), open = HUB.more || inMore;
     const b = ([t, l]) => `<button role="tab" class="${cur === t ? "on" : ""}" data-goto="${t}"${t === "seance" ? ' data-pxlsum="1"' : ""}>${l}</button>`;
