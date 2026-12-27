@@ -1,218 +1,222 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#35101a">
-<title>Blind test vocal</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#14235c">
+<title>Quiz culture générale</title>
 <style>
-:root{--bg:#35101a;--deep:#21080f;--coral:#ff6a4d;--butter:#ffe7b5;--mint:#9be8cf;color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;min-height:100dvh;background:var(--bg);color:var(--butter);font:17px/1.45 "Avenir Next",Avenir,system-ui,sans-serif;overflow-x:clip}
-main{max-width:560px;min-height:100dvh;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
-h1{font-size:44px;line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}
-p{margin:0}.col{display:flex;flex-direction:column;gap:18px;flex:1}
-button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 16px;background:var(--deep);cursor:pointer}
-button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1}
-button[aria-pressed=true]{background:var(--butter);color:var(--deep);font-weight:700}
-#cats button{flex:1 0 40%}
-.disc{flex:none}
-.big{background:var(--coral);color:var(--deep);font-weight:800;font-size:26px;min-height:92px;border-radius:24px;width:100%}
-.lab{font-weight:700;margin-bottom:8px}
-.disc{position:relative;width:min(84vw,46dvh,400px);aspect-ratio:1;margin:auto}
-.disc svg{width:100%;height:100%;display:block}
-.spin{transform-origin:200px 200px;animation:s 4s linear infinite;animation-play-state:paused}
-.on .spin{animation-play-state:running}@keyframes s{to{transform:rotate(360deg)}}
-.mid{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;color:var(--deep);line-height:1}
-.mid b{font-size:clamp(34px,11vw,54px);font-variant-numeric:tabular-nums}.mid span{font-size:14px;margin-top:4px}
-.top{display:flex;justify-content:space-between;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
-#msg{font-size:30px;line-height:1.12;font-weight:800;text-align:center;min-height:68px;text-wrap:balance}
-#heard{text-align:center;min-height:25px;color:var(--mint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.good{color:var(--mint)}
-ol{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #6b2b3a}
-li b{white-space:nowrap}li.miss{opacity:.65}
-.score{font-size:76px;line-height:1;font-weight:800;color:var(--coral);font-variant-numeric:tabular-nums}
-.note{font-size:15px;opacity:.9}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+:root{--bg:#14235c;--deep:#0b1538;--sun:#ffd23f;--pale:#eef1ff;--coral:#ff8a70;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--pale);font:17px/1.45 "Avenir Next",Avenir,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;min-height:100dvh;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+h1{font-size:42px;line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}p{margin:0}
+.col{display:flex;flex-direction:column;gap:18px;flex:1}
+button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 14px;background:var(--deep);cursor:pointer}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1;padding:10px 6px}
+button[aria-pressed=true]{background:var(--pale);color:var(--deep);font-weight:700}
+.big{background:var(--sun);color:var(--deep);font-weight:800;font-size:26px;min-height:92px;border-radius:24px;width:100%}
+.lab{font-weight:700;margin-bottom:8px}.note{font-size:15px;opacity:.92}
+.dial{position:relative;width:min(56vw,30dvh,270px);aspect-ratio:1;margin:0 auto;flex:none}
+.dial svg{width:100%;height:100%;display:block}
+.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--deep);line-height:1.05}
+.mid b{font-size:60px;font-variant-numeric:tabular-nums}.mid span{font-size:15px;font-weight:600}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+#q{font-size:24px;line-height:1.2;font-weight:700;text-align:center;text-wrap:balance}
+#heard{text-align:center;min-height:25px;color:var(--sun)}
+#ans{display:flex;flex-direction:column;gap:8px}#ans h2{margin:0;font-size:27px;line-height:1.1}
+.ok{color:#8ff0c4}.ko{color:var(--coral)}
+ol{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #3a4b8f}li div{display:flex;justify-content:space-between;gap:12px;font-weight:700}li small{font-size:15px;opacity:.9}
+.score{font-size:76px;line-height:1;font-weight:800;color:var(--sun)}
+.push{margin-top:auto}
 </style></head><body><main>
 
 <section id="home" class="col">
-<h1>Blind test vocal</h1>
-<p>Dis la réponse à voix haute. Plus tu es rapide, plus tu marques.</p>
-<div class="disc" style="width:min(56vw,28dvh,260px)" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="186" fill="#21080f"/><g fill="none" stroke="#4d1a27" stroke-width="2"><circle cx="200" cy="200" r="168"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="132"/><circle cx="200" cy="200" r="114"/></g><circle cx="200" cy="200" r="86" fill="#ff6a4d"/><circle cx="200" cy="200" r="10" fill="#21080f"/></svg></div>
-<div><p class="lab">Catégories</p><div class="row" id="cats"></div></div>
-<div><p class="lab">Nombre de morceaux</p><div class="row" id="nums"></div></div>
+<h1>Quiz culture générale</h1>
+<p>150 questions, posées et corrigées à voix haute.</p>
+<div class="dial" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#ffd23f"/><path d="M70 78a31 31 0 1 1 45 28c-11 6-15 11-15 23" fill="none" stroke="#0b1538" stroke-width="17" stroke-linecap="round"/><circle cx="100" cy="156" r="11" fill="#0b1538"/></svg></div>
+<div><p class="lab">Niveau</p><div class="row" id="lvls"></div></div>
+<div><p class="lab">Nombre de questions</p><div class="row" id="nums"></div></div>
 <button class="big" id="go">Commencer</button>
-<p class="note">Lance la partie à l'arrêt : ensuite, tout se fait à la voix. Dis « je passe » pour passer, « pause » puis « reprendre ». En chanson, il faut trouver l'artiste.</p>
+<p class="note">Lance la partie à l'arrêt : ensuite, tout se fait à la voix. Tu peux dire « répète », « je passe », « question suivante », « pause », puis « reprendre ». Si je t'ai mal compris, dis « compte juste ».</p>
 <p class="note" id="best"></p>
 </section>
 
 <section id="play" class="col" hidden>
 <div class="top"><span id="cnt"></span><span id="tot"></span></div>
-<div class="disc" id="disc"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="none" stroke="#21080f" stroke-width="14"/><circle id="ring" cx="200" cy="200" r="190" fill="none" stroke="#ff6a4d" stroke-width="14" pathLength="100" stroke-dasharray="100" transform="rotate(-90 200 200)"/><circle cx="200" cy="200" r="174" fill="#21080f"/><g class="spin" fill="none" stroke="#4d1a27" stroke-width="2"><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="124"/><path d="M60 160A146 146 0 0 1 160 60M340 240A146 146 0 0 1 240 340" stroke="#8a3a4c" stroke-width="7" stroke-linecap="round"/></g><circle cx="200" cy="200" r="100" fill="#ffe7b5"/></svg><div class="mid"><b id="pts">1000</b><span id="sec">points</span></div></div>
-<p id="msg" aria-live="polite"></p><p id="heard"></p>
-<button class="big" id="buzz" hidden>J'ai trouvé</button>
-<div class="row" id="judge" hidden><button id="yes">Bonne réponse</button><button id="no">Raté</button></div>
-<div class="row"><button id="skip">Passer</button><button id="pause">Pause</button><button id="stop">Arrêter</button></div>
+<div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#0b1538" stroke-width="12"/><circle id="ring" cx="100" cy="100" r="92" fill="none" stroke="#ff8a70" stroke-width="12" pathLength="100" stroke-dasharray="100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="80" fill="#ffd23f"/></svg><div class="mid"><b id="sec"></b><span id="st"></span></div></div>
+<p id="q"></p><p id="heard" aria-live="polite"></p>
+<div id="ans" hidden><h2 id="ver"></h2><p id="exp"></p><p id="ane"></p></div>
+<div class="col push" style="flex:none;gap:8px">
+<button class="big" id="buzz" hidden>Voir la réponse</button>
+<div class="row" id="judge" hidden><button id="yes">J'avais bon</button><button id="no">Raté</button></div>
+<div class="row"><button id="skip">Passer</button><button id="fix" hidden>Compter juste</button><button id="pause">Pause</button><button id="stop">Arrêter</button></div></div>
 </section>
 
 <section id="end" class="col" hidden>
 <h1>Ton score</h1><p class="score" id="fin"></p><p id="stat"></p>
 <button class="big" id="again">Rejouer</button><p class="note" id="againv">Ou dis « rejouer ».</p>
-<button id="menu">Changer les catégories</button><ol id="list"></ol>
+<button id="menu">Changer le niveau</button><ol id="list"></ol>
 </section>
 </main>
-<audio id="au" playsinline preload="auto"></audio>
 <script>
 {
-// id Deezer | catégorie | réponse affichée | autres réponses acceptées
-const RAW=`24206451|f|Pirates des Caraïbes|pirate des caraibes,pirates of the caribbean,jack sparrow
-193402301|f|Star Wars|la guerre des etoiles
-119058714|f|Star Wars|la guerre des etoiles,dark vador,marche imperiale
-661779|f|Harry Potter|
-14628816|f|Le Seigneur des anneaux|seigneur des anneaux,lord of the rings,le hobbit
-2296192|f|Jurassic Park|jurassic world
-518473892|f|Indiana Jones|
-3055975|f|Gladiator|gladiateur
-6524423|f|Inception|
-1137370842|f|Interstellar|
-17840804|f|Avengers|les avengers,marvel
-119872306|f|Retour vers le futur|back to the future
-99127208|f|Rocky|
-17000055|f|Titanic|
-1412033732|f|Amélie Poulain|amelie poulain,amelie
-1252507632|f|Astérix et Obélix : Mission Cléopâtre|mission cleopatre,asterix
-23712561|f|Intouchables|les intouchables
-129308090|f|Mission impossible|
-3200573|f|James Bond|zero zero sept,007
-123491176|f|Matrix|la matrice
-3148811|f|Pulp Fiction ou Taxi|pulp fiction,taxi
-3089012|f|Le Bon, la Brute et le Truand|le bon la brute,la brute et le truand
-99930576|f|L'Exorciste|exorciste
-755157732|f|Halloween|michael myers
-143208576|f|Psychose|psycho
-24307691|f|Le Roi lion|roi lion,lion king
-72427143|f|La Reine des neiges|reine des neiges,frozen
-6813638|f|Toy Story|
-4828156|f|Avatar|
-1012977|f|Forrest Gump|
-3040776|f|Le Parrain|parrain,the godfather
-889834852|f|Terminator|
-93631702|f|E.T. l'extraterrestre|extraterrestre,extra terrestre,e t,et l extraterrestre,iti
-95813354|f|Fast and Furious|fast and furious 7,furious
-1012513162|f|Les Bronzés|bronzes
-7675051|f|Top Gun|
-5416678|f|Requiem for a Dream|requiem
-13163276|f|La Panthère rose|panthere rose,pink panther
-2022251557|f|Superman|
-540168502|f|Flashdance|
-93592720|f|Dirty Dancing|
-781563062|f|Grease|grise,gris
-3093563|f|Kill Bill|
-435175512|f|The Greatest Showman|greatest showman
-767121772|f|Joker|le joker
-62496771|f|Drive|draï
-3402413|f|Les Gardiens de la galaxie|gardiens de la galaxie,gardien de la galaxie
-1565010|f|Shrek|chrek
-136864432|f|Vaiana|vayana,moana
-2170355777|f|Les Choristes|choristes,choriste
-137727921|f|La La Land|lalaland
-90379179|f|Hunger Games|
-117729426|s|Game of Thrones|trone de fer,game of throne
-130447114|s|Stranger Things|stranger thing
-69838319|s|Breaking Bad|
-6161511|s|Friends|
-3220819551|s|La Casa de papel|casa de papel,casa del papel
-3782900242|s|Peaky Blinders|piki blinders
-2786250902|s|Les Simpson|simpson,simpsons
-3910006|s|X-Files|x files,aux frontieres du reel,ix files
-573659482|s|Narcos|narco
-65174008|s|The Walking Dead|walking dead
-118207582|s|Prison Break|
-102096884|s|Malcolm|
-3177908|s|Hawaï police d'État|hawaii,hawai,hawai police d etat,hawaii 5 0
-923204312|s|How I Met Your Mother|how i met
-13805986|s|The Big Bang Theory|big bang theory,big bang theorie
-70713011|s|Benny Hill|
-798742662|s|The Mandalorian|mandalorian,mandalorien
-890421312|s|Succession|
-3367335041|s|Squid Game|squid games
-3105075|s|Mercredi|wednesday
-134385744|s|Arsène Lupin|lupin
-2141508757|s|Vikings|viking
-1101417262|s|Dexter|
-17955553|s|L'Agence tous risques|agence tous risques,agence tout risque
-3836544621|s|K 2000|k2000,knight rider,k 2 1000
-2043757287|s|Magnum|
-1487544272|a|Naruto|naruto shippuden
-976094042|a|Naruto Shippuden|naruto
-472698952|a|L'Attaque des titans|attaque des titans,snk,shingeki no kyojin
-2122215167|a|L'Attaque des titans|attaque des titans,snk,shingeki no kyojin
-3033808841|a|One Piece|onepiece,one pice
-558923522|a|One Piece|onepiece,one pice
-2400488365|a|Dragon Ball Z|dragon ball,dbz
-536169262|a|Death Note|des notes,desnotes
-976228172|a|Demon Slayer|demon slayeur,kimetsu no yaiba
-1143848452|a|Jujutsu Kaisen|jujutsu,jujitsu kaisen,jujitsu
-975968052|a|Tokyo Ghoul|tokyo goule,tokyo gul
-1940018297|a|Bleach|blitch
-2665362182|a|Hunter x Hunter|hunter hunter,hunter
-975952742|a|Fullmetal Alchemist|full metal alchemist,full metal,fullmetal
-889803782|a|Evangelion|neon genesis
-1006888182|a|Cowboy Bebop|cow boy bebop
-2857027672|a|My Hero Academia|hero academia
-4293131672|a|One Punch Man|one punch
-1946911957|a|Chainsaw Man|chainsaw
-1120340062|a|Mon voisin Totoro|totoro
-879780582|a|Le Voyage de Chihiro|chihiro
-1120333772|a|Princesse Mononoké|mononoke
-872359722|a|Le Château ambulant|chateau ambulant,hauru
-472517562|a|Fairy Tail|fairy tale,ferry tail
-1701852587|a|Spy x Family|spy family,spaille family
-2449469235|a|Frieren|friren,frirene
-2210493097|a|Oshi no Ko|oshinoko
-3962170691|a|JoJo's Bizarre Adventure|jojo,jojos
-6297555|m|Stromae|stromaé
-3135553|m|Daft Punk|daft
-4091937401|m|Queen|freddie mercury,les queen
-831313|m|Michael Jackson|mickael jackson
-13693497|m|Nirvana|kurt cobain
-884025|m|ABBA|
-730187022|m|Jean-Jacques Goldman|goldman
-921379|m|Johnny Hallyday|johnny
-1132150|m|Indochine|
-3135726|m|Téléphone|
-1109731|m|Eminem|eminen
-908604612|m|The Weeknd|weekend,the weekend
-3157972|m|Coldplay|cold play
-3644654092|m|Adele|
-414838122|m|Orelsan|orel san
-546875572|m|Angèle|angel
-92719900|m|AC/DC|ac dc,acdc
-487484142|m|Earth, Wind & Fire|earth wind and fire,earth wind
-1153182282|m|The White Stripes|white stripes,jack white
-3129407|m|Gorillaz|gorillas,gorille
-139470659|m|Ed Sheeran|ed sheran,sheeran
-92734438|m|Bruno Mars|mark ronson
-882920|m|Michel Sardou|sardou
-576851222|m|Aya Nakamura|nakamura
-89629797|m|Eiffel 65|eiffel,eiffel soixante cinq
-925106|m|Rihanna|rihana
-116348108|m|The Beatles|beatles,les beatles
-561836|m|Eurythmics|euritmics,eurythmic
-576822202|m|Soprano|
-422283402|m|Bigflo & Oli|bigflo et oli,big flo et oli,bigflo
-983238|m|Louise Attaque|
-793796|m|Claude François|clo clo,cloclo
-576431|m|Survivor|`;
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/&/g,' et ').replace(/[^a-z0-9]+/g,' ').trim();
-const SONGS=RAW.split('\n').map(l=>{const[id,c,n,a]=l.split('|');return{id,c,n,acc:[...new Set([n,...a.split(',')].map(norm).filter(Boolean))]}});
-const CATS={f:'Films',s:'Séries',a:'Animés',m:'Chansons'},ASK={f:'Film',s:'Série',a:'Animé',m:'Chanson, trouve l\'artiste'},DUR=30;
-const $=i=>document.getElementById(i),au=$('au');
-const mem=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('bt_'+k));localStorage.setItem('bt_'+k,JSON.stringify(v))}catch(e){return null}};
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-
-/* --- reconnaissance de la réponse --- */
+// niveau (1 moyen, 2 difficile, 3 expert) | thème | question | réponse | autres réponses acceptées | explication | anecdote
+const RAW=`1|Géographie|Quelle est la capitale de l'Australie ?|Canberra|canbera,camberra|Ce n'est ni Sydney ni Melbourne.|La ville a été créée de toutes pièces parce que Sydney et Melbourne se disputaient le titre de capitale.
+1|Histoire|En quelle année le mur de Berlin est-il tombé ?|1989|89|Il est tombé le 9 novembre 1989, après 28 ans d'existence.|Un porte-parole est-allemand a annoncé par erreur, en direct, que l'ouverture était immédiate. La foule s'est aussitôt ruée vers les postes-frontières.
+1|Sciences|Quel métal a pour symbole chimique A G ?|L'argent|argent|Ag vient du latin argentum.|L'Argentine tire son nom de ce métal, que les premiers explorateurs espéraient y trouver.
+1|Astronomie|Quelle est la planète la plus proche du Soleil ?|Mercure||Elle en fait le tour en 88 jours.|Ce n'est pourtant pas la plus chaude. C'est Vénus, à cause de son énorme effet de serre.
+1|Art|Quel peintre a réalisé Guernica ?|Pablo Picasso|picasso|Il l'a peint en 1937, après le bombardement de cette ville basque.|Picasso a refusé que la toile aille en Espagne tant que la démocratie n'y serait pas rétablie. Elle n'y est arrivée qu'en 1981.
+1|Littérature|Qui a écrit Germinal ?|Émile Zola|zola|Le roman, paru en 1885, raconte une grève de mineurs dans le Nord.|À son enterrement, en 1902, une délégation de mineurs a défilé en scandant le mot Germinal.
+1|Corps humain|Quel est l'organe le plus étendu du corps humain ?|La peau|peau,l epiderme|Chez l'adulte, elle couvre environ deux mètres carrés.|Elle se renouvelle à peu près tous les mois, et une partie de la poussière de nos maisons vient de là.
+1|Animaux|Quel est l'animal terrestre le plus rapide ?|Le guépard|guepard|Il dépasse les 100 kilomètres-heure sur de courtes distances.|Il ne sait pas rugir. Il miaule, pépie et ronronne.
+1|Sport|Quel pays a remporté la première Coupe du monde de football, en 1930 ?|L'Uruguay|uruguay|Il jouait à domicile et a battu l'Argentine 4 à 2 en finale.|Les deux équipes voulaient chacune leur ballon. On a joué une mi-temps avec celui de chaque camp.
+1|Géographie|Quel est le plus long fleuve de France ?|La Loire|loire|Elle mesure environ mille kilomètres.|Elle prend sa source au mont Gerbier-de-Jonc, en Ardèche, bien plus près de la Méditerranée que de l'Atlantique où elle se jette.
+1|Économie|Quelle est la monnaie du Japon ?|Le yen|yen,yenne,hyene|Il est en circulation depuis 1871.|Son nom signifie simplement rond, comme la forme des pièces.
+1|Histoire|Qui a été le premier homme à marcher sur la Lune ?|Neil Armstrong|armstrong|C'était en juillet 1969, avec la mission Apollo 11.|Il existe très peu de photos de lui sur place : c'est surtout lui qui tenait l'appareil.
+1|Inventions|Qui a mis au point l'imprimerie à caractères mobiles en Europe, vers 1450 ?|Gutenberg|johannes gutenberg,gutemberg|Son premier grand livre imprimé est une Bible.|Il a perdu son atelier dans un procès contre son associé, qui lui réclamait l'argent prêté.
+1|Mythologie|Qui est le dieu grec des mers ?|Poséidon|poseidon|Son équivalent romain est Neptune.|Il a perdu le concours pour devenir protecteur d'Athènes : la ville a préféré l'olivier offert par Athéna.
+1|Cinéma|Quel réalisateur a tourné à la fois Titanic et Avatar ?|James Cameron|cameron|Les deux films ont chacun été le plus gros succès mondial de leur époque.|En 2012, il est descendu seul en sous-marin au fond de la fosse des Mariannes, à près de onze kilomètres.
+1|Musique|Qui a composé Les Quatre Saisons ?|Antonio Vivaldi|vivaldi|Ce sont quatre concertos pour violon publiés en 1725.|Il était prêtre et roux, d'où son surnom : le prêtre roux.
+1|Gastronomie|De quel pays vient la feta ?|La Grèce|grece|Depuis 2002, son appellation est réservée à ce pays dans l'Union européenne.|Le mot veut dire tranche.
+1|Géographie|Quel est le plus grand désert chaud du monde ?|Le Sahara|sahara|Il couvre environ neuf millions de kilomètres carrés, presque la surface des États-Unis.|Il y a quelques milliers d'années, il était couvert de lacs et de prairies, avec des hippopotames.
+1|Sciences|Quel est le gaz le plus abondant dans l'air que l'on respire ?|L'azote|azote,diazote|Il représente environ 78 % de l'air. L'oxygène, seulement 21 %.|Son nom vient du grec et signifie sans vie, car un animal ne peut pas y respirer.
+1|Histoire|Qui a été sacré empereur des Français en 1804 ?|Napoléon Bonaparte|napoleon,bonaparte,napoleon premier,napoleon 1|Le sacre a eu lieu à Notre-Dame de Paris, en présence du pape.|Il a posé lui-même la couronne sur sa tête, alors que le pape avait fait le voyage depuis Rome.
+1|Langues|Quelle langue officielle parle-t-on au Brésil ?|Le portugais|portugais|Le pays a été colonisé par le Portugal à partir de 1500.|De 1808 à 1821, c'est Rio de Janeiro, et non Lisbonne, qui a été la capitale de l'empire portugais.
+1|Corps humain|Combien d'os compte le squelette d'un adulte ?|206|deux cent six|C'est le nombre habituel, avec de légères variations.|Un bébé en a bien plus à la naissance, près de 300, car certains se soudent en grandissant.
+1|Sport|Quel tournoi du Grand Chelem se joue sur terre battue ?|Roland-Garros|rolland garros,roland garros|C'est le seul des quatre sur cette surface.|Roland Garros n'était pas un champion de tennis mais un aviateur, le premier à traverser la Méditerranée sans escale, en 1913.
+1|Animaux|Quel est le seul mammifère capable de voler activement ?|La chauve-souris|chauve souris,chauves souris|Les écureuils volants, eux, ne font que planer.|Une espèce de mammifère sur cinq environ est une chauve-souris.
+1|Géographie|Quel est le plus petit État du monde ?|Le Vatican|vatican,cite du vatican|Il mesure moins d'un demi-kilomètre carré.|Il a sa propre gare et l'une des lignes de chemin de fer nationales les plus courtes du monde.
+1|Histoire|En quelle année le Titanic a-t-il coulé ?|1912|mille neuf cent douze|Il a sombré dans la nuit du 14 au 15 avril, lors de son premier voyage.|L'une de ses quatre cheminées servait surtout à la ventilation et à l'allure du navire.
+1|Jeux vidéo|Quelle entreprise a créé Mario ?|Nintendo||Il est apparu en 1981 dans Donkey Kong.|L'entreprise existe depuis 1889 et fabriquait au départ des cartes à jouer.
+1|Littérature|Qui a créé Sherlock Holmes ?|Arthur Conan Doyle|conan doyle,doyle|Le détective apparaît pour la première fois en 1887.|Lassé de son héros, l'auteur l'a fait mourir, puis l'a ressuscité face à la colère des lecteurs.
+1|Sciences|Qui a découvert la pénicilline, en 1928 ?|Alexander Fleming|fleming,flemming|C'est l'un des premiers antibiotiques utilisés en médecine.|Il l'a remarquée par hasard, dans une boîte de culture contaminée par une moisissure pendant ses vacances.
+1|Architecture|Dans quelle ville se trouve la Sagrada Família ?|Barcelone|barcelona|Cette basilique est l'œuvre d'Antoni Gaudí.|Le chantier a commencé en 1882, et son architecte est mort renversé par un tramway en 1926.
+1|Mathématiques|Comment s'appelle le plus grand côté d'un triangle rectangle ?|L'hypoténuse|hypotenuse|C'est le côté opposé à l'angle droit.|Les Babyloniens utilisaient la relation de Pythagore plus de mille ans avant Pythagore.
+1|Géographie|Quel canal relie la mer Méditerranée à la mer Rouge ?|Le canal de Suez|suez|Il a été inauguré en 1869.|La statue de la Liberté descend d'un projet de Bartholdi prévu à l'entrée de ce canal, et refusé.
+1|Histoire|De quel pharaon Howard Carter a-t-il découvert le tombeau en 1922 ?|Toutânkhamon|toutankhamon,toutencamon,toutankamon|Le tombeau était presque intact, avec plus de cinq mille objets.|Il contenait un poignard dont la lame est faite de fer venu d'une météorite.
+1|Gastronomie|Quel est l'ingrédient principal du houmous ?|Le pois chiche|pois chiche,pois chiches|On y ajoute de la purée de sésame, du citron et de l'ail.|Le mot houmous veut justement dire pois chiche en arabe.
+1|Astronomie|Quelle planète est célèbre pour ses immenses anneaux de glace ?|Saturne||Ils sont faits surtout de morceaux de glace, avec un peu de roche.|Elle est moins dense que l'eau. Dans une baignoire géante, elle flotterait.
+1|Bande dessinée|Qui a créé Tintin ?|Hergé|herge,georges remi|Le reporter est né en 1929 dans un journal belge.|Son pseudonyme vient de ses initiales inversées : R, G, pour Georges Remi.
+1|Technologie|Sous quel pseudonyme se cache l'inventeur du Bitcoin ?|Satoshi Nakamoto|satoshi,nakamoto|Son identité n'a jamais été établie avec certitude.|En 2010, un développeur a payé deux pizzas dix mille bitcoins.
+1|Géographie|Quel est le plus haut sommet d'Afrique ?|Le Kilimandjaro|kilimandjaro,kilimanjaro|Il culmine à 5 895 mètres, en Tanzanie.|C'est un volcan, et il garde des glaciers presque sur l'équateur.
+1|Espace|Comment s'appelait la chienne envoyée en orbite par les Soviétiques en 1957 ?|Laïka|laika,leica|C'est le premier être vivant mis en orbite autour de la Terre.|C'était une chienne errante, ramassée dans les rues de Moscou.
+1|Histoire|En quelle année les Françaises ont-elles obtenu le droit de vote ?|1944|44|L'ordonnance date du 21 avril 1944.|Elles ont voté pour la première fois en avril 1945, aux élections municipales.
+1|Mythologie|Quel héros grec n'était vulnérable qu'au talon ?|Achille|achile|Sa mère l'avait plongé dans le Styx en le tenant par là.|Cet épisode n'est pas dans l'Iliade d'Homère. Il a été ajouté des siècles plus tard.
+1|Art|Dans quel musée peut-on voir La Joconde ?|Le Louvre|louvre|Le tableau de Léonard de Vinci est à Paris depuis François Premier.|Volée en 1911 par un vitrier italien, elle est restée cachée deux ans. Picasso a même été interrogé.
+1|Sport|Combien de trous compte un parcours de golf classique ?|18|dix huit|Ce format vient du parcours écossais de Saint Andrews.|En 1971, un astronaute d'Apollo 14 a frappé deux balles de golf sur la Lune.
+1|Géographie|Quel est le pays le plus vaste du monde ?|La Russie|russie|Il couvre environ dix-sept millions de kilomètres carrés.|Sa surface est presque égale à celle de la planète naine Pluton.
+1|Musique|Quel instrument Miles Davis jouait-il ?|La trompette|trompette|Son album Kind of Blue est l'un des plus vendus de l'histoire du jazz.|Cet album a été enregistré en deux séances, avec presque aucune répétition.
+1|Animaux|Quel est le plus gros animal ayant jamais vécu, à notre connaissance ?|La baleine bleue|baleine bleue,baleine,rorqual bleu|Elle peut dépasser 150 tonnes.|Sa langue seule peut peser plusieurs tonnes, à peu près comme un éléphant.
+1|Cinéma|Qui a réalisé Pulp Fiction ?|Quentin Tarantino|tarantino|Le film a reçu la Palme d'or à Cannes en 1994.|Avant de percer, il travaillait dans un vidéoclub en Californie.
+1|Corps humain|Quel organe produit l'insuline ?|Le pancréas|pancreas|Cette hormone fait baisser le taux de sucre dans le sang.|Avant 1921, le diabète de type 1 était presque toujours mortel. Ses découvreurs ont cédé le brevet pour un dollar symbolique chacun.
+1|Histoire|Sous quel nom Istanbul était-elle connue juste avant d'être prise par les Ottomans ?|Constantinople|constantinoples|La ville a été conquise en 1453.|Avant cela, elle s'appelait Byzance. Elle est aujourd'hui à cheval sur l'Europe et l'Asie.
+1|Philosophie|Quel philosophe a écrit : je pense, donc je suis ?|René Descartes|descartes,descarte|La phrase figure dans le Discours de la méthode, en 1637.|Il aimait rester au lit jusqu'à onze heures. Il est mort en Suède, où la reine exigeait ses leçons à cinq heures du matin.
+2|Géographie|Quelle est la capitale du Kazakhstan ?|Astana|noursoultan|Elle a remplacé Almaty en 1997.|La ville a changé plusieurs fois de nom. De 2019 à 2022, elle portait le prénom de l'ancien président.
+2|Histoire|Quels traités ont mis fin à la guerre de Trente Ans, en 1648 ?|Les traités de Westphalie|westphalie,vestphalie|Ils ont redessiné l'Europe centrale.|Les délégations catholiques et protestantes négociaient dans deux villes différentes, Münster et Osnabrück.
+2|Sciences|Quel est le seul métal liquide à température ambiante ordinaire ?|Le mercure|mercure|Il ne devient solide qu'à moins 39 degrés.|Les chapeliers en utilisaient et s'intoxiquaient. D'où, sans doute, l'expression anglaise fou comme un chapelier.
+2|Art|Qui a peint La Jeune Fille à la perle ?|Johannes Vermeer|vermeer,vermer,vermire|Ce tableau date d'environ 1665.|On ne connaît qu'environ 35 tableaux de lui, et la toile a été achetée deux florins en 1881.
+2|Littérature|Quel écrivain colombien a écrit Cent ans de solitude ?|Gabriel García Márquez|garcia marquez,marquez,marques|Il a reçu le prix Nobel de littérature en 1982.|Sa femme a dû mettre des appareils ménagers en gage pour payer l'envoi du manuscrit à l'éditeur.
+2|Animaux|Quel animal marin à huit bras possède trois cœurs ?|La pieuvre|pieuvre,poulpe,octopus|Deux cœurs irriguent les branchies, le troisième le reste du corps.|Son sang est bleu, car il transporte l'oxygène avec du cuivre et non du fer.
+2|Astronomie|Quelle lune de Saturne possède une atmosphère épaisse ?|Titan||C'est la seule lune du système solaire dans ce cas.|Il y pleut du méthane, et la sonde Huygens s'y est posée en 2005.
+2|Géographie|Quel est le lac le plus profond du monde ?|Le lac Baïkal|baikal,bakal|Il dépasse 1 600 mètres de profondeur, en Sibérie.|Il contient environ un cinquième de l'eau douce liquide de surface de la planète, et une espèce de phoque qui lui est propre.
+2|Cinéma|Quel est le premier long métrage d'animation de Disney ?|Blanche-Neige et les Sept Nains|blanche neige|Il est sorti en 1937.|Pour l'occasion, Walt Disney a reçu un Oscar normal accompagné de sept petits.
+2|Musique|Qui a composé le Boléro, en 1928 ?|Maurice Ravel|ravel|Le même rythme de caisse claire est répété du début à la fin.|Il disait n'avoir écrit qu'un chef-d'œuvre, le Boléro, et regrettait qu'il ne contienne pas de musique.
+2|Sciences|Quelle est l'unité de mesure de la résistance électrique ?|L'ohm|ohm,home,om,homme|Elle porte le nom du physicien allemand Georg Ohm.|Sa loi, publiée en 1827, a d'abord été si mal accueillie qu'il a quitté son poste.
+2|Géographie|Quel pays possède le plus de fuseaux horaires, en comptant ses territoires ?|La France|france|Elle en compte douze, grâce à l'outre-mer.|La plus longue frontière terrestre de la France n'est pas en Europe : c'est celle de la Guyane avec le Brésil.
+2|Histoire|Quel roi a signé l'édit de Nantes ?|Henri IV|henri 4,henri quatre,henry 4,henri iv|En 1598, il accorde des droits aux protestants de France.|Il aurait changé de religion plusieurs fois dans sa vie, dont une pour sauver sa tête à la Saint-Barthélemy.
+2|Botanique|À quelle famille de fleurs appartient la vanille ?|Les orchidées|orchidee,orchidees|C'est la seule orchidée cultivée à grande échelle pour l'alimentation.|C'est Edmond Albius, un esclave de douze ans à La Réunion, qui a trouvé en 1841 comment la polliniser à la main.
+2|Littérature|Qui a écrit Le Nom de la rose ?|Umberto Eco|eco,umberto,ecco|Ce roman policier se passe dans une abbaye médiévale.|L'auteur était d'abord un universitaire, spécialiste des signes. C'était son premier roman, à 48 ans.
+2|Géographie|Quel détroit sépare l'Espagne du Maroc ?|Le détroit de Gibraltar|gibraltar|Il ne fait que quatorze kilomètres au plus étroit.|Il y a environ six millions d'années, il s'est fermé et la Méditerranée s'est presque entièrement asséchée.
+2|Gastronomie|Quelle épice, tirée d'une fleur de crocus, est la plus chère du monde ?|Le safran|safran|Il faut autour de 150 000 fleurs pour un kilo.|Au quinzième siècle, à Nuremberg, on pouvait être brûlé vif pour avoir vendu du faux.
+2|Corps humain|Quel est le plus petit os du corps humain ?|L'étrier|etrier,l etrier|Il se trouve dans l'oreille et mesure environ trois millimètres.|Ses deux voisins s'appellent le marteau et l'enclume, à cause de leur forme.
+2|Histoire|Quel volcan a détruit Pompéi ?|Le Vésuve|vesuve|L'éruption a eu lieu en l'an 79.|On y a retrouvé des graffitis électoraux, des blagues et même une sorte de fast-food.
+2|Art|Qui a peint Le Cri ?|Edvard Munch|munch,munche,mounk,munk|Il en existe plusieurs versions, réalisées à partir de 1893.|Deux versions ont été volées, en 1994 et en 2004. La première fois, les voleurs ont laissé un mot : merci pour la mauvaise sécurité.
+2|Histoire|Dans quel pays actuel se trouvent les ruines de Carthage ?|La Tunisie|tunisie|La cité a été détruite par Rome en 146 avant notre ère.|La paix entre Rome et Carthage n'a été signée symboliquement qu'en 1985, par les maires des deux villes.
+2|Espace|Qui a été le premier être humain dans l'espace ?|Youri Gagarine|gagarine,gagarin|Son vol a duré 108 minutes, le 12 avril 1961.|Il s'est éjecté avant l'atterrissage et a fini en parachute. L'URSS l'a longtemps caché.
+2|Technologie|Quel langage de programmation doit son nom à une troupe d'humoristes britanniques ?|Python|piton,pyton|Son créateur, Guido van Rossum, était fan des Monty Python.|Dans sa documentation, les exemples parlent souvent de spam et d'œufs, d'après un de leurs sketchs.
+2|Cinéma|Qui a réalisé 2001, l'Odyssée de l'espace ?|Stanley Kubrick|kubrick,kubric|Le film est sorti en 1968, un an avant les premiers pas sur la Lune.|Il a fait détruire une grande partie des maquettes, pour qu'elles ne soient pas réutilisées dans d'autres films.
+2|Géographie|Comment s'appelle la fosse océanique la plus profonde du monde ?|La fosse des Mariannes|mariannes,marianne,fosse des mariannes|Elle atteint près de onze kilomètres dans le Pacifique.|L'Everest y disparaîtrait, avec encore environ deux kilomètres d'eau au-dessus.
+2|Histoire|Quel navigateur dirigeait au départ le premier tour du monde, lancé en 1519 ?|Fernand de Magellan|magellan|Il est mort en route, aux Philippines, en 1521.|Sur environ 240 hommes partis, seuls 18 sont revenus à bord du dernier navire.
+2|Préhistoire|À la fin de quelle période géologique les grands dinosaures ont-ils disparu ?|Le Crétacé|cretace,cretacee|C'était il y a 66 millions d'années, après l'impact d'un astéroïde au Mexique.|Le tyrannosaure est plus proche de nous dans le temps que du stégosaure.
+2|Mythologie|Quel monstre mi-homme mi-taureau vivait dans le Labyrinthe ?|Le Minotaure|minotaure|Il a été tué par Thésée, avec l'aide du fil d'Ariane.|Le Labyrinthe avait été construit par Dédale, le père d'Icare.
+2|Littérature|Quel auteur russe a écrit Crime et Châtiment ?|Fiodor Dostoïevski|dostoievski,dostoyevski,dostoevski|Le roman est paru en 1866.|En 1849, condamné à mort, il a été gracié devant le peloton d'exécution. C'était une mise en scène.
+2|Économie|Quel pays a utilisé le premier du papier-monnaie ?|La Chine|chine|Les premiers billets d'État y circulent au onzième siècle.|Marco Polo n'en revenait pas qu'on puisse payer avec un bout de papier.
+2|Sciences|Quel savant russe a publié un tableau périodique des éléments en 1869 ?|Dmitri Mendeleïev|mendeleiev,mendeleev,mandeleiev|Il y rangeait les éléments par masse et par propriétés.|Il a laissé des cases vides pour des éléments inconnus, et en a prédit les propriétés avec justesse.
+2|Géographie|Quelle est la capitale de la Nouvelle-Zélande ?|Wellington|welington|Beaucoup répondent Auckland, qui est la plus grande ville.|C'est la capitale d'État souverain la plus au sud du monde, et l'une des villes les plus venteuses.
+2|Sport|Quel cycliste a été le premier à gagner cinq Tours de France ?|Jacques Anquetil|anquetil,anctil|Il s'est imposé en 1957, puis de 1961 à 1964.|En 1961, il a pris le maillot jaune le premier jour et l'a gardé jusqu'à Paris.
+2|Art|Quel architecte a conçu le musée Guggenheim de Bilbao ?|Frank Gehry|gehry,guerry,geri|Il a ouvert en 1997, couvert de plaques de titane.|Son succès a tant transformé la ville qu'on parle depuis de l'effet Bilbao.
+2|Histoire|Qui a assassiné Henri IV en 1610 ?|François Ravaillac|ravaillac,ravaillaque|Il l'a poignardé dans son carrosse, rue de la Ferronnerie à Paris.|Le roi était coincé dans un embouteillage. Il avait déjà échappé à une vingtaine de tentatives.
+2|Informatique|Qui est considérée comme la première programmeuse de l'histoire ?|Ada Lovelace|lovelace,ada|Elle a publié en 1843 un algorithme pour une machine jamais construite.|Elle était la fille du poète Lord Byron, qu'elle n'a pas connu.
+2|Animaux|Quel mammifère à bec de canard pond des œufs ?|L'ornithorynque|ornithorynque,ornithorinque|Il vit en Australie, et le mâle possède un aiguillon venimeux.|Quand un spécimen est arrivé en Angleterre, des savants ont cru à un canular et cherché les coutures.
+2|Sciences|Quel physicien a imaginé un chat à la fois mort et vivant ?|Erwin Schrödinger|schrodinger,schrodingue,chat de schrodinger,shrodinger|Il voulait montrer l'absurdité d'une lecture de la physique quantique.|L'expérience n'a jamais été faite : c'est une expérience de pensée, de 1935.
+2|Géographie|Quelle ville a été la capitale impériale du Japon avant Tokyo ?|Kyoto|kioto|Elle l'a été pendant plus de mille ans, jusqu'en 1868.|En japonais, Tokyo veut dire capitale de l'est, et Kyoto, ville capitale.
+2|Histoire|À quel pays les États-Unis ont-ils acheté l'Alaska en 1867 ?|La Russie|russie,empire russe|La vente s'est faite pour 7,2 millions de dollars.|La presse se moquait de cet achat, qu'elle appelait la glacière. On y a trouvé de l'or trente ans plus tard.
+2|Musique|Qui a composé Le Sacre du printemps ?|Igor Stravinsky|stravinsky,stravinski|Ce ballet a été créé à Paris en 1913.|La première a tourné au chahut général. Les danseurs n'entendaient plus l'orchestre.
+2|Gastronomie|Avec quelle plante fabrique-t-on la tequila ?|L'agave|agave,agave bleu|On utilise le cœur de la variété bleue, au Mexique.|Ce n'est pas un cactus. Elle est de la famille des asperges.
+2|Astronomie|Quelle comète revient près de la Terre tous les 76 ans environ ?|La comète de Halley|halley,halle,alley,allee|Son prochain passage est attendu en 2061.|Mark Twain est né l'année d'un passage et avait prédit qu'il mourrait au suivant. C'est ce qui est arrivé.
+2|Exploration|Qui a atteint le pôle Sud le premier, en 1911 ?|Roald Amundsen|amundsen,amundsenne,amundson|Le Norvégien a devancé l'Anglais Scott d'environ cinq semaines.|Il avait fait croire à tout le monde, même à son équipage, qu'il partait pour le pôle Nord.
+2|Technologie|Qui a inventé le World Wide Web, en 1989 ?|Tim Berners-Lee|berners lee,tim berners lee,bernerslee|Il travaillait alors au CERN, près de Genève.|Il a noté sur son ordinateur : ceci est un serveur, ne pas éteindre.
+2|Astronomie|Quelle planète tourne presque couchée sur le côté ?|Uranus|uranusse|Son axe est incliné d'environ 98 degrés.|William Herschel, son découvreur, voulait l'appeler l'étoile de George, en l'honneur du roi d'Angleterre.
+2|Littérature|Qui a écrit Dracula ?|Bram Stoker|stoker,stocker|Le roman a été publié en 1897.|L'auteur n'a jamais mis les pieds en Transylvanie. Il s'est documenté en bibliothèque.
+2|Sport|Dans quelle ville Mohamed Ali a-t-il battu George Foreman en 1974 ?|Kinshasa|kinchassa,kinchasa,zaire kinshasa|Ce combat est resté célèbre sous le nom de Rumble in the Jungle.|Il a commencé vers quatre heures du matin, pour passer à une bonne heure à la télévision américaine.
+2|Échecs|Quel ordinateur a battu Garry Kasparov en 1997 ?|Deep Blue|dip blue,deep blou,dipblue|Cette machine d'IBM analysait environ 200 millions de positions par seconde.|Un coup étrange de la machine a troublé Kasparov. D'après un de ses concepteurs, ce serait dû à un bug.
+2|Histoire|Quelle dynastie a bâti l'essentiel de la Grande Muraille de Chine visible aujourd'hui ?|La dynastie Ming|ming,mingue,les ming|Elle a régné de 1368 à 1644.|On ne la voit pas à l'œil nu depuis la Lune. Du riz gluant a servi dans son mortier.
+3|Géographie|Quelle est la capitale du Bhoutan ?|Thimphou|thimphu,timphou,timphu,timpou,tim fou,tim pou|Elle est située à plus de 2 200 mètres d'altitude.|C'est l'une des rares capitales sans feu tricolore : des policiers règlent la circulation à la main.
+3|Littérature|Quel écrivain français a refusé le prix Nobel en 1964 ?|Jean-Paul Sartre|sartre,sartres|Il refusait par principe les distinctions officielles.|Il avait écrit pour prévenir l'Académie de son refus, mais sa lettre est arrivée trop tard.
+3|Sciences|Quelle particule a été mise en évidence au CERN en 2012 ?|Le boson de Higgs|higgs,boson,boson de higgs,bozon|Elle est liée au mécanisme qui donne leur masse aux particules.|Son existence avait été prédite dès 1964. Peter Higgs a eu les larmes aux yeux à l'annonce.
+3|Histoire|Quelle bataille navale de 1571 a opposé la Sainte Ligue aux Ottomans ?|La bataille de Lépante|lepante,lepente|Elle a eu lieu au large de la Grèce.|Cervantès, le futur auteur de Don Quichotte, y a perdu l'usage de la main gauche.
+3|Astronomie|Comment s'appelle le plus haut volcan du système solaire, situé sur Mars ?|Olympus Mons|olympus,mont olympe,olympe,olympus monts|Il s'élève à une vingtaine de kilomètres, plus du double de l'Everest.|Sa base est à peu près aussi vaste que l'Italie, et sa pente est si douce qu'on la remarquerait à peine.
+3|Art|Qui a peint Le Jardin des délices ?|Jérôme Bosch|bosch,boche,jerome boch|Ce triptyque, peint vers 1500, est au musée du Prado.|Un personnage y porte une partition sur les fesses. Une étudiante l'a transcrite et jouée en 2014.
+3|Histoire|Quel traité de 843 a partagé l'empire de Charlemagne ?|Le traité de Verdun|verdun|Ses trois petits-fils se répartissent les territoires.|Un an plus tôt, deux d'entre eux avaient prêté les Serments de Strasbourg, plus ancien texte connu en ancien français.
+3|Chimie|Quel élément Marie Curie a-t-elle nommé en hommage à son pays natal ?|Le polonium|polonium|Elle l'a découvert avec Pierre Curie en 1898.|Ses carnets sont encore radioactifs et conservés dans des boîtes doublées de plomb.
+3|Mathématiques|Qui a démontré le grand théorème de Fermat dans les années 1990 ?|Andrew Wiles|wiles,weils,andrew wild,wild|L'énoncé attendait une preuve depuis plus de 350 ans.|Il a travaillé sept ans en secret. Une erreur dans sa première preuve lui a pris encore un an.
+3|Philosophie|Qui a écrit la Critique de la raison pure ?|Emmanuel Kant|kant,quand,cante|L'ouvrage est paru en 1781.|Ses promenades étaient si régulières que les voisins, dit-on, réglaient leur montre sur son passage.
+3|Cinéma|Quel cinéaste japonais a réalisé Les Sept Samouraïs ?|Akira Kurosawa|kurosawa,kurozawa,curosawa|Le film est sorti en 1954.|Il a inspiré le western Les Sept Mercenaires, et un autre de ses films a nourri le premier Star Wars.
+3|Géographie|Quel pays est entièrement entouré par l'Afrique du Sud ?|Le Lesotho|lesotho,lesoto,le soto|Ce royaume de montagne est l'un des trois États enclavés dans un seul pays.|C'est le seul pays au monde situé entièrement au-dessus de mille mètres d'altitude.
+3|Biologie|Quel élément de la cellule est surnommé sa centrale énergétique ?|La mitochondrie|mitochondrie,mitocondrie,mitochondries|Elle produit l'essentiel de l'énergie utilisable par la cellule.|Elle descend d'une bactérie avalée il y a plus d'un milliard d'années, et garde son propre ADN.
+3|Histoire|Quel empereur romain a écrit les Pensées pour moi-même ?|Marc Aurèle|marc aurele,marc aurel|C'était un philosophe stoïcien, au deuxième siècle.|Il écrivait pour lui seul, en grec, en partie dans ses camps militaires.
+3|Géologie|Dans quel pays a eu lieu le plus puissant séisme jamais enregistré ?|Le Chili|chili|Il a atteint une magnitude d'environ 9,5 en mai 1960, à Valdivia.|Son tsunami a traversé le Pacifique et tué au Japon, près d'une journée plus tard.
+3|Géographie|Quelle est la capitale de la Mongolie ?|Oulan-Bator|oulan bator,oulan batore,oulan bataure,ulan bator|Près de la moitié des Mongols y vivent.|C'est la capitale la plus froide du monde en moyenne. Elle a longtemps été un monastère nomade.
+3|Littérature|Quel Irlandais a écrit le roman Ulysse, paru en 1922 ?|James Joyce|joyce,joice|Le livre raconte une seule journée à Dublin.|Cette journée, le 16 juin 1904, est celle de son premier rendez-vous avec sa future femme. On la fête chaque année.
+3|Chimie|Quel métal a pour symbole chimique W ?|Le tungstène|tungstene,wolfram,tungsten|Le W vient de son autre nom, wolfram.|C'est le métal qui fond à la plus haute température, plus de 3 400 degrés. Il servait aux filaments d'ampoules.
+3|Biologie|Quel animal microscopique, surnommé ourson d'eau, a survécu au vide spatial ?|Le tardigrade|tardigrade,tardigrades|L'expérience a été menée en orbite en 2007.|Il peut se dessécher presque entièrement et reprendre vie des années plus tard au contact de l'eau.
+3|Géographie|Quelle mer n'est bordée par aucune côte ?|La mer des Sargasses|sargasses,sargasse|Elle est délimitée par des courants de l'Atlantique Nord.|Les anguilles d'Europe vont s'y reproduire, mais personne n'y a encore observé leur ponte.
+3|Médecine|Quel médecin anglais a décrit la circulation du sang en 1628 ?|William Harvey|harvey,harvet,harvé|Il a montré que le cœur agit comme une pompe.|Sa théorie lui a fait perdre des patients, qui le prenaient pour un fou.
+3|Histoire|Quel souverain a fait construire le Taj Mahal ?|Shah Jahan|shah jahan,chah djahan,jahan,cha jahan,sha jahan,shah jehan|Cet empereur moghol l'a élevé en mémoire de son épouse Mumtaz Mahal.|Renversé par son fils, il a fini sa vie prisonnier, avec vue sur le monument.
+3|Musique|Quel compositeur a écrit l'opéra Carmen ?|Georges Bizet|bizet,bizé|L'œuvre a été créée à Paris en 1875.|Elle a d'abord été mal reçue. Il est mort trois mois après la première, sans connaître son succès.
+3|Langues|Quelle langue parlée autour de Bilbao et de Bayonne n'a aucun lien de parenté connu ?|Le basque|euskara,euskera,le basque|On la qualifie d'isolat linguistique.|Elle était probablement parlée avant l'arrivée des langues indo-européennes en Europe de l'Ouest.
+3|Physique|Quelle constante, notée h, est à la base de la physique quantique ?|La constante de Planck|planck,planque,plank|Elle relie l'énergie d'un photon à sa fréquence.|Un professeur avait déconseillé la physique au jeune Max Planck : tout y était, selon lui, déjà découvert.
+3|Histoire|Quel secrétaire d'État américain a donné son nom au plan d'aide à l'Europe après 1945 ?|George Marshall|marshall,marshal,maréchal,plan marshall|Le plan a distribué environ treize milliards de dollars.|Ce général a reçu le prix Nobel de la paix en 1953.
+3|Art|Quel peintre italien était célèbre pour son clair-obscur et recherché pour meurtre ?|Le Caravage|caravage,caravaggio,caravaje|Il a tué un homme à Rome en 1606, puis a fui.|Il aurait signé une seule toile : son nom y est écrit dans le sang de saint Jean-Baptiste.
+3|Géographie|Quel est le pays le plus récemment reconnu par l'ONU, en 2011 ?|Le Soudan du Sud|soudan du sud,sud soudan|Il a obtenu son indépendance après des décennies de guerre civile.|Il abrite l'une des plus grandes migrations de mammifères terrestres au monde, avec des millions d'antilopes.
+3|Mythologie|Combien de pattes a Sleipnir, le cheval du dieu Odin ?|Huit|8|C'est le plus rapide des chevaux de la mythologie nordique.|Sa mère est le dieu Loki, qui s'était changé en jument.
+3|Sciences|Quel savant grec a estimé la circonférence de la Terre il y a plus de 2 200 ans ?|Ératosthène|eratosthene,eratostene,heratosthene|Il a comparé l'ombre du Soleil dans deux villes d'Égypte.|Il dirigeait la bibliothèque d'Alexandrie. On le surnommait Bêta, l'éternel deuxième en tout.
+3|Histoire|Quelle reine d'Égypte s'est fait représenter en pharaon avec une fausse barbe ?|Hatchepsout|hatshepsout,hatchepsoute,atchepsout,hachepsout|Elle a régné une vingtaine d'années au quinzième siècle avant notre ère.|Après sa mort, son successeur a fait marteler ses images. On a perdu sa trace pendant des millénaires.
+3|Littérature|Quel poète italien a écrit La Divine Comédie ?|Dante Alighieri|dante,dantes|Elle raconte un voyage de l'Enfer au Paradis.|Exilé de Florence sous peine de mort, il n'y est jamais revenu. La ville n'a annulé sa condamnation qu'en 2008.
+3|Géographie|Quel est le seul pays d'Amérique du Sud dont la langue officielle est le néerlandais ?|Le Suriname|suriname,surinam|C'est une ancienne colonie des Pays-Bas, voisine de la Guyane.|Au dix-septième siècle, les Néerlandais l'ont gardée et ont laissé aux Anglais la future New York.
+3|Cinéma|Quel film muet allemand de 1927 est signé Fritz Lang ?|Metropolis|metropole,metropolice|C'est l'un des premiers grands films de science-fiction.|Une copie presque complète, qu'on croyait perdue, a été retrouvée à Buenos Aires en 2008.
+3|Biologie|Quelle scientifique a réalisé le cliché 51, décisif pour comprendre la structure de l'ADN ?|Rosalind Franklin|franklin,rosaline franklin,franckline|Ce cliché aux rayons X montrait une forme en hélice.|Il a été montré à Watson sans qu'elle le sache. Elle est morte quatre ans avant leur prix Nobel.
+3|Histoire|Quelle guerre a duré moins d'une heure, en 1896, entre le Royaume-Uni et un sultanat africain ?|La guerre anglo-zanzibarite|zanzibar,zanzibarite,anglo zanzibarite|Le sultanat de Zanzibar s'est rendu après une quarantaine de minutes.|C'est la guerre la plus courte connue.
+3|Économie|Quelle fleur a provoqué une célèbre bulle spéculative aux Pays-Bas en 1637 ?|La tulipe|tulipe,tulipes|Le prix de certains bulbes a dépassé celui d'une maison.|Les fleurs panachées les plus recherchées étaient en fait malades : elles étaient touchées par un virus.
+3|Musique|Quel compositeur a écrit une pièce de 4 minutes 33 entièrement silencieuse ?|John Cage|cage,john kage,jon cage|Elle a été créée en 1952 par le pianiste David Tudor.|L'œuvre, ce sont les bruits de la salle. À la première, des spectateurs furieux sont partis.
+3|Mathématiques|Quel mathématicien indien autodidacte a été invité à Cambridge en 1914 ?|Srinivasa Ramanujan|ramanujan,ramanudjan,ramanoudjan,ramanoujan|Il avait rempli des carnets de milliers de formules, souvent sans démonstration.|Le nombre 1729 est célèbre grâce à lui : c'est le plus petit nombre somme de deux cubes de deux façons.
+3|Géologie|Comment s'appelle le supercontinent qui réunissait presque toutes les terres il y a 300 millions d'années ?|La Pangée|pangee,pangea|Il a commencé à se disloquer il y a environ 200 millions d'années.|Quand Alfred Wegener a proposé la dérive des continents, en 1912, la plupart des géologues l'ont moqué.
+3|Histoire|Quel cardinal a dirigé la France pendant la jeunesse de Louis XIV ?|Mazarin|jules mazarin,masarin|Il a gouverné jusqu'à sa mort, en 1661.|Il était né en Italie, sous le nom de Giulio Mazzarino, et sa fortune était l'une des plus grosses du royaume.
+3|Architecture|Quel architecte brésilien a dessiné les grands bâtiments de Brasília ?|Oscar Niemeyer|niemeyer,niemeier,nimeyer|La ville a été inaugurée en 1960.|Il a travaillé jusqu'à plus de cent ans. À Paris, on lui doit le siège du Parti communiste.
+3|Physique|Quelle est la température la plus basse possible, en degrés Celsius, arrondie à l'unité ?|Moins 273|273,moins deux cent soixante treize|C'est le zéro absolu, exactement moins 273,15.|Des laboratoires s'en approchent à moins d'un milliardième de degré, mais on ne peut jamais l'atteindre.
+3|Littérature|Quel roman de George Orwell met en scène Big Brother ?|1984|mille neuf cent quatre vingt quatre,84|Il a été publié en 1949.|En 2009, Amazon l'a effacé à distance des liseuses de ses clients, pour un problème de droits.
+3|Géographie|Quelle est la plus grande île du monde, si l'on exclut l'Australie ?|Le Groenland|groenland,groeland,groenlande|Elle est couverte à environ 80 % par la glace.|Son nom signifie terre verte. Erik le Rouge l'aurait choisi pour attirer des colons.
+3|Médecine|Quel médecin hongrois a imposé le lavage des mains dans les maternités vers 1847 ?|Ignace Semmelweis|semmelweis,semelweis,semmelweiss,semelvaisse,semelveis|La mortalité des mères s'est effondrée dans son service.|Rejeté par ses confrères, il est mort interné. L'écrivain Céline lui a consacré sa thèse de médecine.
+3|Histoire|Quel pays a été le premier à accorder le droit de vote aux femmes, en 1893 ?|La Nouvelle-Zélande|nouvelle zelande|Cela concernait les élections nationales.|La militante Kate Sheppard, qui avait réuni des milliers de signatures, figure sur le billet de dix dollars.
+3|Animaux|Quel animal marin peut, en théorie, rajeunir et échapper à la mort de vieillesse ?|La méduse Turritopsis|meduse,turritopsis,meduse immortelle|Blessée ou stressée, elle peut revenir au stade de polype.|Elle ne mesure que quelques millimètres, et finit le plus souvent mangée.
+3|Art|Quel artiste a exposé un urinoir signé R. Mutt en 1917 ?|Marcel Duchamp|duchamp,duchant,du champ|L'œuvre s'appelle Fontaine.|L'original a été perdu, sans doute jeté. Les musées exposent des répliques validées par l'artiste dans les années 1960.
+3|Espace|Quelles sondes lancées en 1977 transportent un disque d'or avec des sons de la Terre ?|Les sondes Voyager|voyager,voyageur,voyageurs,voyager 1|Voyager 1 est l'objet humain le plus éloigné de la Terre.|Le disque contient du Bach, du Chuck Berry et des salutations en 55 langues.`;
+const NB={deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim().split(' ').map(w=>NB[w]||w).join(' ');
+const QS=RAW.split('\n').map((l,id)=>{const[lv,th,q,a,al,e,n]=l.split('|');return{id,lv:+lv,th,q,a,e,n,acc:[...new Set([a,...al.split(',')].map(norm).filter(Boolean))]}});
+const LV={0:'Tous',1:'Moyen',2:'Difficile',3:'Expert'},PTS={1:100,2:200,3:300},DUR=25,SIL=2300;
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const mem=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('qz_'+k));localStorage.setItem('qz_'+k,JSON.stringify(v))}catch(e){return null}};
 function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]}
 function match(said,acc){
   const w=norm(said).split(' '),whole=w.join('');
@@ -223,134 +227,135 @@ function match(said,acc){
     for(let k=Math.max(1,n-1);k<=n+1;k++)for(let i=0;i+k<=w.length;i++)if(lev(w.slice(i,i+k).join(''),t)<=tol)return true;
   }return false}
 
-/* --- état --- */
-let cats=mem('cats')||['f','s','a','m'],num=mem('num')||10,G=null,phase='home',paused=false,settle=null,lock=null;
 
-/* --- micro --- */
+let lvl=mem('lvl')||0,num=mem('num')||10,G=null,phase='home',paused=false,settle=null,lock=null;
+
+/* --- micro : on ne garde que ce qui est dit après la fin de la question --- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,want=false,mic=!!SR,quick=0;
+let rec=null,want=false,mic=!!SR,quick=0,parts=[],cut={i:0,n:0},said='',lastT=0;
+const words=s=>s.trim().split(/\s+/).filter(Boolean);
 function startMic(){
-  if(!mic||rec)return;want=true;const r=rec=new SR();let t0=Date.now();
+  if(!mic||rec)return;want=true;const r=rec=new SR();let t0=Date.now();const kept=said;parts=[];cut={i:0,n:0};
   r.lang='fr-FR';r.continuous=true;r.interimResults=true;r.maxAlternatives=4;
-  r.onresult=e=>{quick=0;for(let i=e.resultIndex;i<e.results.length;i++)for(let j=0;j<e.results[i].length;j++)if(hear(e.results[i][j].transcript,j===0))return};
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')noMic()};
-  r.onend=()=>{if(rec!==r)return;rec=null;if(Date.now()-t0<700&&++quick>8)return noMic();if(want)setTimeout(()=>want&&startMic(),200)};
+  r.onresult=e=>{if(rec!==r)return;quick=0;
+    for(let i=e.resultIndex;i<e.results.length;i++)parts[i]=e.results[i][0].transcript;
+    parts.length=e.results.length;
+    const txt=parts.map((p,i)=>i<cut.i?'':i===cut.i?words(p).slice(cut.n).join(' '):p).join(' ').trim();
+    const alt=[];for(let i=Math.max(cut.i+(cut.n?1:0),e.resultIndex);i<e.results.length;i++)for(let j=1;j<e.results[i].length;j++)alt.push(e.results[i][j].transcript);
+    hear((phase==='listen'&&kept&&G&&G.kept===kept?kept+' ':'')+txt,alt)};
+  r.onerror=e=>{if(/not-allowed|audio-capture/.test(e.error))noMic()};
+  r.onend=()=>{if(rec!==r)return;rec=null;if(G)G.kept=said;if(Date.now()-t0<700&&++quick>8)return noMic();if(want)setTimeout(()=>want&&startMic(),200)};
   try{r.start()}catch(e){rec=null;if(++quick>8)noMic();else setTimeout(()=>want&&startMic(),500)}
 }
+function fresh(){const i=Math.max(0,parts.length-1);cut={i,n:parts.length?words(parts[i]).length:0};said='';if(G)G.kept=null}
 function stopMic(){want=false;const r=rec;rec=null;try{r&&r.abort()}catch(e){}}
-function noMic(){mic=false;stopMic();$('againv').hidden=true;if(phase==='song')$('buzz').hidden=false;$('heard').textContent='Micro indisponible : partie au bouton, à l\'arrêt ou avec un passager.'}
-function hear(txt,show){
-  const n=' '+norm(txt)+' ';
-  if(phase==='end'){if(/ (rejouer|rejoue|on rejoue) /.test(n)){start();return true}return false}
-  if(paused){if(/ (reprendre|reprends|reprend|reprise) /.test(n)){resume();return true}return false}
-  if(phase!=='song')return false;
-  if(show)$('heard').textContent=txt.trim().slice(-60);
-  if(match(txt,G.cur.acc)){settle&&settle('ok');return true}
-  if(/ (je passe|suivant|suivante) /.test(n)){settle&&settle('skip');return true}
-  if(/ pause /.test(n)){hold();return true}
-  return false}
+function noMic(){mic=false;stopMic();$('againv').hidden=true;if(phase==='listen')$('buzz').hidden=false;$('heard').textContent='Micro indisponible : partie au bouton, à l\'arrêt ou avec un passager.'}
+
+const FILL=new Set('euh heu hum ah oh oui non bah ben ouais alors donc attends attend attendez je j tu c ce cest est sais crois croire pense dirais dire que qu quoi deja la le les l un une de du des d a au en et ou voila enfin pas trop bon hein moi me mon ma ca cela peut etre il elle on ne n y sur suis sur reponse connais plus comment appelle s truc genre laisse reflechir reflechis'.split(' '));
+const content=t=>norm(t).split(' ').filter(w=>w&&!FILL.has(w));
+const echo=t=>{const q=new Set(norm(G.cur.q).split(' ')),c=content(t);return c.length>0&&c.filter(w=>q.has(w)).length/c.length>=.7};
+function hear(txt,alt){
+  const n=' '+norm(txt)+' ',is=r=>r.test(n);
+  if(phase==='end'){if(is(/ (rejouer|rejoue) /)){fresh();start()}return}
+  if(!G||!n.trim())return;
+  if(paused){if(is(/ (reprendre|reprends|reprend) /)){fresh();resume()}return}
+  if(phase==='ask'||phase==='listen'){
+    if([txt,...alt].some(t=>match(t,G.cur.acc))){said=txt;settle('ok');return}
+  }
+  if(phase==='listen'){
+    if(is(/ (repete|repeter|repetes|repetez) /)){settle('again');return}
+    if(is(/ (je passe|je (ne )?sais pas du tout|aucune idee) /)){settle('skip');return}
+    if(is(/ pause /)){fresh();hold();return}
+    if(txt!==said){said=txt;lastT=Date.now();$('heard').textContent=txt.slice(-90)}
+  }else if(phase==='tell'){
+    if(is(/ compte juste /)||is(/ compter juste /)){fresh();fixIt()}
+    else if(is(/ (question suivante|la suivante) /)){fresh();cutSay()}
+    else if(is(/ pause /)){fresh();hold()}
+  }}
 
 /* --- voix --- */
-function say(t){return new Promise(res=>{
-  const s=window.speechSynthesis;if(!s)return wait(1600).then(res);
-  let d=false;const fin=()=>{if(!d){d=true;res()}};
-  s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=1.08;
-  const v=s.getVoices().find(v=>/^fr[-_]FR/i.test(v.lang));if(v)u.voice=v;
-  say.keep=u;u.onend=u.onerror=fin;s.speak(u);setTimeout(fin,1500+t.length*95)})}
+let endSay=null;
+function sayOne(t){return new Promise(res=>{
+  const s=window.speechSynthesis;if(!s)return wait(t.length*60).then(res);
+  let d=false,t0=Date.now(),idle=0;const fin=()=>{if(d)return;d=true;clearInterval(k);endSay=null;res()};
+  const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=1.04;
+  const vs=s.getVoices().filter(v=>/^fr[-_]FR/i.test(v.lang)),v=vs.find(v=>/premium|enhanced|améliorée/i.test(v.name+v.voiceURI))||vs[0];if(v)u.voice=v;
+  sayOne.keep=u;u.onend=u.onerror=fin;endSay=()=>{s.cancel();fin()};s.speak(u);
+  const k=setInterval(()=>{idle=s.speaking?0:idle+1;if((idle>6&&Date.now()-t0>2500)||Date.now()-t0>5000+t.length*130){s.cancel();fin()}},250)})}
+let skipTell=false;
+function cutSay(){skipTell=true;endSay&&endSay()}
+async function say(...list){for(const t of list){if(skipTell||!G)break;await sayOne(t);while(paused)await wait(150)}}
 
-/* --- musique : extraits Deezer --- */
-function track(id){return new Promise((ok,ko)=>{
-  const cb='dz'+id+'_'+Math.random().toString(36).slice(2),s=document.createElement('script');
-  const end=f=>{clearTimeout(t);s.remove();window[cb]=()=>{};f()};
-  const t=setTimeout(()=>end(()=>ko(Error('lent'))),9000);
-  window[cb]=d=>end(()=>d&&d.preview?ok(d.preview):ko(Error('indisponible')));
-  s.onerror=()=>end(()=>ko(Error('reseau')));
-  s.src=`https://api.deezer.com/track/${id}?output=jsonp&callback=${cb}`;document.head.append(s)})}
-
-function draw(){ // jamais deux fois la même réponse, morceaux jamais entendus d'abord
+function draw(){ // du moins dur au plus dur, sans reposer les questions déjà vues
   const seen=mem('seen')||[],mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-  const pool=mix(SONGS.filter(s=>cats.includes(s.c))).sort((a,b)=>seen.indexOf(a.id)-seen.indexOf(b.id));
-  const by={};cats.forEach(c=>by[c]=[]);const used=[];
-  for(const s of pool)if(!used.some(u=>u.acc.some(x=>s.acc.includes(x)))){used.push(s);by[s.c].push(s)}
-  const out=[];while(Object.values(by).some(l=>l.length))for(const c of mix(Object.keys(by)))if(by[c].length)out.push(by[c].shift());
-  return out}
+  const pick=(lv,n)=>{const p=mix(QS.filter(q=>q.lv===lv)).sort((a,b)=>seen.indexOf(a.id)-seen.indexOf(b.id)),out=[],late=[];const th={};
+    for(const q of p){if(seen.includes(q.id)||(th[q.th]||0)>=2)late.push(q);else{out.push(q);th[q.th]=(th[q.th]||0)+1}}
+    return[...out,...late].slice(0,n)};
+  if(lvl)return pick(lvl,num);
+  const a=Math.floor(num/3),b=Math.floor(num/3);return[...pick(1,num-a-b),...pick(2,a),...pick(3,b)]}
 
 function show(p){for(const s of['home','play','end'])$(s).hidden=s!==p;scrollTo(0,0)}
-function ui(t){const p=t==null?0:value(t);$('pts').textContent=p;$('ring').setAttribute('stroke-dashoffset',t==null?100:100*t/DUR);$('sec').textContent=t==null?'points':Math.max(0,Math.ceil(DUR-t))+' s'}
-const value=t=>Math.max(100,Math.round(1000-900*t/DUR));
+function dial(t,st){$('sec').textContent=t==null?'':Math.ceil(DUR-t);$('st').textContent=st;$('ring').setAttribute('stroke-dashoffset',t==null?0:100*t/DUR)}
+const value=(lv,t)=>Math.round(PTS[lv]*(1-.5*Math.min(1,t/DUR)));
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
 
-function start(){
-  const g=G={q:draw(),i:0,score:0,log:[],n:0};g.n=Math.min(num,g.q.length);
-  paused=false;phase='wait';$('pause').textContent='Pause';show('play');awake();
-  $('heard').textContent='';$('buzz').hidden=true;$('judge').hidden=true;
-  run(g)}
+function start(){const g=G={qs:draw(),i:0,score:0,log:[]};paused=false;$('pause').textContent='Pause';show('play');awake();run(g)}
 async function run(g){
-  const live=()=>G===g;
-  $('msg').textContent='C\'est parti';$('cnt').textContent='';$('tot').textContent='';ui(0);
-  let nx=fetchNext(g);await say('C\'est parti. '+g.n+' morceaux.');
-  while(live()&&g.i<g.n){
-    const got=await nx;if(!live())return;
-    if(!got){$('msg').textContent='Connexion perdue, je réessaie';await wait(3000);if(!live())return;g.fail=0;nx=fetchNext(g);continue}
-    while(paused&&live())await wait(200);if(!live())return;
-    g.cur=got.s;$('cnt').textContent=`${g.i+1} / ${g.n}`;$('tot').textContent=g.score+' pts';
-    $('msg').className='';$('msg').textContent=ASK[got.s.c];$('heard').textContent='';ui(0);
-    const r=await song(g,got.url);if(!live())return;
-    if(r.why==='bad'){nx=fetchNext(g);continue}
-    nx=g.i+1<g.n?fetchNext(g):null;
+  const live=()=>G===g;skipTell=false;phase='wait';
+  $('q').textContent='';$('heard').textContent='';$('ans').hidden=true;$('buzz').hidden=true;$('judge').hidden=true;$('fix').hidden=true;$('cnt').textContent='';$('tot').textContent='';dial(null,'');
+  await say(`C'est parti pour ${g.qs.length} questions.`);
+  for(;live()&&g.i<g.qs.length;g.i++){
+    const q=g.cur=g.qs[g.i];
+    $('cnt').textContent=`${g.i+1} / ${g.qs.length} · ${LV[q.lv]}`;$('tot').textContent=g.score+' pts';
+    $('q').textContent=q.q;$('heard').textContent='';$('ans').hidden=true;$('fix').hidden=true;$('skip').textContent='Passer';
+    let r;do{r=await ask(g,q,r);if(!live())return}while(r.why==='again');
+    const mine=said.trim();phase='wait';
     let ok=r.why==='ok';
-    if(r.why==='buzz'){$('msg').textContent=got.s.n;$('judge').hidden=false;ok=await new Promise(f=>g.judge=f);$('judge').hidden=true;if(!live())return}
-    const p=ok?value(r.t):0;g.score+=p;g.i++;g.log.push({n:got.s.n,p,t:r.t});
-    const seen=(mem('seen')||[]).filter(x=>x!==got.s.id);seen.push(got.s.id);mem('seen',seen);
-    $('tot').textContent=g.score+' pts';$('pts').textContent=p;$('sec').textContent='points';
-    $('msg').className=ok?'good':'';$('msg').textContent=got.s.n;
-    await say(ok?`${got.s.n}. ${p} points.`:`C'était ${got.s.n}.`);await wait(350)
+    if(r.why==='buzz'){tell(q,null);$('judge').hidden=false;ok=await new Promise(f=>g.judge=f);$('judge').hidden=true;if(!live())return}
+    const p=ok?value(q.lv,r.t):0;g.score+=p;g.last={q,ok,p,t:r.t,mine:ok?q.a:mine};g.log.push(g.last);
+    const seen=(mem('seen')||[]).filter(x=>x!==q.id);seen.push(q.id);mem('seen',seen);
+    $('tot').textContent=g.score+' pts';tell(q,ok);$('fix').hidden=ok;$('skip').textContent='Suivante';
+    dial(null,ok?`+${p} points`:'');$('sec').textContent=ok?'Oui':'Non';
+    $('heard').textContent=mine&&!ok?`Tu as dit : ${mine}`:'';
+    fresh();phase='tell';skipTell=false;
+    const head=ok?`Bonne réponse ! ${q.a}. ${p} points.`:r.why==='bad'?`Non. J'ai entendu : ${mine}. La bonne réponse était : ${q.a}.`:r.why==='time'?`Temps écoulé. C'était : ${q.a}.`:`C'était : ${q.a}.`;
+    await say(head,q.e,'Anecdote. '+q.n);if(!live())return;
+    skipTell=false;await wait(700);while(paused&&live())await wait(150)
   }
   if(live())finish(g)}
-async function fetchNext(g){
-  while(g.q.length){const s=g.q.shift();try{return{s,url:await track(s.id)}}catch(e){if((g.fail=(g.fail||0)+1)>4){g.q.push(s);return null}}}
-  g.n=g.i;return null}
-function song(g,url){return new Promise(res=>{
-  let raf,dead,last=0,moved=Date.now();
-  settle=why=>{settle=null;phase='wait';clearInterval(raf);const t=Math.min(DUR,au.currentTime||0);au.onended=au.onerror=null;au.pause();$('disc').classList.remove('on');$('buzz').hidden=true;res({why,t})};
-  au.onended=()=>settle&&settle('time');au.onerror=()=>settle&&settle('bad');
-  au.src=url;au.currentTime=0;phase='song';$('buzz').hidden=mic;au.play().catch(()=>{});$('disc').classList.add('on');
-  raf=setInterval(()=>{
-    if(G!==g){settle&&settle('stop');return}
-    if(paused){moved=Date.now();return}
-    const t=au.currentTime;ui(Math.min(t,DUR));
-    if(t>=DUR-.05)return settle&&settle('time');
-    if(t!==last){last=t;moved=Date.now()}
-    else{ // iOS peut couper le son quand le micro redémarre
-      if(au.paused)au.play().catch(()=>{});
-      if(Date.now()-moved>10000)settle&&settle('bad')}
-  },100)})}
-function hold(){if(paused||!G)return;paused=true;au.pause();$('disc').classList.remove('on');$('pause').textContent='Reprendre';$('heard').textContent='En pause. Dis « reprendre ».'}
-function resume(){paused=false;$('pause').textContent='Pause';$('heard').textContent='';if(phase==='song'){au.play().catch(()=>{});$('disc').classList.add('on')}}
+function tell(q,ok){$('ver').className=ok==null?'':ok?'ok':'ko';$('ver').textContent=q.a;$('exp').textContent=q.e;$('ane').textContent=q.n;$('ans').hidden=false}
+function ask(g,q,again){return new Promise(async res=>{
+  let done=false,k,el=0;
+  settle=why=>{if(done)return;done=true;clearInterval(k);settle=()=>{};$('buzz').hidden=true;phase='wait';endSay&&endSay();res({why,t:el})};
+  fresh();skipTell=false;phase='ask';dial(null,'Écoute');$('buzz').hidden=mic;
+  await say(again?q.q:`Question ${g.i+1}. ${q.th}. ${q.q}`);
+  if(done||G!==g)return settle('stop');
+  await wait(250);if(done)return;fresh();phase='listen';lastT=0;let tick=Date.now();
+  k=setInterval(()=>{const now=Date.now();if(G!==g)return settle('stop');if(!paused)el+=(now-tick)/1000;tick=now;if(paused){lastT=now;return}
+    dial(Math.min(el,DUR),'À toi');
+    if(said&&echo(said))said='';
+    if(said&&content(said).length&&now-lastT>SIL)return settle('bad'); // silence après une vraie réponse
+    if(el>=DUR&&!(said&&now-lastT<SIL))settle('time')},100)})}
+function fixIt(){const g=G,l=g&&g.last;if(!l||l.ok)return;l.ok=true;l.p=value(l.q.lv,l.t);l.mine=l.q.a;g.score+=l.p;$('tot').textContent=g.score+' pts';$('ver').className='ok';$('fix').hidden=true;$('sec').textContent='Oui';$('st').textContent=`+${l.p} points`;$('heard').textContent='Compté juste.'}
+function hold(){if(paused||!G)return;paused=true;endSay&&endSay();$('pause').textContent='Reprendre';$('heard').textContent='En pause. Dis « reprendre ».'}
+function resume(){paused=false;$('pause').textContent='Pause';$('heard').textContent=''}
 function finish(g){
-  phase='end';show('end');const ok=g.log.filter(x=>x.p),b=mem('best')||{},key=[...cats].sort().join('')+g.n,rec0=b[key]||0;
-  if(g.score>rec0){b[key]=g.score;mem('best',b)}
-  $('fin').textContent=g.score;
-  const avg=ok.length?(ok.reduce((a,x)=>a+x.t,0)/ok.length).toFixed(1).replace('.',','):null;
-  $('stat').textContent=`${ok.length} trouvés sur ${g.log.length}`+(avg?`, ${avg} s en moyenne. `:'. ')+(g.score>rec0?'Nouveau record.':`Record : ${rec0}.`);
-  $('list').replaceChildren(...g.log.map(x=>{const l=document.createElement('li'),a=document.createElement('span'),c=document.createElement('b');a.textContent=x.n;c.textContent=x.p?`${x.t.toFixed(1).replace('.',',')} s · ${x.p}`:'raté';if(!x.p)l.className='miss';l.append(a,c);return l}));
-  say(`Partie terminée. ${g.score} points, ${ok.length} trouvés sur ${g.log.length}.`+(g.score>rec0&&rec0?' Nouveau record.':'')+(mic?' Dis rejouer pour relancer.':''))}
-function quit(){G=null;phase='home';paused=false;settle&&settle('stop');stopMic();window.speechSynthesis&&speechSynthesis.cancel();try{lock&&lock.release()}catch(e){}home()}
+  phase='ending';skipTell=false;show('end');const ok=g.log.filter(x=>x.ok).length,b=mem('best')||{},key=lvl+'_'+g.qs.length,old=b[key]||0;
+  if(g.score>old){b[key]=g.score;mem('best',b)}
+  $('fin').textContent=g.score;$('stat').textContent=`${ok} bonnes réponses sur ${g.log.length}. `+(g.score>old?'Nouveau record.':`Record : ${old}.`);
+  $('list').replaceChildren(...g.log.map(x=>{const l=document.createElement('li'),d=document.createElement('div'),a=document.createElement('span'),c=document.createElement('span'),s=document.createElement('small');a.textContent=x.q.a;c.textContent=x.ok?'+'+x.p:'raté';c.className=x.ok?'ok':'ko';s.textContent=x.q.q;d.append(a,c);l.append(d,s);return l}));
+  fresh();say(`Partie terminée. ${ok} bonnes réponses sur ${g.log.length}, et ${g.score} points.`+(mic?' Pour relancer, dis le mot : rejouer.':'')).then(()=>wait(300)).then(()=>{if(G===g){fresh();phase='end'}})}
+function quit(){G=null;phase='home';paused=false;settle&&settle('stop');endSay&&endSay();stopMic();try{lock&&lock.release()}catch(e){}home()}
 function home(){
-  show('home');const pick=(box,arr,on,f)=>$(box).replaceChildren(...arr.map(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',on(v));b.onclick=()=>{f(v);home()};return b}));
-  pick('cats',Object.entries(CATS),v=>cats.includes(v),v=>{const n=cats.includes(v)?cats.filter(x=>x!==v):[...cats,v];if(n.length)cats=n;mem('cats',cats)});
-  pick('nums',[[10,'10'],[20,'20'],[30,'30']],v=>v===num,v=>{num=v;mem('num',v)});
-  const m=Math.max(0,...Object.values(mem('best')||{}));$('best').textContent=m?`Meilleur score : ${m}`:''}
-
-$('go').onclick=()=>{ // un seul appui débloque le son, la voix et le micro
-  const n=8000*.2,b=new Uint8Array(44+n).fill(128),d=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
-  w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);
-  au.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));au.play().catch(()=>{});
-  mic=!!SR;quick=0;startMic();start();if(!mic)noMic()};
+  show('home');const pick=(box,arr,cur,f)=>$(box).replaceChildren(...arr.map(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>{f(v);home()};return b}));
+  pick('lvls',[0,1,2,3].map(v=>[v,LV[v]]),lvl,v=>{lvl=v;mem('lvl',v)});
+  pick('nums',[10,20,30].map(v=>[v,''+v]),num,v=>{num=v;mem('num',v)});
+  const m=(mem('best')||{})[lvl+'_'+num];$('best').textContent=m?`Ton record sur ce format : ${m}`:''}
+$('go').onclick=()=>{mic=!!SR;quick=0;startMic();start();if(!mic)noMic()};
 $('again').onclick=()=>{if(mic&&!rec)startMic();start()};
 $('menu').onclick=$('stop').onclick=quit;
-$('skip').onclick=()=>{if(paused)resume();settle&&settle('skip')};
-$('pause').onclick=()=>paused?resume():hold();
+$('skip').onclick=()=>{if(paused)resume();phase==='tell'?cutSay():settle&&settle('skip')};
+$('fix').onclick=fixIt;$('pause').onclick=()=>paused?resume():hold();
 $('buzz').onclick=()=>settle&&settle('buzz');
 $('yes').onclick=()=>G&&G.judge&&G.judge(true);$('no').onclick=()=>G&&G.judge&&G.judge(false);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G)awake()});
